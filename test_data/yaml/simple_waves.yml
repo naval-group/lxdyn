@@ -13,7 +13,7 @@ environment models:
        energy fraction: 0.999
     spectra:
       - model: airy
-        depth: {value: 100, unit: m}
+        depth: {value: 0, unit: m}
         seed of the random data generator: 0
         stretching:
           delta: 1

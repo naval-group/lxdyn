@@ -1,10 +1,12 @@
 #include "xdyn/wave_models/discretize.hpp"
 
 #include <cmath>
+#include <sstream>
 
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_real_distribution.hpp>
 
+#include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/exceptions/InternalErrorException.hpp"
 #include "xdyn/exceptions/InvalidInputException.hpp"
 #include "xdyn/wave_models/Stretching.hpp"
@@ -123,16 +125,18 @@ DiscreteDirectionalWaveSpectrum discretize(
     ret.k.reserve(ret.omega.size());
     for (const auto omega : ret.omega)
         ret.k.push_back(S.get_wave_number(omega, h));
+    double highest_shallow_omega = 0;
     for (size_t i = 0; i < ret.k.size(); ++i) {
-        const double k = ret.k.at(i);
-        if (k * h < PI / 10.) {
-            THROW(
-                __PRETTY_FUNCTION__,
-                InvalidInputException,
-                "You should be using a shallow water model (currently none exist in X-DYN) because the water depth (h = "
-                    << h << " m) is lower than the wave length divided by twenty (lambda/20 = "
-                    << 2 * PI / k << ") for omega = " << ret.omega.at(i));
-        }
+        if (ret.k.at(i) * h < PI / 10.)
+            highest_shallow_omega = std::max(highest_shallow_omega, ret.omega.at(i));
+    }
+    if (highest_shallow_omega > 0) {
+        std::ostringstream message;
+        message << "the water depth (h = " << h
+                << " m) is below a twentieth of the wave length for omega up to "
+                << highest_shallow_omega
+                << " rad/s: those components use the linear finite-depth model beyond its range.";
+        xdyn::warn("wave spectrum depth", message.str());
     }
     ret.pdyn_factor = [h, stretching](const double k, const double z, const double eta) {
         return dynamic_pressure_factor(k, z, h, eta, stretching);

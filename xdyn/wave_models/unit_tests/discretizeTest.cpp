@@ -4,6 +4,7 @@ constexpr double EPS = 1E-10;
 
 #include "ssc/macros.hpp"
 
+#include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/exceptions/InvalidInputException.hpp"
 #include "xdyn/input/YamlWaveModelInput.hpp"
 #include "xdyn/wave_models/Cos2sDirectionalSpreading.hpp"
@@ -776,4 +777,22 @@ TEST_F(discretizeTest, periodic_frequencies_need_a_repetition_size)
 {
     const JonswapSpectrum S(1, 8, 3.3);
     ASSERT_THROW(S.get_angular_frequencies(0.1, 3, 10, false, true, {}), InvalidInputException);
+}
+
+TEST_F(discretizeTest, components_too_long_for_the_depth_warn_and_are_kept)
+{
+    const JonswapSpectrum S(5, 15, 1.2);
+    const DiracDirectionalSpreading D(PI / 2);
+    YamlStretching y;
+    const Stretching s(y);
+    std::vector<xdyn::Diagnostic> received;
+    xdyn::with_diagnostic_sink(
+        [&received](const xdyn::Diagnostic& d) { received.push_back(d); },
+        [&] {
+            const DiscreteDirectionalWaveSpectrum A =
+                discretize(S, D, 0.1, 6, 128, 1, 20, s, false);
+            ASSERT_EQ(128, A.k.size());
+        });
+    ASSERT_EQ(1, received.size());
+    ASSERT_EQ(xdyn::Severity::warning, received.front().severity);
 }

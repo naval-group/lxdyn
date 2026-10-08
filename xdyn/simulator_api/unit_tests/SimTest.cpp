@@ -21,6 +21,7 @@
 #include "xdyn/simulator_api/simulator_api.hpp"
 #include "xdyn/simulator_api/unit_tests/MapObserverTest.hpp"
 #include "xdyn/simulator_api/unit_tests/sim_with_mesh.hpp"
+#include "xdyn/wave_models/SurfaceElevationFromWaves.hpp"
 #include "xdyn/yaml_parser/SimulatorYamlParser.hpp"
 #include "xdyn/yaml_parser/check_input_yaml.hpp"
 #include "xdyn/yaml_parser/parse_output.hpp"
@@ -1375,6 +1376,28 @@ TEST_F(SimTest, should_throw_if_a_controller_has_an_unknown_type)
                 test_data::read("yaml/unknown_controller.yml"),
             scheduler),
         InvalidInputException);
+}
+
+TEST_F(SimTest, waves_should_use_the_finite_depth_dispersion_relation)
+{
+    const double h = 5;
+    // Shallow enough for the depth to change k, deep enough to avoid the shallow-water warning
+    const double omega = 1;
+    std::string yaml = test_data::read("yaml/simple_waves.yml");
+    boost::replace_all(
+        yaml,
+        "depth: {value: 0, unit: m}",
+        "depth: {value: " + std::to_string(h) + ", unit: m}");
+    boost::replace_all(
+        yaml,
+        "omega0: {value: 0.05, unit: rad/s}",
+        "omega0: {value: " + std::to_string(omega) + ", unit: rad/s}");
+    const EnvironmentAndFrames env = get_system(yaml, 0).get_env();
+    const auto waves = dynamic_cast<const SurfaceElevationFromWaves*>(env.w.get());
+    ASSERT_TRUE(waves != nullptr);
+    const std::vector<double> k = waves->get_models().at(0)->get_spectrum().k;
+    ASSERT_EQ(1, k.size());
+    ASSERT_DOUBLE_EQ(omega * omega, env.g * k.at(0) * std::tanh(k.at(0) * h));
 }
 
 namespace {

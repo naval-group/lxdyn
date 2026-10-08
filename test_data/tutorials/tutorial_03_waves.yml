@@ -15,7 +15,7 @@ environment models:
        equal energy bins: false
     spectra:
       - model: airy
-        depth: {value: 100, unit: m}
+        depth: {value: 0, unit: m}
         seed of the random data generator: 0
         stretching:
           delta: 1
@@ -29,7 +29,7 @@ environment models:
            Tp: {value: 15, unit: s}
            gamma: 1.2
       - model: airy
-        depth: {value: 100, unit: m}
+        depth: {value: 0, unit: m}
         seed of the random data generator: 10
         stretching:
           delta: 1
