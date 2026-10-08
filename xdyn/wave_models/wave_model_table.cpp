@@ -151,7 +151,7 @@ DiscreteDirectionalWaveSpectrum discrete_spectrum(
         "directional spreading",
         spectrum.directional_spreading_type,
         spectrum.directional_spreading_yaml);
-    if (spectrum.depth > 0) {
+    if (spectrum.depth == 0.0) {
         return discretize(
             *spectral_density,
             *directional_spreading,
