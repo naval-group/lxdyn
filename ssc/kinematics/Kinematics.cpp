@@ -126,9 +126,9 @@ public:
 
     kinematics::Transform get(const std::string& from_frame, const std::string& to_frame)
     {
-        ds.check_in(__PRETTY_FUNCTION__);
         if (from_frame == to_frame)
             return kinematics::identity(from_frame);
+        ds.check_in(__PRETTY_FUNCTION__);
         const std::string transform_name = make_transform_name(from_frame, to_frame);
         if (ds.provides<kinematics::Transform>(transform_name)) {
             ds.check_out();
