@@ -17,7 +17,7 @@ EkmanUWCurrentModel::EkmanUWCurrentModel(const Input& input)
     , bottom_ekman_depth(input.bottom_ekman_depth)
     , middle_velocity(input.middle_velocity)
     , middle_orientation(input.middle_orientation)
-    , f_and_sqrt_rho(input.f_and_sqrt_rho)
+    , f_times_rho(input.f_times_rho)
     , wind_angle(input.wind_angle)
     , wind_stress(input.wind_stress)
 {
@@ -63,7 +63,7 @@ EkmanUWCurrentModel::Input EkmanUWCurrentModel::parse(const std::string& yaml_in
     xdyn::yaml_parser::parse_uv(node["latitude"], latitude);
     xdyn::yaml_parser::parse_uv(node["top layer thickness"], input.top_ekman_depth);
     xdyn::yaml_parser::parse_uv(node["bottom layer thickness"], input.bottom_ekman_depth);
-    input.f_and_sqrt_rho = 2 * omega * std::sin(latitude) * std::sqrt(rho);
+    input.f_times_rho = 2 * omega * std::sin(latitude) * rho;
     return input;
 }
 
@@ -93,15 +93,12 @@ Eigen::Vector3d EkmanUWCurrentModel::get_top_layer_current(
     const double) const
 {
     const double z = position(2);
-    const double sgn_f = (f_and_sqrt_rho >= 0) ? 1.0 : -1.0;
-    const double V0 = std::sqrt(2) * M_PI * wind_stress / (top_ekman_depth * f_and_sqrt_rho);
+    const double sgn_f = (f_times_rho >= 0) ? 1.0 : -1.0;
+    const double V0 = std::sqrt(2) * M_PI * wind_stress / (top_ekman_depth * f_times_rho);
     const double decay_factor = top_ekman_depth / M_PI;
-    const double u =
-        middle_current(0) + sgn_f * V0 * std::exp(-z / decay_factor) *
-                                std::cos(M_PI / 4 - z / decay_factor - sgn_f * wind_angle);
-    const double v =
-        middle_current(1) + V0 * std::exp(-z / decay_factor) *
-                                std::sin(M_PI / 4 - z / decay_factor + sgn_f * wind_angle);
+    const double phase = M_PI / 4 - z / decay_factor + sgn_f * wind_angle;
+    const double u = middle_current(0) + sgn_f * V0 * std::exp(-z / decay_factor) * std::cos(phase);
+    const double v = middle_current(1) + V0 * std::exp(-z / decay_factor) * std::sin(phase);
     // Vertical velocity would have to be composed with the orbital velocities, which is not done
     // yet
     return Eigen::Vector3d(u, v, 0.);
