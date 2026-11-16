@@ -1378,6 +1378,41 @@ TEST_F(SimTest, should_throw_if_a_controller_has_an_unknown_type)
         InvalidInputException);
 }
 
+TEST_F(SimTest, a_damped_body_drifts_at_the_speed_of_a_uniform_current)
+{
+    std::string yaml = test_data::read("tutorials/tutorial_01_falling_ball.yml");
+    boost::replace_all(
+        yaml,
+        "environment models: []",
+        "environment models:\n"
+        "  - model: no waves\n"
+        "    constant sea elevation in NED frame: {value: 0, unit: m}\n"
+        "  - model: constant UW current\n"
+        "    velocity: {value: 1, unit: m/s}\n"
+        "    orientation: {value: 0, unit: deg}");
+    boost::replace_all(yaml, "u: {value: 1, unit: m/s}", "u: {value: 0, unit: m/s}");
+    // Mass 1E6 kg against 1E6 N.s/m: the velocity relative to the water decays in 1 s
+    boost::replace_all(
+        yaml,
+        "      - model: gravity",
+        "      - model: linear damping\n"
+        "        damping matrix at the center of gravity projected in the body frame:\n"
+        "            row 1: [1E6,0,0,0,0,0]\n"
+        "            row 2: [0,1E6,0,0,0,0]\n"
+        "            row 3: [0,0,1E6,0,0,0]\n"
+        "            row 4: [0,0,0,1E6,0,0]\n"
+        "            row 5: [0,0,0,0,1E6,0]\n"
+        "            row 6: [0,0,0,0,0,1E6]");
+    const double dt = 0.1;
+    const size_t steps_in_last_second = 10;
+    ssc::solver::Scheduler scheduler(0, 30, dt);
+    const auto res = simulate<ssc::solver::RK4Stepper>(yaml, scheduler);
+    const auto& one_second_earlier = res.at(res.size() - 1 - steps_in_last_second);
+    const double ground_speed =
+        (body0(res.back()).x() - body0(one_second_earlier).x()) / (steps_in_last_second * dt);
+    ASSERT_NEAR(1, ground_speed, 1E-6);
+}
+
 TEST_F(SimTest, waves_should_use_the_finite_depth_dispersion_relation)
 {
     const double h = 5;
