@@ -27,8 +27,7 @@ constexpr int WEBSOCKET_PORT = 1234;
 #include <ctime>
 #include <string>
 
-std::string current_date_time();
-std::string current_date_time()
+inline std::string current_date_time()
 {
     time_t now = time(nullptr);
     struct tm tstruct{};
