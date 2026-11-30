@@ -231,18 +231,18 @@
           ${pkgs.lib.concatMapStrings (b: "cp ${xdynStatic}/bin/${b} $out/bin/\n") binaries}
           ${pkgs.lib.optionalString libraries "cp -r ${xdynStatic}/lib $out/"}
         '';
-      # For consumers such as LOTUSim: the other binaries include a `gz` that would shadow Gazebo's.
+      # For consumers such as LOTUSim: the binary, and libxdyn beside it.
       xdyn = pickXdyn {
         pname = "xdyn";
-        binaries = [ "xdyn" "xdyn-for-cs" "xdyn-for-me" ];
+        binaries = [ "xdyn" ];
         libraries = true;
-        description = "xdyn simulator binaries, libc++, static x86_64-linux-musl";
+        description = "the xdyn binary and libxdyn, libc++, static x86_64-linux-musl";
       };
-      # The deploy image's: FROM scratch has no Gazebo to shadow.
+      # The deploy image's: the binary alone.
       xdyn-deploy = pickXdyn {
         pname = "xdyn-deploy";
-        binaries = [ "xdyn" "xdyn-for-cs" "xdyn-for-me" "gz" ];
-        description = "the binaries the deploy image ships, static x86_64-linux-musl";
+        binaries = [ "xdyn" ];
+        description = "the binary the deploy image ships, static x86_64-linux-musl";
       };
 
       # lastModifiedDate is YYYYMMDDHHMMSS; dockerTools defaults to the epoch.

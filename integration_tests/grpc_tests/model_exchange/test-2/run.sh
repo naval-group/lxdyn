@@ -6,7 +6,7 @@ set -eu
 scenario model_exchange-2
 demos
 
-serve xdyn "$BIN/xdyn-for-me" tutorial_15_gm.yml --grpc -p 9002
+serve xdyn "$BIN/xdyn" serve-me tutorial_15_gm.yml --grpc -p 9002
 wait_port 9002
 
 pytest tests.py

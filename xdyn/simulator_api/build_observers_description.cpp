@@ -25,28 +25,6 @@ void add_wave_spectra(ObserverPtr& observer, const Sim& sys)
     }
 }
 
-std::string serialize_command(const RunOptions& inputData)
-{
-    std::stringstream s;
-    s << "xdyn ";
-    if (not inputData.yaml_filenames.empty())
-        s << "-y ";
-    for (const auto& f : inputData.yaml_filenames) {
-        s << f << " ";
-    }
-    s << " --tstart " << inputData.tstart << " ";
-    s << " --tend " << inputData.tend << " ";
-    s << " --dt " << inputData.initial_timestep << " ";
-    s << " --solver " << inputData.solver;
-    if (not(inputData.output_filename.empty())) {
-        s << " -o " << inputData.output_filename;
-    }
-    if (not(inputData.wave_output.empty())) {
-        s << " -w " << inputData.wave_output;
-    }
-    return s.str();
-}
-
 void add_observer_from_cli_dash_o_option(const RunOptions& input_data, ListOfObservers& out);
 void add_observer_from_cli_dash_o_option(const RunOptions& input_data, ListOfObservers& out)
 {

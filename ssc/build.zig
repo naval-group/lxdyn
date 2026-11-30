@@ -99,7 +99,7 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile, test_ste
         m.addCSourceFiles(.{ .root = b.path(src), .files = root.sourcesIn(b, src, ".cpp"), .flags = cpp });
         m.addCSourceFiles(.{ .root = b.path(src), .files = root.sourcesIn(b, src, ".c"), .flags = f.c });
     }
-    m.addCSourceFiles(.{ .root = b.path("xdyn/executables"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
+    m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
     m.linkLibrary(libxdyn);
     m.addObjectFile(.{ .cwd_relative = b.fmt("{s}/libxdyndeps_test.a", .{ctx.deps_root}) });
     ctx.linkDeps(m);

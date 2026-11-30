@@ -6,7 +6,7 @@ set -eu
 
 scenario waves_server
 
-serve waves_server "$BIN/xdyn-grpc-airy" -p 50051
+serve waves_server "$BIN/xdyn" serve-waves -p 50051
 wait_port 50051
 
 pytest tests.py

@@ -121,7 +121,8 @@ void Hdf5Observer::write_before_simulation(
 void Hdf5Observer::write_command_line_before_simulation(const std::string& command_line)
 {
     if (should_serialize("command line")) {
-        write_before_simulation(command_line, DataAddressing({"command"}, "CLI command"));
+        if (not(command_line.empty()))
+            write_before_simulation(command_line, DataAddressing({"command"}, "CLI command"));
         // Should only be serialized at the beginning of the simulation, otherwise xdyn
         // will attempt to serialize it at each timestep & will fail
         remove_variable("command line");

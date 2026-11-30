@@ -56,6 +56,8 @@ typedef struct {
     // NaN when not given
     double tend;
     bool debug;
+    // the command line as typed, which the HDF5 output records
+    const char* command_line;
 } xdyn_run_options;
 
 typedef struct {

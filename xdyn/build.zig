@@ -1,23 +1,8 @@
-// xdyn's own code: its half of libxdyn, the executables, and the unit-test runner.
+// xdyn's own code: its half of libxdyn, the xdyn executable, and the unit-test runners.
 // Sources are globbed, so a new .cpp under xdyn/<module>/ or its unit_tests/ registers itself.
 const std = @import("std");
 const root = @import("../build.zig");
 const proto = @import("../proto/build.zig");
-
-const Executable = struct {
-    name: []const u8,
-    source: []const u8,
-};
-
-const executables = [_]Executable{
-    .{ .name = "xdyn", .source = "xdyn/executables/xdyn.cpp" },
-    .{ .name = "gz", .source = "xdyn/executables/gz.cpp" },
-    .{ .name = "xdyn-for-cs", .source = "xdyn/executables/xdyn_for_cs.cpp" },
-    .{ .name = "xdyn-for-me", .source = "xdyn/executables/xdyn_for_me.cpp" },
-    .{ .name = "xdyn-grpc-airy", .source = "xdyn/executables/xdyn_grpc_airy.cpp" },
-    .{ .name = "test_orbital_velocities", .source = "xdyn/executables/test_orbital_velocities_and_dynamic_pressures.cpp" },
-    .{ .name = "convert_quaternion_to_euler", .source = "xdyn/executables/convert_quaternion_to_euler.cpp" },
-};
 
 // Warnings the tree already satisfies, kept satisfied by -Werror: a warning nobody promotes is one nobody sees.
 pub const warning_flags = [_][]const u8{
@@ -72,18 +57,20 @@ fn release() []const u8 {
         version;
 }
 
-pub fn addExecutables(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
+// One binary for every command: the command line in Zig, the commands through the C API.
+pub fn addExecutable(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
     const b = ctx.b;
-    for (executables) |spec| {
-        const m = ctx.module(.{});
-        m.addCSourceFiles(.{ .root = b.path("."), .files = &.{spec.source}, .flags = ctx.cpp_flags });
-        m.linkLibrary(libxdyn);
-        ctx.linkDeps(m);
-        const exe = b.addExecutable(.{ .name = spec.name, .root_module = m });
-        exe.step.dependOn(ctx.codegen.step);
-        if (!ctx.isWindows()) exe.pie = false; // the closure may be non-PIC; PIE is N/A on COFF
-        b.installArtifact(exe);
-    }
+    const m = ctx.module(.{});
+    m.root_source_file = b.path("xdyn/main.zig");
+    m.addImport("c_api", cApi(ctx));
+    m.addImport("version", versionHeader(ctx));
+    m.linkLibrary(libxdyn);
+    ctx.linkDeps(m);
+    // UTF-8 as the process code page: the arguments arrive in UTF-8, and the C++ opens files by narrow path.
+    const exe = b.addExecutable(.{ .name = "xdyn", .root_module = m, .win32_manifest = b.path("xdyn/xdyn.manifest") });
+    exe.step.dependOn(ctx.codegen.step);
+    if (!ctx.isWindows()) exe.pie = false; // the closure may be non-PIC; PIE is N/A on COFF
+    b.installArtifact(exe);
 }
 
 // run_all_tests, with gtest and gmock from the closure: `zig build test`.
@@ -91,7 +78,7 @@ pub fn addExecutables(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) vo
 pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Build.Step {
     const b = ctx.b;
     const m = ctx.module(.{});
-    m.addCSourceFiles(.{ .root = b.path("xdyn/executables"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
+    m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
     // Absolute, so a test finds its fixtures wherever the suite is started from.
     const test_data = b.fmt("-DXDYN_TEST_DATA_DIR=\"{s}\"", .{root.fromRoot(b, "test_data")});
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = unitTestSources(b), .flags = root.concat(b, ctx.cpp_flags, &.{test_data}) });
@@ -111,26 +98,32 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Bui
     run.addPassthruArgs();
     const step = b.step("test", "Run all unit tests");
     step.dependOn(&run.step);
-    step.dependOn(addCliTests(ctx, libxdyn));
+    step.dependOn(addCliTests(ctx));
     return step;
 }
 
-// run_cli_tests: the Zig command line's tests, and its parity with the C++ parsers it replaces.
-fn addCliTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Build.Step {
+// run_cli_tests: the command line's tests, Zig alone.
+fn addCliTests(ctx: *const root.Ctx) *std.Build.Step {
     const b = ctx.b;
-    const m = ctx.module(.{});
-    m.root_source_file = b.path("xdyn/cli/tests.zig");
-    m.optimize = .ReleaseSafe; // a test reading the wrong union field panics instead of passing
+    const m = b.createModule(.{
+        .root_source_file = b.path("xdyn/cli/tests.zig"),
+        .target = ctx.target,
+        .optimize = .ReleaseSafe, // a test reading the wrong union field panics instead of passing
+    });
     m.addImport("c_api", cApi(ctx));
-    m.addCSourceFile(.{ .file = b.path("xdyn/cli/parity/cpp_parsers.cpp"), .flags = ctx.cpp_flags });
-    m.linkLibrary(libxdyn);
-    ctx.linkDeps(m);
 
     const exe = b.addTest(.{ .name = "run_cli_tests", .root_module = m });
-    exe.step.dependOn(ctx.codegen.step);
-    if (!ctx.isWindows()) exe.pie = false;
     b.installArtifact(exe);
     return &b.addRunArtifact(exe).step;
+}
+
+// xdyn_version.h as a Zig module: the banner reads the stamp the C++ reads.
+fn versionHeader(ctx: *const root.Ctx) *std.Build.Module {
+    return ctx.b.addTranslateC(.{
+        .root_source_file = ctx.codegen.version.path(ctx.b, "xdyn_version.h"),
+        .target = ctx.target,
+        .optimize = ctx.optimize,
+    }).createModule();
 }
 
 // xdyn.h as a Zig module: the one definition of the options both languages read.
@@ -158,7 +151,6 @@ fn moduleDirs(b: *std.Build) []const []const u8 {
 fn moduleSources(b: *std.Build) []const []const u8 {
     var found: std.ArrayList([]const u8) = .empty;
     for (moduleDirs(b)) |dir| {
-        if (std.mem.eql(u8, dir, "executables")) continue;
         for (root.sourcesIn(b, b.pathJoin(&.{ "xdyn", dir }), ".cpp")) |name|
             found.append(b.allocator, b.pathJoin(&.{ dir, name })) catch @panic("OOM");
     }

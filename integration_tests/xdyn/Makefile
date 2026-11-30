@@ -33,9 +33,6 @@ all: invalid_yaml_returns_non_zero_error_code \
 BIN            ?= $(shell sh $(CURDIR)/../../tools/build-dir.sh)/bin
 WORK           ?= $(abspath $(CURDIR)/../../build/scratch/integration-tests)
 XDYN           ?= $(BIN)/xdyn
-XDYN_FOR_CS    ?= $(BIN)/xdyn-for-cs
-XDYN_FOR_ME    ?= $(BIN)/xdyn-for-me
-GZ             ?= $(BIN)/gz
 TEST_DATA      ?= $(abspath $(CURDIR)/../../test_data)
 H5DUMP         ?= h5dump
 # check_output_size.py needs h5py + numpy, so the default is the venv uv builds from
@@ -72,9 +69,9 @@ invalid_yaml_returns_non_zero_error_code: demos
 	    && mv corrupt.yml tutorial_01_falling_ball.yml
 	@echo "Testing if this invalid YAML triggers a non-zero return code of xdyn..."
 	@cd $(WORK) && { $(XDYN) --dt 1 --tend 1 tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
-	@cd $(WORK) && { $(XDYN_FOR_CS) --dt 1 -p 9002 tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
-	@cd $(WORK) && { $(XDYN_FOR_ME) -p 9002 tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
-	@cd $(WORK) && { $(GZ) --dphi=1 --phi_max=1 -s cube.stl tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
+	@cd $(WORK) && { $(XDYN) serve-cs --dt 1 -p 9002 tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
+	@cd $(WORK) && { $(XDYN) serve-me -p 9002 tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
+	@cd $(WORK) && { $(XDYN) gz --dphi=1 --phi_max=1 -s cube.stl tutorial_01_falling_ball.yml && ${WRONG_ERROR_CODE} || ${EXPECTED_ERROR_CODE}; }
 
 time_range_is_an_input_error: demos
 	@echo "Checking that a missing --tend and an end before the start are input errors..."

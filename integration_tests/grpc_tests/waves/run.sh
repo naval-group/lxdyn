@@ -12,7 +12,7 @@ demos
 serve waves_server "$PYTHON" "$SRC/airy_server.py"
 wait_port 50051
 
-serve xdyn "$BIN/xdyn-for-cs" tutorial_09_gRPC_wave_model.yml -g --dt 1 -p 9002
+serve xdyn "$BIN/xdyn" serve-cs tutorial_09_gRPC_wave_model.yml -g --dt 1 -p 9002
 wait_port 9002
 
 pytest tests.py

@@ -64,7 +64,7 @@ if "$REPO/build/venv/grpc/bin/python" -c \
     'import socket,sys; s=socket.socket(); s.settimeout(0.5); sys.exit(0 if s.connect_ex(("127.0.0.1",9002))==0 else 1)' 2>/dev/null
 then
     echo "port 9002 is already in use -- a previous run probably leaked a server:" >&2
-    pgrep -af "xdyn-for" >&2 || true
+    pgrep -af "xdyn serve" >&2 || true
     exit 1
 fi
 
@@ -72,7 +72,7 @@ fi
 echo "--- 1/3  image starts and reports its version"
 "$CONTAINER" run --rm "$IMAGE" --help > help.txt 2>&1 \
     || { echo "xdyn --help failed inside the image:"; cat help.txt; exit 1; }
-grep -q "USAGE" help.txt || { echo "unexpected --help output:"; cat help.txt; exit 1; }
+grep -q "Usage:" help.txt || { echo "unexpected --help output:"; cat help.txt; exit 1; }
 
 # --- 2. the image simulates, writing to a bind mount ------------------------------------
 # This is what exercises the uid mapping: if --userns is wrong, out.csv appears owned by a
@@ -90,7 +90,7 @@ echo "    out.csv: $lines lines, owned by $(ls -l out.csv | awk '{print $3}')"
 # --- 3. the image serves gRPC on a published port -----------------------------------------
 echo "--- 3/3  image serves gRPC on a published port"
 "$CONTAINER" run -d --name "$NAME" $USERNS -p 127.0.0.1:9002:9002 -v "$WORK:/data" \
-    --entrypoint /usr/bin/xdyn-for-me "$IMAGE" tutorial_01_falling_ball.yml --grpc -p 9002 > /dev/null
+    "$IMAGE" serve-me tutorial_01_falling_ball.yml --grpc -p 9002 > /dev/null
 
 # A gRPC channel, not a TCP connect: podman's forwarder accepts before the container binds.
 if ! "$REPO/build/venv/grpc/bin/python" - <<'PY'

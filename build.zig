@@ -3,7 +3,6 @@
 const std = @import("std");
 const builtin = @import("builtin");
 const xdyn = @import("xdyn/build.zig");
-const external = @import("external/build.zig");
 const ssc = @import("ssc/build.zig");
 const proto = @import("proto/build.zig");
 const deps = @import("tools/deps/build.zig");
@@ -37,12 +36,11 @@ pub fn build(b: *std.Build) void {
     const lib = ctx.module(.{});
     ssc.addSources(&ctx, lib);
     xdyn.addSources(&ctx, lib);
-    external.addThirdparty(&ctx, lib);
     const libxdyn = b.addLibrary(.{ .name = "xdyn", .root_module = lib, .linkage = .static });
     libxdyn.step.dependOn(ctx.codegen.step);
     b.installArtifact(libxdyn);
 
-    xdyn.addExecutables(&ctx, libxdyn);
+    xdyn.addExecutable(&ctx, libxdyn);
     if (b.option(bool, "tests", "Build the unit suites (default: true; the release lanes leave them out)") orelse true)
         ssc.addTests(&ctx, libxdyn, xdyn.addTests(&ctx, libxdyn));
     python.add(&ctx, libxdyn); // opt-in: zig build python

@@ -108,8 +108,9 @@ pub const gz: Command(c.xdyn_gz_options) = .{
     },
 };
 
-/// Every command takes it; the parser handles it before the table.
+/// Every command takes them; the parser handles them before the table.
 pub const help: Option = .{ .long = "help", .short = 'h', .field = "", .kind = .flag, .group = .other, .help = "Print this help." };
+pub const version: Option = .{ .long = "version", .field = "", .kind = .flag, .group = .other, .help = "Print xdyn's version and the commit it was built from." };
 
 /// `xdyn <name>` reaches each; a command line without one is `run`'s.
 pub const commands = .{ run, serve_cs, serve_me, serve_waves, gz };
