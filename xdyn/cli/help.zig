@@ -3,28 +3,36 @@ const std = @import("std");
 const options = @import("options.zig");
 const Option = options.Option;
 const Writer = std.Io.Writer;
+const Terminal = std.Io.Terminal;
 
 const indent = 2;
 /// Where descriptions start; a longer option name puts its description on the next line.
 const description_column = 30;
 
-pub fn write(comptime command: anytype, w: *Writer, terminal_width: usize) Writer.Error!void {
+/// Headings in bold and option names in cyan, when `t` takes colour.
+pub fn write(comptime command: anytype, t: Terminal, terminal_width: usize) Terminal.SetColorError!void {
+    const w = t.writer;
     const width = @max(terminal_width, description_column + 30);
     const run = comptime std.mem.eql(u8, command.name, "run");
-    try w.print("Usage: xdyn {s} [options] <yaml file>...\n\n", .{if (run) "[run]" else command.name});
+    try bold(t, "Usage:");
+    try w.print(" xdyn {s} [options] <yaml file>...\n\n", .{if (run) "[run]" else command.name});
     try paragraph(w, command.summary, 0, 0, width);
     const all = command.options ++ [_]Option{ options.help, options.version };
     inline for (comptime std.meta.tags(options.Group)) |group| {
         if (comptime inGroup(all, group)) {
-            try w.print("\n{s}:\n", .{heading(group)});
-            inline for (all) |option| if (option.group == group) try entry(option, w, width);
+            try w.writeByte('\n');
+            try bold(t, comptime heading(group) ++ ":");
+            try w.writeByte('\n');
+            inline for (all) |option| if (option.group == group) try entry(option, t, width);
         }
     }
     if (run) {
-        try w.writeAll("\nCommands:\n");
+        try w.writeByte('\n');
+        try bold(t, "Commands:");
+        try w.writeByte('\n');
         inline for (options.commands) |other| {
             try w.splatByteAll(' ', indent);
-            try w.writeAll(other.name);
+            try coloured(t, .cyan, other.name);
             try w.splatByteAll(' ', description_column - indent - other.name.len);
             try paragraph(w, other.summary, description_column, description_column, width);
         }
@@ -52,10 +60,11 @@ pub fn banner(w: *Writer, version: []const u8, commit: []const u8) Writer.Error!
     , .{ version, commit });
 }
 
-fn entry(comptime option: Option, w: *Writer, width: usize) Writer.Error!void {
+fn entry(comptime option: Option, t: Terminal, width: usize) Terminal.SetColorError!void {
+    const w = t.writer;
     const name = comptime label(option);
     try w.splatByteAll(' ', indent);
-    try w.writeAll(name);
+    try coloured(t, .cyan, name);
     var column = indent + name.len;
     if (column + 2 > description_column) {
         try w.writeByte('\n');
@@ -109,7 +118,17 @@ fn paragraph(w: *Writer, text: []const u8, column: usize, hanging: usize, width:
     try w.writeByte('\n');
 }
 
-fn heading(group: options.Group) []const u8 {
+fn bold(t: Terminal, text: []const u8) Terminal.SetColorError!void {
+    try coloured(t, .bold, text);
+}
+
+fn coloured(t: Terminal, color: Terminal.Color, text: []const u8) Terminal.SetColorError!void {
+    try t.setColor(color);
+    try t.writer.writeAll(text);
+    try t.setColor(.reset);
+}
+
+fn heading(comptime group: options.Group) []const u8 {
     return switch (group) {
         .input => "Input",
         .simulation => "Simulation",
@@ -127,9 +146,13 @@ fn inGroup(comptime all: []const Option, group: options.Group) bool {
 const testing = std.testing;
 
 fn render(comptime command: anytype, width: usize) ![]u8 {
+    return renderIn(command, width, .no_color);
+}
+
+fn renderIn(comptime command: anytype, width: usize, mode: Terminal.Mode) ![]u8 {
     var out: Writer.Allocating = .init(testing.allocator);
     errdefer out.deinit();
-    try write(command, &out.writer, width);
+    try write(command, .{ .writer = &out.writer, .mode = mode }, width);
     return out.toOwnedSlice();
 }
 
@@ -173,4 +196,21 @@ test "run's help lists the commands" {
     try testing.expect(std.mem.startsWith(u8, text, "Usage: xdyn [run] [options]"));
     inline for (options.commands) |command|
         try testing.expect(std.mem.find(u8, text, "\n  " ++ command.name ++ " ") != null);
+}
+
+test "colour adds escape codes and leaves the layout as it is" {
+    const plain = try render(options.serve_cs, 80);
+    defer testing.allocator.free(plain);
+    const colour = try renderIn(options.serve_cs, 80, .escape_codes);
+    defer testing.allocator.free(colour);
+    try testing.expect(colour.len > plain.len);
+    var stripped: std.ArrayList(u8) = .empty;
+    defer stripped.deinit(testing.allocator);
+    var i: usize = 0;
+    while (i < colour.len) : (i += 1) {
+        if (colour[i] == 0x1b) {
+            i = std.mem.findScalarPos(u8, colour, i, 'm').?;
+        } else try stripped.append(testing.allocator, colour[i]);
+    }
+    try testing.expectEqualStrings(plain, stripped.items);
 }

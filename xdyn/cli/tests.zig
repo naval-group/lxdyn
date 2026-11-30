@@ -7,6 +7,7 @@ test {
     _ = command_line;
     _ = @import("parse.zig");
     _ = @import("help.zig");
+    _ = @import("report.zig");
 }
 
 /// Each C options struct as `field=value` lines; a NULL string reads as "", which the C API
