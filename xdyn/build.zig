@@ -7,14 +7,13 @@ const proto = @import("../proto/build.zig");
 const Executable = struct {
     name: []const u8,
     source: []const u8,
-    protos: []const []const u8 = &.{},
 };
 
 const executables = [_]Executable{
     .{ .name = "xdyn", .source = "xdyn/executables/xdyn.cpp" },
     .{ .name = "gz", .source = "xdyn/executables/gz.cpp" },
-    .{ .name = "xdyn-for-cs", .source = "xdyn/executables/xdyn_for_cs.cpp", .protos = &.{"cosimulation"} },
-    .{ .name = "xdyn-for-me", .source = "xdyn/executables/xdyn_for_me.cpp", .protos = &.{"model_exchange"} },
+    .{ .name = "xdyn-for-cs", .source = "xdyn/executables/xdyn_for_cs.cpp" },
+    .{ .name = "xdyn-for-me", .source = "xdyn/executables/xdyn_for_me.cpp" },
     .{ .name = "xdyn-grpc-airy", .source = "xdyn/executables/xdyn_grpc_airy.cpp" },
     .{ .name = "test_orbital_velocities", .source = "xdyn/executables/test_orbital_velocities_and_dynamic_pressures.cpp" },
     .{ .name = "convert_quaternion_to_euler", .source = "xdyn/executables/convert_quaternion_to_euler.cpp" },
@@ -53,7 +52,7 @@ pub fn addSources(ctx: *const root.Ctx, lib: *std.Build.Module) void {
 
     // xdyn/<module>/*.cpp: depth 2 leaves xdyn/*/unit_tests/ to the test runner.
     lib.addCSourceFiles(.{ .root = b.path("xdyn"), .files = moduleSources(b), .flags = cpp });
-    proto.addSources(ctx, lib, &.{ "wave_types", "wave_grpc", "force", "controller" });
+    proto.addSources(ctx, lib, &.{ "wave_types", "wave_grpc", "force", "controller", "cosimulation", "model_exchange" });
 }
 
 // XDYN_VERSION and XDYN_COMMIT, in the build cache: only the files that include it recompile.
@@ -78,7 +77,6 @@ pub fn addExecutables(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) vo
     for (executables) |spec| {
         const m = ctx.module(.{});
         m.addCSourceFiles(.{ .root = b.path("."), .files = &.{spec.source}, .flags = ctx.cpp_flags });
-        proto.addSources(ctx, m, spec.protos);
         m.linkLibrary(libxdyn);
         ctx.linkDeps(m);
         const exe = b.addExecutable(.{ .name = spec.name, .root_module = m });
