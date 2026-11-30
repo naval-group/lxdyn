@@ -109,9 +109,37 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Bui
     _ = scratch.add(".keep", "");
     run.setCwd(scratch.getDirectory());
     run.addPassthruArgs();
-    const step = b.step("test", "Run all C++ unit tests");
+    const step = b.step("test", "Run all unit tests");
     step.dependOn(&run.step);
+    step.dependOn(addCliTests(ctx, libxdyn));
     return step;
+}
+
+// run_cli_tests: the Zig command line's tests, and its parity with the C++ parsers it replaces.
+fn addCliTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Build.Step {
+    const b = ctx.b;
+    const m = ctx.module(.{});
+    m.root_source_file = b.path("xdyn/cli/tests.zig");
+    m.optimize = .ReleaseSafe; // a test reading the wrong union field panics instead of passing
+    m.addImport("c_api", cApi(ctx));
+    m.addCSourceFile(.{ .file = b.path("xdyn/cli/parity/cpp_parsers.cpp"), .flags = ctx.cpp_flags });
+    m.linkLibrary(libxdyn);
+    ctx.linkDeps(m);
+
+    const exe = b.addTest(.{ .name = "run_cli_tests", .root_module = m });
+    exe.step.dependOn(ctx.codegen.step);
+    if (!ctx.isWindows()) exe.pie = false;
+    b.installArtifact(exe);
+    return &b.addRunArtifact(exe).step;
+}
+
+// xdyn.h as a Zig module: the one definition of the options both languages read.
+fn cApi(ctx: *const root.Ctx) *std.Build.Module {
+    return ctx.b.addTranslateC(.{
+        .root_source_file = ctx.b.path("xdyn/c_api/xdyn.h"),
+        .target = ctx.target,
+        .optimize = ctx.optimize,
+    }).createModule();
 }
 
 fn moduleDirs(b: *std.Build) []const []const u8 {
