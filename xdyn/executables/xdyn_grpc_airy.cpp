@@ -4,12 +4,14 @@
  */
 #include <cstdlib>
 #include <iostream>
+#include <vector>
 
 #include <google/protobuf/stubs/common.h>
 
+#include "xdyn/c_api/xdyn.h"
 #include "xdyn/cli/display_command_line_arguments.hpp"
+#include "xdyn/cli/to_c_api.hpp"
 #include "xdyn/servers/ServerOptions.hpp"
-#include "xdyn/servers/serve_waves.hpp"
 #include "xdyn/simulator_api/ErrorReporter.hpp"
 
 constexpr const char* xdyn_grpc_airy_description =
@@ -71,8 +73,9 @@ int main(int argc, char** argv)  // NOLINT(bugprone-exception-escape): --debug l
         return EXIT_FAILURE;
     if (not(parsed))
         return EXIT_SUCCESS;
-    const bool succeeded =
-        succeeds(error_outputter, options.catch_exceptions, [&options] { serve_waves(options); });
+    std::vector<const char*> yaml;
+    const auto c_options = to_c_api(options, yaml);
+    const int status = xdyn_serve_waves(&c_options, nullptr, nullptr);
     google::protobuf::ShutdownProtobufLibrary();
-    return succeeded ? EXIT_SUCCESS : EXIT_FAILURE;
+    return status == XDYN_OK ? EXIT_SUCCESS : EXIT_FAILURE;
 }

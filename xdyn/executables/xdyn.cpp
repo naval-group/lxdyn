@@ -5,14 +5,17 @@
  *      Author: cady
  */
 
+#include "xdyn/c_api/xdyn.h"
+
 #include <cstdlib>
+#include <vector>
 
 #include <google/protobuf/stubs/common.h>
 
 #include "xdyn/cli/parse_XdynCommandLineArguments.hpp"
+#include "xdyn/cli/to_c_api.hpp"
 #include "xdyn/simulator_api/ErrorReporter.hpp"
 #include "xdyn/simulator_api/RunOptions.hpp"
-#include "xdyn/simulator_api/run.hpp"
 
 int main(int argc, char** argv)  // NOLINT(bugprone-exception-escape): --debug leaves exceptions
                                  // uncaught for the debugger
@@ -29,8 +32,9 @@ int main(int argc, char** argv)  // NOLINT(bugprone-exception-escape): --debug l
         return EXIT_FAILURE;
     if (not(parsed))
         return EXIT_SUCCESS;
-    const bool succeeded =
-        succeeds(error_outputter, options.catch_exceptions, [&options] { run(options); });
+    std::vector<const char*> yaml;
+    const auto c_options = to_c_api(options, yaml);
+    const int status = xdyn_run(&c_options, nullptr, nullptr);
     google::protobuf::ShutdownProtobufLibrary();
-    return succeeded ? EXIT_SUCCESS : EXIT_FAILURE;
+    return status == XDYN_OK ? EXIT_SUCCESS : EXIT_FAILURE;
 }

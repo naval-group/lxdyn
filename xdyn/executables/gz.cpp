@@ -10,12 +10,14 @@
 #include <cstdlib>
 #include <exception>
 #include <iostream>
+#include <vector>
 
 #include <boost_program_options_descriptions/OptionPrinter.hpp>
 #include <google/protobuf/stubs/common.h>
 
+#include "xdyn/c_api/xdyn.h"
 #include "xdyn/cli/display_command_line_arguments.hpp"
-#include "xdyn/simulator_api/ErrorReporter.hpp"
+#include "xdyn/cli/to_c_api.hpp"
 
 po::options_description gz_options(GZOptions& input_data);
 po::options_description gz_options(GZOptions& input_data)
@@ -43,7 +45,6 @@ po::options_description gz_options(GZOptions& input_data)
 int main(int argc, char** argv)
 {
     GZOptions options;
-    ErrorReporter error_outputter;
     try {
         const po::options_description desc = gz_options(options);
         if (argc == 1 or parse_input(argc, argv, desc).help) {
@@ -54,7 +55,9 @@ int main(int argc, char** argv)
         std::cerr << e.what() << std::endl;
         return EXIT_FAILURE;
     }
-    const bool succeeded = succeeds(error_outputter, true, [&options] { gz(options); });
+    std::vector<const char*> yaml;
+    const auto c_options = to_c_api(options, yaml);
+    const int status = xdyn_gz(&c_options, nullptr, nullptr);
     google::protobuf::ShutdownProtobufLibrary();
-    return succeeded ? EXIT_SUCCESS : EXIT_FAILURE;
+    return status == XDYN_OK ? EXIT_SUCCESS : EXIT_FAILURE;
 }
