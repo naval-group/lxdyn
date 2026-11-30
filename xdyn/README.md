@@ -12,7 +12,7 @@ One folder per module, each named after what it holds. A module's tests are in i
 | `wave_models/` | the free surfaces (`waves`, `no waves`), wave models, spectra, spreadings, discretization, and `wave_model_table.cpp` |
 | `observers/` | the CSV, TSV, JSON, map, HDF5 and websocket outputs, and `ListOfObservers` |
 | `servers/` | `xdyn serve-cs`, `serve-me` and `serve-waves`: the servers and their gRPC and websocket services |
-| `cli/` | the command line, in Zig: the option tables, the parser and the help |
+| `cli/` | the command line, in Zig: the option tables, the parser, the help and the diagnostics on stderr |
 | `c_api/` | the C interface each command runs through |
 | `input/` | the parsed input types, `YamlSimulatorInput` and its parts |
 | `yaml_parser/` | YAML to `input/`; the one module whose headers name yaml-cpp |
