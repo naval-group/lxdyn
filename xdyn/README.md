@@ -11,9 +11,9 @@ One folder per module, each named after what it holds. A module's tests are in i
 | `current_models/` | `UWCurrentModel`, its implementations, `Seabed`, and `current_model_table.cpp` |
 | `wave_models/` | the free surfaces (`waves`, `no waves`), wave models, spectra, spreadings, discretization, and `wave_model_table.cpp` |
 | `observers/` | the CSV, TSV, JSON, map, HDF5 and websocket outputs, and `ListOfObservers` |
-| `servers/` | `xdyn-for-cs` and `xdyn-for-me`: the simulation servers and their gRPC and websocket services |
-| `cli/` | command-line parsing and error reporting for the executables |
-| `executables/` | the `main` of each executable and of `run_all_tests` |
+| `servers/` | `xdyn serve-cs`, `serve-me` and `serve-waves`: the servers and their gRPC and websocket services |
+| `cli/` | the command line, in Zig: the option tables, the parser and the help |
+| `c_api/` | the C interface each command runs through |
 | `input/` | the parsed input types, `YamlSimulatorInput` and its parts |
 | `yaml_parser/` | YAML to `input/`; the one module whose headers name yaml-cpp |
 | `hydro_db/` | HDB and Precal files: grammar, parsers, radiation damping, RAO interpolation |

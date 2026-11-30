@@ -22,7 +22,7 @@ void write_before_simulation(
 {
     for (auto o : observers.get()) {
         add_wave_spectra(o, sys);
-        o->write_command_line_before_simulation(serialize_command(options));
+        o->write_command_line_before_simulation(options.command_line);
         for (const auto& body : sys.get_bodies()) {
             const auto& states = body->get_states();
             o->write_before_simulation(

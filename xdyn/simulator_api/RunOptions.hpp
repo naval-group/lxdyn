@@ -15,6 +15,8 @@ struct RunOptions {
     // NaN until set, so a missing --tend differs from --tend 0
     double tend{std::numeric_limits<double>::quiet_NaN()};
     bool catch_exceptions{false};
+    // as typed, for the HDF5 output: empty when no command line ran the simulation
+    std::string command_line;
 };
 
 void validate(const RunOptions& options);

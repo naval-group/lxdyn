@@ -104,6 +104,7 @@ int xdyn_run(const xdyn_run_options* options, const xdyn_diagnostic_fn fn, void*
             to.initial_timestep = from.dt;
             to.tstart = from.tstart;
             to.tend = from.tend;
+            assign(to.command_line, from.command_line);
             run(to);
         });
 }

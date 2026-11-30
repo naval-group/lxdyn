@@ -7,6 +7,7 @@
 
 #include "xdyn/wave_models/unit_tests/AiryTest.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 #include "xdyn/input/YamlWaveModelInput.hpp"
@@ -1030,5 +1031,61 @@ TEST_F(
         const std::vector<double> z{eta.at(0) - 0.1};
         ASSERT_DOUBLE_EQ(0, wave.get_dynamic_pressure(rho, g, x, y, z, eta, t).at(0));
         ASSERT_DOUBLE_EQ(0, wave.get_orbital_velocity(g, x, y, z, t, eta).m.col(0).norm());
+    }
+}
+
+// The one case with stretching on: below each point of a crest, from the free surface down.
+TEST_F(AiryTest, with_stretching_the_kinematics_are_finite_up_to_the_crest_and_decrease_with_depth)
+{
+    const double g = 9.81;
+    const double rho = 1000;
+    const double t = 0;
+    YamlStretching ys;
+    ys.h = 20;
+    ys.delta = 1;
+    const DiscreteDirectionalWaveSpectrum A = discretize(
+        DiracSpectralDensity(2 * PI / 5, 3),
+        DiracDirectionalSpreading(0),
+        0.1,
+        10,
+        100,
+        20,
+        Stretching(ys),
+        false);
+    const Airy wave(A, 0.3);
+
+    const size_t nx = 80;
+    const size_t nz = 200;
+    std::vector<double> x(nx);
+    for (size_t i = 0; i < nx; ++i)
+        x.at(i) = -20 + 40 * double(i) / double(nx - 1);
+    const std::vector<double> eta = wave.get_elevation(x, std::vector<double>(nx, 0), t);
+    ASSERT_LT(*std::min_element(eta.begin(), eta.end()), -1) << "no crest above the mean surface";
+
+    for (size_t i = 0; i < nx; ++i) {
+        std::vector<double> z(nz);
+        for (size_t j = 0; j < nz; ++j)
+            z.at(j) = eta.at(i) + 30 * double(j) / double(nz - 1);
+        const std::vector<double> column_x(nz, x.at(i));
+        const std::vector<double> column_y(nz, 0);
+        const std::vector<double> column_eta(nz, eta.at(i));
+        const ssc::kinematics::PointMatrix V =
+            wave.get_orbital_velocity(g, column_x, column_y, z, t, column_eta);
+        const std::vector<double> pdyn =
+            wave.get_dynamic_pressure(rho, g, column_x, column_y, z, column_eta, t);
+        for (size_t j = 0; j < nz; ++j) {
+            const auto k = static_cast<Eigen::Index>(j);
+            ASSERT_TRUE(std::isfinite(V.m.col(k).norm()) and std::isfinite(pdyn.at(j)))
+                << "x = " << x.at(i) << ", z = " << z.at(j);
+            if (j > 0) {
+                ASSERT_LE(V.m.col(k).norm(), V.m.col(k - 1).norm() + EPS)
+                    << "x = " << x.at(i) << ", z = " << z.at(j);
+                ASSERT_LE(std::abs(pdyn.at(j)), std::abs(pdyn.at(j - 1)) + EPS)
+                    << "x = " << x.at(i) << ", z = " << z.at(j);
+            }
+        }
+        // Continuous across the free surface: one step below it changes little.
+        ASSERT_NEAR(V.m.col(0).norm(), V.m.col(1).norm(), 0.05 * V.m.col(0).norm() + EPS)
+            << "x = " << x.at(i);
     }
 }

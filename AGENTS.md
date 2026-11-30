@@ -33,7 +33,7 @@ Run one test with `mise run test -- --gtest_filter='Gravity*'`, or skip the long
 | `xdyn/simulator_api/` | YAML and meshes to a `Sim` and its controllers, the one module that depends on every model; `model_tables.cpp` asks the folder tables, then the gRPC models, which only it registers |
 | `xdyn/core/` | the engine; it includes the model interfaces only, and no parser or file reader |
 | `xdyn/<module>/unit_tests/` | the GoogleTest suite of the module whose code it exercises; a test that builds a `Sim` goes in `simulator_api/unit_tests/` |
-| `xdyn/executables/` | `xdyn`, the gRPC/websocket servers and the example generators |
+| `xdyn/main.zig`, `xdyn/cli/` | the `xdyn` binary: the command line in Zig, each command run through `xdyn/c_api/` |
 | `ssc/` | SSC: units, interpolation, kinematics, solvers, websocket |
 | `proto/`, `xdyn_grpc/` | the gRPC API and the Python package for writing models against it |
 | `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` | the pybind11 module and the FMU |

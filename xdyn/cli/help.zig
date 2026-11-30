@@ -13,7 +13,7 @@ pub fn write(comptime command: anytype, w: *Writer, terminal_width: usize) Write
     const run = comptime std.mem.eql(u8, command.name, "run");
     try w.print("Usage: xdyn {s} [options] <yaml file>...\n\n", .{if (run) "[run]" else command.name});
     try paragraph(w, command.summary, 0, 0, width);
-    const all = command.options ++ [_]Option{options.help};
+    const all = command.options ++ [_]Option{ options.help, options.version };
     inline for (comptime std.meta.tags(options.Group)) |group| {
         if (comptime inGroup(all, group)) {
             try w.print("\n{s}:\n", .{heading(group)});
@@ -30,6 +30,26 @@ pub fn write(comptime command: anytype, w: *Writer, terminal_width: usize) Write
         }
         try paragraph(w, "\nA command line without a command runs a simulation. 'xdyn <command> --help' lists a command's options.", 0, 0, width);
     }
+}
+
+/// Above every help: what xdyn is, whose it is, and which build this is.
+pub fn banner(w: *Writer, version: []const u8, commit: []const u8) Writer.Error!void {
+    try w.print(
+        \\xdyn, a ship simulator created during the project 'Bassin Numerique (IRT Jules Verne)'.
+        \\(c) 2014-2015, IRT Jules Verne (https://www.irt-jules-verne.fr/),
+        \\               SIREHNA (https://www.sirehna.com/),
+        \\               Naval Group (https://www.naval-group.com/en/),
+        \\               Bureau Veritas (https://www.bureauveritas.fr/),
+        \\               Hydrocean (https://marine-offshore.bureauveritas.com/bvsolutions),
+        \\               STX France (https://chantiers-atlantique.com/en/),
+        \\               LHEEA (https://lheea.ec-nantes.fr/)
+        \\for the initial version.
+        \\(c) 2015-2022 SIREHNA & Naval Group for all subsequent versions.
+        \\
+        \\Version: {s} ({s})
+        \\
+        \\
+    , .{ version, commit });
 }
 
 fn entry(comptime option: Option, w: *Writer, width: usize) Writer.Error!void {
@@ -131,6 +151,7 @@ test "the help lays out a command's table" {
         \\Other:
         \\  -d, --debug                 Leave errors uncaught, so a debugger stops where one is thrown.
         \\  -h, --help                  Print this help.
+        \\      --version               Print xdyn's version and the commit it was built from.
         \\
     , text);
 }

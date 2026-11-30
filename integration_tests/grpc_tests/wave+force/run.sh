@@ -14,7 +14,7 @@ fixtures xdyn.yml
 serve force_model "$PYTHON" "$SRC/model.py"
 wait_port 9002
 
-serve xdyn "$BIN/xdyn-for-cs" xdyn.yml --dt 0.1 -g -p 9003
+serve xdyn "$BIN/xdyn" serve-cs xdyn.yml --dt 0.1 -g -p 9003
 wait_port 9003
 
 # `pytest` is a shell function here, so an assignment prefix would leak; export instead.

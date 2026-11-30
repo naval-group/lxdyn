@@ -10,8 +10,7 @@ The project, the PyPI package and the image are called lxdyn; everything they ho
 
 | | What | Where |
 |---|---|---|
-| `xdyn` | the simulator: a YAML file in, CSV, TSV, JSON or HDF5 out | the container image, `ghcr.io/naval-group/lxdyn` |
-| `xdyn-for-cs`, `xdyn-for-me` | xdyn as a co-simulation or model-exchange server, over gRPC or websocket | the container image |
+| `xdyn` | the simulator: a YAML file in, CSV, TSV, JSON or HDF5 out; `xdyn serve-cs` and `xdyn serve-me` serve a co-simulation or model exchange over gRPC or websocket, `xdyn gz` computes a GZ curve | the container image, `ghcr.io/naval-group/lxdyn` |
 | `import xdyn` | the Python bindings, CPython 3.11 to 3.15 on Linux x86_64 | the [`lxdyn`](https://pypi.org/project/lxdyn/) wheel on PyPI |
 | `xdyn_fmu` | xdyn as an FMI 2.0 FMU, Linux and Windows, and the script that packs a YAML into a `.fmu` | the zip attached to each [release](https://github.com/naval-group/lxdyn/releases) |
 | `xdyngrpc` | the Python package for writing force models, wave models and controllers that xdyn calls over gRPC | [`xdyn_grpc/`](xdyn_grpc/) |

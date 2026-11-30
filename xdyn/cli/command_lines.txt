@@ -1,0 +1,685 @@
+# Command lines found in use, written for the executables `xdyn` replaced and rewritten to its
+# subcommands, each followed by what it parses to: the options, the help, or an error. The options
+# are what the C++ parsers made of each line before they were removed. Variables stay unexpanded.
+
+# integration_tests/xdyn/Makefile
+xdyn issue_196_test.yml --dt 1 --tend 1
+    yaml_filenames=issue_196_test.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 1 --tend 1 tutorial_01_falling_ball.yml
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn serve-cs --dt 1 -p 9002 tutorial_01_falling_ball.yml
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=1
+xdyn serve-me -p 9002 tutorial_01_falling_ball.yml
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+xdyn gz --dphi=1 --phi_max=1 -s cube.stl tutorial_01_falling_ball.yml
+    yaml_filenames=tutorial_01_falling_ball.yml
+    stl_filename=cube.stl
+    output_csv=
+    dphi=1
+    phi_max=1
+xdyn tutorial_01_falling_ball.yml --dt 0.1
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=nan
+    debug=false
+    command_line=
+xdyn tutorial_01_falling_ball.yml --dt 0.1 --tstart 1 --tend 0
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=1
+    tend=0
+    debug=false
+    command_line=
+xdyn tutorial_06_propulsion.yml --dt 0.1 --tend 1
+    yaml_filenames=tutorial_06_propulsion.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 1 --tend 1 -o tsv tutorial_12_precal_r.yml
+    yaml_filenames=tutorial_12_precal_r.yml
+    solver=rk4
+    output=tsv
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+
+# integration_tests/xdyn/Makefile.*
+xdyn --dt 1 --tend 1 stable_cube_test_b.yml
+    yaml_filenames=stable_cube_test_b.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 0.1 --tend 1 test_ship_in_waves.yml -o res.hdf5
+    yaml_filenames=test_ship_in_waves.yml
+    solver=rk4
+    output=res.hdf5
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 0.1 --tend 1 test_ship_in_waves.yml -o res.hdf5 -s euler
+    yaml_filenames=test_ship_in_waves.yml
+    solver=euler
+    output=res.hdf5
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 0.1 --tend 1 test_ship_in_waves.yml -o res.csv
+    yaml_filenames=test_ship_in_waves.yml
+    solver=rk4
+    output=res.csv
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 0.1 --tend 1 test_ship_in_waves.yml -o res.csv -s euler
+    yaml_filenames=test_ship_in_waves.yml
+    solver=euler
+    output=res.csv
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn --dt 1 --tend 1 test_ship_in_waves.yml.new
+    yaml_filenames=test_ship_in_waves.yml.new
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn issue_39.yml -s euler --dt 1 --tend 11
+    yaml_filenames=issue_39.yml
+    solver=euler
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=11
+    debug=false
+    command_line=
+xdyn issue_202.yml --dt 1 --tend 2
+    yaml_filenames=issue_202.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=2
+    debug=false
+    command_line=
+xdyn --dt 1 --tend 1 issue_235.dup.yml
+    yaml_filenames=issue_235.dup.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn issue_235.yml -s euler --dt 1 --tend 1 -o test.h5
+    yaml_filenames=issue_235.yml
+    solver=euler
+    output=test.h5
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+
+# integration_tests/integration_tests.py
+xdyn tutorial_03_waves.yml --dt 1 --tend 1 -w tutorial_03_results.h5
+    yaml_filenames=tutorial_03_waves.yml
+    solver=rk4
+    output=
+    wave_output=tutorial_03_results.h5
+    assets_path=
+    dt=1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+
+# integration_tests/grpc_tests/*/run.sh and integration_tests/json_tests/cosim/run.sh
+xdyn tutorial_11_gRPC_controller.yml --dt 1 --tend 500 -o tutorial_11_gRPC_controller.hdf5
+    yaml_filenames=tutorial_11_gRPC_controller.yml
+    solver=rk4
+    output=tutorial_11_gRPC_controller.hdf5
+    wave_output=
+    assets_path=
+    dt=1
+    tstart=0
+    tend=500
+    debug=false
+    command_line=
+xdyn xdyn_param_issue_204.yml --dt 0.1 --tend -5.0 --tstart -10.0
+    yaml_filenames=xdyn_param_issue_204.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=-10
+    tend=-5
+    debug=false
+    command_line=
+xdyn serve-cs xdyn.yml --dt 0.1 -g -p 9003
+    server.yaml_filenames=xdyn.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9003
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn serve-cs tutorial_10_gRPC_force_model.yml --dt 0.1 -p 9003
+    server.yaml_filenames=tutorial_10_gRPC_force_model.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9003
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn serve-cs tutorial_09_gRPC_wave_model.yml -g --dt 1 -p 9002
+    server.yaml_filenames=tutorial_09_gRPC_wave_model.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+    solver=rk4
+    dt=1
+xdyn serve-cs tutorial_01_falling_ball.yml --grpc --dt 0.1 -p 9002
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn serve-cs tutorial_01_falling_ball.yml --dt 0.1 -p 9002
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn serve-me tutorial_01_falling_ball.yml --grpc -p 9002
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+xdyn serve-me tutorial_15_gm.yml --grpc -p 9002
+    server.yaml_filenames=tutorial_15_gm.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+xdyn serve-waves -p 50051
+    port=50051
+    debug=false
+
+# integration_tests/deploy/run.sh
+xdyn --help
+    help
+xdyn serve-me tutorial_01_falling_ball.yml --grpc -p 9002
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+
+# CONTRIBUTING.md
+xdyn tutorial_01_falling_ball.yml --dt 0.1 --tend 10 -o out.csv
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=out.csv
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=10
+    debug=false
+    command_line=
+
+# postprocessing/Python/plot.py
+xdyn -y falling_ball_test.yml -s rkck --dt 0.1 --tstart 0 --tend 10
+    yaml_filenames=falling_ball_test.yml
+    solver=rkck
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=10
+    debug=false
+    command_line=
+
+# validation/reference_data_for_validation: the -c lines name an option xdyn never had
+xdyn test_ship_acceleration.yml --dt 0.2 --tend 60 -o acceleration.h5
+    yaml_filenames=test_ship_acceleration.yml
+    solver=rk4
+    output=acceleration.h5
+    wave_output=
+    assets_path=
+    dt=0.2
+    tstart=0
+    tend=60
+    debug=false
+    command_line=
+xdyn test_ship_amortissementRoulis.yml --dt 0.2 --tend 200 -c controlled_forces_commands.yml -o extinctionRoulis.h5
+    error: unknown option '-c'.
+xdyn test_ship_amortissementRoulis_sans_controleur.yml --dt 0.2 --tend 50 -o extinctionRoulis.h5
+    yaml_filenames=test_ship_amortissementRoulis_sans_controleur.yml
+    solver=rk4
+    output=extinctionRoulis.h5
+    wave_output=
+    assets_path=
+    dt=0.2
+    tstart=0
+    tend=50
+    debug=false
+    command_line=
+xdyn test_ship_essaisECN_amortissementRoulis.yml controlled_forces_commands.yml --dt 0.2 --tend 200 -o extinctionRoulis.h5
+    yaml_filenames=test_ship_essaisECN_amortissementRoulis.yml
+    yaml_filenames=controlled_forces_commands.yml
+    solver=rk4
+    output=extinctionRoulis.h5
+    wave_output=
+    assets_path=
+    dt=0.2
+    tstart=0
+    tend=200
+    debug=false
+    command_line=
+xdyn anthineas_essaisECN_run10.yml controlled_forces_commands.yml --dt 0.1 --tend 150 -o run10.h5
+    yaml_filenames=anthineas_essaisECN_run10.yml
+    yaml_filenames=controlled_forces_commands.yml
+    solver=rk4
+    output=run10.h5
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=150
+    debug=false
+    command_line=
+xdyn test_ship_giration.yml controlled_forces_commands.yml --dt 0.2 --tend 1770 -o giration.h5
+    yaml_filenames=test_ship_giration.yml
+    yaml_filenames=controlled_forces_commands.yml
+    solver=rk4
+    output=giration.h5
+    wave_output=
+    assets_path=
+    dt=0.2
+    tstart=0
+    tend=1770
+    debug=false
+    command_line=
+
+# LOTUSim-core: the example READMEs and docs/environment-reference.md
+xdyn serve-cs $LOTUSIM_MODELS_PATH/lrauv/lrauv.yml --verbose --address 127.0.0.1 --dt 0.2 --port 12346
+    server.yaml_filenames=$LOTUSIM_MODELS_PATH/lrauv/lrauv.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=12346
+    server.verbose=true
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=0.2
+xdyn serve-cs --help
+    help
+
+# lotusim-wiki: Tutorial.md and Understanding-Xdyn.md
+xdyn serve-cs $HOME/lotusim_ws/src/LOTUSim/assets/models/lrauv/lrauv.yml --verbose --address 127.0.0.1 --dt 0.2 --port 12346
+    server.yaml_filenames=$HOME/lotusim_ws/src/LOTUSim/assets/models/lrauv/lrauv.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=12346
+    server.verbose=true
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=0.2
+xdyn serve-cs --grpc --port 9002 tutorial_01_falling_ball.yml --dt 0.1
+    server.yaml_filenames=tutorial_01_falling_ball.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn serve-cs --port 9002 scenario.yml --dt 0.1
+    server.yaml_filenames=scenario.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=false
+    server.websocket_debug=false
+    server.grpc=false
+    server.debug=false
+    solver=rk4
+    dt=0.1
+xdyn scenario.yml --dt 0.1 --tend 1 -o csv
+    yaml_filenames=scenario.yml
+    solver=rk4
+    output=csv
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn tutorial_01_falling_ball.yml --dt 0.1 --tend 1
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn tutorial_01_falling_ball.yml -s euler --dt 0.1 --tstart 1 --tend 1.2
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=euler
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=1
+    tend=1.2
+    debug=false
+    command_line=
+
+# The vault's docs
+xdyn --no-such-flag
+    error: unknown option '--no-such-flag'.
+    hint: 'xdyn run --help' lists the options.
+xdyn tutorial_03_waves.yml
+    yaml_filenames=tutorial_03_waves.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0
+    tstart=0
+    tend=nan
+    debug=false
+    command_line=
+xdyn body.yml env.yml --dt 0.1 --tend 1
+    yaml_filenames=body.yml
+    yaml_filenames=env.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+
+# The syntax boost::program_options accepted, from zig-cli.md, except prefixes
+xdyn tutorial_01_falling_ball.yml --dt=0.1 --tend=1
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn tutorial_01_falling_ball.yml -srkck --dt 0.1 --tend 1
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rkck
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn -dy tutorial_01_falling_ball.yml --dt 0.1 --tend 1
+    yaml_filenames=tutorial_01_falling_ball.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=true
+    command_line=
+xdyn -y a.yml -y b.yml --dt 0.1 --tend 1
+    yaml_filenames=a.yml
+    yaml_filenames=b.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn a.yml -y b.yml c.yml --dt 0.1 --tend 1
+    yaml_filenames=a.yml
+    yaml_filenames=b.yml
+    yaml_filenames=c.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn serve-cs -vgd -p 9002 --dt 0.1 ship.yml
+    server.yaml_filenames=ship.yml
+    server.assets_path=
+    server.address=127.0.0.1
+    server.port=9002
+    server.verbose=true
+    server.websocket_debug=false
+    server.grpc=true
+    server.debug=true
+    solver=rk4
+    dt=0.1
+xdyn serve-me -vwd --address 0.0.0.0 -p 9002 --assets-path assets ship.yml
+    server.yaml_filenames=ship.yml
+    server.assets_path=assets
+    server.address=0.0.0.0
+    server.port=9002
+    server.verbose=true
+    server.websocket_debug=true
+    server.grpc=false
+    server.debug=true
+xdyn ship.yml --dt 0.1 --tend 1 --assets-path assets -w waves.h5 -o out.json
+    yaml_filenames=ship.yml
+    solver=rk4
+    output=out.json
+    wave_output=waves.h5
+    assets_path=assets
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn gz -y ship.yml --stl ship.stl --dphi 1 --phi_max 90 -c gz.csv
+    yaml_filenames=ship.yml
+    stl_filename=ship.stl
+    output_csv=gz.csv
+    dphi=1
+    phi_max=90
+xdyn serve-waves -d -y waves.yml
+    yaml_filenames=waves.yml
+    port=50051
+    debug=true
+
+# What both reject, and when both show the help
+xdyn ship.yml --dt
+    error: option '--dt' needs a value.
+xdyn ship.yml --dt fast --tend 1
+    error: 'fast' is not a number, for '--dt'.
+xdyn ship.yml --dt 0.1 --dt 0.2 --tend 1
+    error: option '--dt' is given more than once.
+xdyn serve-cs ship.yml --grpc=1 -p 9002
+    error: option '--grpc' takes no value.
+xdyn serve-cs ship.yml -p 70000
+    error: '70000' is not a port, for '--port': it takes a whole number up to 65535.
+xdyn gz ship.yml --dphi 1 --phi_max 90 --solver rk4
+    error: unknown option '--solver'.
+    hint: 'xdyn gz --help' lists the options.
+xdyn
+    help
+xdyn gz
+    help
+xdyn ship.yml -h
+    help
+
+# The subcommands themselves
+xdyn run ship.yml --dt 0.1 --tend 1
+    yaml_filenames=ship.yml
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn run serve-cs --dt 0.1 --tend 1
+    yaml_filenames=serve-cs
+    solver=rk4
+    output=
+    wave_output=
+    assets_path=
+    dt=0.1
+    tstart=0
+    tend=1
+    debug=false
+    command_line=
+xdyn serve-waves
+    help
+xdyn ship.yml --dt 0.1 --te 1
+    error: unknown option '--te'.
+    hint: Did you mean '--tend'?

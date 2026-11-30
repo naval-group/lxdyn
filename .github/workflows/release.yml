@@ -40,7 +40,7 @@ jobs:
           docker load < build/scratch/xdyn-image
 
       # Steps 1 and 2 of integration_tests/deploy/run.sh, the two that are about the image.
-      # Its step 3 needs the gRPC venv and a native xdyn-for-me, so the gnu closure and a second
+      # Its step 3 needs the gRPC venv and a native `xdyn serve-me`, so the gnu closure and a second
       # full zig cache next to this job's, and that is what runs a 14 GB runner out of disk. The
       # protocol is covered natively by ci.yml, on every push; what is left to prove here is
       # that the artifact about to reach a registry starts and simulates.
@@ -49,7 +49,7 @@ jobs:
           mkdir -p build/scratch/release-smoke
           cp test_data/tutorials/tutorial_01_falling_ball.yml build/scratch/release-smoke/
           cd build/scratch/release-smoke
-          docker run --rm localhost/lxdyn --help | grep -q USAGE
+          docker run --rm localhost/lxdyn --help | grep -q "Usage:"
           docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/data" localhost/lxdyn \
               tutorial_01_falling_ball.yml --dt 0.1 --tend 1 -o out.csv
           [ -s out.csv ] || { echo "the image produced no output on a bind mount"; exit 1; }

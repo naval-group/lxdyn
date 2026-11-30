@@ -49,7 +49,8 @@ fi
 # What only some modules may include: its name, its pattern, the files it applies to, then those modules.
 only_in() {
     name=$1 pattern=$2 files=$3 allowed=$4
-    found=$(library_code -lE "$pattern" xdyn | grep -E "$files" | while read -r file; do
+    # The entry points at the top of xdyn/ belong to no module.
+    found=$(library_code -lE "$pattern" xdyn | grep -E "$files" | grep -v '^xdyn/[^/]*$' | while read -r file; do
         case " $allowed " in *" $(echo "$file" | module_of) "*) ;; *) echo "$file" ;; esac
     done)
     if [ -n "$found" ]; then
@@ -59,8 +60,8 @@ only_in() {
     fi
 }
 # The model folders sit below grpc/, so the gRPC models are registered above it.
-only_in 'grpc/' '#include "xdyn/grpc/' '' 'grpc servers simulator_api executables'
-only_in 'gRPC or protobuf headers' '#include [<"]((grpc|grpcpp|google/protobuf)/|[a-z_]+\.(grpc\.)?pb\.h)' '' 'grpc servers executables'
+only_in 'grpc/' '#include "xdyn/grpc/' '' 'grpc servers simulator_api'
+only_in 'gRPC or protobuf headers' '#include [<"]((grpc|grpcpp|google/protobuf)/|[a-z_]+\.(grpc\.)?pb\.h)' '' 'grpc servers'
 only_in 'yaml-cpp in a header' '#include [<"]yaml-cpp/' '\.h(pp)?$' 'yaml_parser'
 if library_code -nE '#include [<"]yaml-cpp/' xdyn/core; then
     echo "core/ includes yaml-cpp above; it works on parsed input only."

@@ -6,7 +6,7 @@ set -eu
 scenario cosim
 demos
 
-serve xdyn "$BIN/xdyn-for-cs" tutorial_01_falling_ball.yml --grpc --dt 0.1 -p 9002
+serve xdyn "$BIN/xdyn" serve-cs tutorial_01_falling_ball.yml --grpc --dt 0.1 -p 9002
 wait_port 9002
 
 pytest tests.py

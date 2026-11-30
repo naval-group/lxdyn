@@ -10,7 +10,7 @@ pub const Failure = struct {
 };
 
 pub fn Outcome(comptime Options: type) type {
-    return union(enum) { options: Options, help, failure: Failure };
+    return union(enum) { options: Options, help, version, failure: Failure };
 }
 
 /// The options borrow the strings in `args`; everything else is allocated from `arena`.
@@ -31,6 +31,7 @@ pub fn parse(
     var files: std.ArrayList([*c]const u8) = .empty;
     var seen: [all.len]bool = @splat(false);
     var help = false;
+    var version = false;
     var only_files = false;
     var i: usize = 0;
     while (i < args.len) : (i += 1) {
@@ -45,6 +46,10 @@ pub fn parse(
             const name = body[0 .. equals orelse body.len];
             if (std.mem.eql(u8, name, "help")) {
                 help = true;
+                continue;
+            }
+            if (std.mem.eql(u8, name, "version")) {
+                version = true;
                 continue;
             }
             const index = findLong(all, name) orelse
@@ -85,6 +90,7 @@ pub fn parse(
         }
     }
     if (help) return .help;
+    if (version) return .version;
     const list = comptime filesOption(all);
     fieldPtr(list.field ++ "_filenames", &out).* = if (files.items.len == 0) null else files.items.ptr;
     fieldPtr(list.field ++ "_count", &out).* = files.items.len;
@@ -282,6 +288,15 @@ test "no argument, -h or --help asks for the help" {
     try testing.expect(try parseRun(arena, &.{}) == .help);
     try testing.expect(try parseRun(arena, &.{ "ship.yml", "-h" }) == .help);
     try testing.expect(try parse(options.gz, arena, &.{"--help"}) == .help);
+}
+
+test "--version asks for the version, whatever else is on the line" {
+    var a: std.heap.ArenaAllocator = undefined;
+    defer a.deinit();
+    const arena = arenaFor(&a);
+    try testing.expect(try parseRun(arena, &.{"--version"}) == .version);
+    try testing.expect(try parseRun(arena, &.{ "ship.yml", "--dt", "0.1", "--version" }) == .version);
+    try testing.expect(try parse(options.serve_cs, arena, &.{"--version"}) == .version);
 }
 
 test "a prefix is an error that names the option" {

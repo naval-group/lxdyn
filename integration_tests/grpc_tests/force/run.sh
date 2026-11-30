@@ -28,7 +28,7 @@ echo "out.csv has the expected 4 lines: test passed!"
 
 echo "--- cosim: same force model, through the cosimulation API"
 # xdyn's own server has to move off 9002: the force model already owns it here.
-serve xdyn "$BIN/xdyn-for-cs" tutorial_10_gRPC_force_model.yml --dt 0.1 -p 9003
+serve xdyn "$BIN/xdyn" serve-cs tutorial_10_gRPC_force_model.yml --dt 0.1 -p 9003
 wait_port 9003
 export xdyn_server_url=ws://localhost:9003
 pytest tests.py

@@ -3,7 +3,6 @@
 #include <functional>
 #include <sstream>
 
-#include <boost/program_options.hpp>
 #include <yaml-cpp/exceptions.h>
 
 #include "ssc/exception_handling.hpp"
@@ -37,10 +36,6 @@ void ErrorReporter::run_and_report_errors(const std::function<void(void)>& f)
     reset();
     try {
         f();
-    } catch (const boost::program_options::error& e) {
-        set(Status::INVALID_INPUT,
-            "The command-line you supplied is not valid:\n\t" + std::string(e.what()),
-            "Try running the program again with the -h flag to get a list of supported options.");
     } catch (const InvalidInputException& e) {
         set(Status::INVALID_INPUT, invalid_input_prefix + e.get_message(), e.hint(), e.location());
     } catch (const TextFileReaderException& e) {
