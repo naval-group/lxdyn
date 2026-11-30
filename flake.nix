@@ -396,7 +396,7 @@
           test = ''
             zig build ${zigFlags "x86_64-linux-gnu"} --prefix $TMPDIR/prefix
             mkdir $TMPDIR/scratch && cd $TMPDIR/scratch
-            for suite in run_all_tests run_ssc_tests; do
+            for suite in run_all_tests run_cli_tests run_ssc_tests; do
               ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 --library-path ${pkgs.glibc}/lib \
                 $TMPDIR/prefix/bin/$suite
             done

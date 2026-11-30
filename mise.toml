@@ -272,9 +272,9 @@ description = "Remove build/ — artifacts, venvs, task scratch and generated do
 run = "rm -rf build"
 
 [tasks.format]
-description = "Reformat the first-party C and C++ with the pinned clang-format"
-run = "sh tools/format.sh -i"
+description = "Reformat the first-party C and C++ with the pinned clang-format, and the Zig with zig fmt"
+run = ["sh tools/format.sh -i", "zig fmt build.zig build.zig.zon xdyn ssc proto external tools xdyn_wrapper_python xdyn_wrapper_fmi"]
 
 [tasks.lint]
-description = "Check for tabs and clang-format in the C and C++, and zig fmt the build files"
+description = "Check for tabs and clang-format in the C and C++, and zig fmt the Zig"
 run = "sh tools/lint.sh"

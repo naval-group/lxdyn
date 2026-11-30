@@ -1,5 +1,5 @@
 #!/bin/sh
-# `mise run lint` and the flake's `lint` check: tabs, each module's includes, #pragma once and clang-format in the C and C++, zig fmt on the build files.
+# `mise run lint` and the flake's `lint` check: tabs, each module's includes, #pragma once and clang-format in the C and C++, zig fmt on the Zig.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -88,4 +88,4 @@ zig_files=$(find . \( -name .zig-cache -o -name zig-out -o -name build -o -name 
     -o -name '*.zig' -print)
 zig fmt --check build.zig.zon $zig_files
 for file in $zig_files; do zig ast-check "$file" > /dev/null; done
-echo "Zig build files passed zig fmt and ast-check."
+echo "Zig passed zig fmt and ast-check."
