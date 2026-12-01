@@ -1,9 +1,5 @@
 name: CI
 
-# The zig lane is the only lane. CMake was kept as a local cross-check through C21 and is
-# gone as of C22, along with the dependency on whatever C++ libraries the host happened to
-# ship — which is the whole point of the toolchain this drives.
-
 on:
   push:
     branches: [master, lotusim-features]
@@ -17,19 +13,32 @@ concurrency:
 env:
   # `nix develop` needs both, and the installer's own config is the only place to say so.
   NIX_CONFIG: experimental-features = nix-command flakes
-  # mise refuses to read a config it has not been told to trust, and a runner's checkout is
-  # new every time. Without this every `mise run` fails with "are not trusted".
+  # A runner's checkout is new every time, so mise has to be told to trust its config.
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
 jobs:
-  # The flake checks, one job each: a runner's ~14 GB fits one unpacked closure plus a zig
-  # cache, and the failure names the target.
+  # The flake names the checks, so a new check or target needs no edit here.
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      checks: ${{ steps.list.outputs.checks }}
+      cross: ${{ steps.list.outputs.cross }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - id: list
+        run: |
+          echo "checks=$(nix eval --json .#ci.checks)" >> "$GITHUB_OUTPUT"
+          echo "cross=$(nix eval --json .#ci.cross-checks)" >> "$GITHUB_OUTPUT"
+
+  # One job per check: a runner's ~14 GB fits one unpacked closure plus a zig cache, and the failure names the check.
   checks:
+    needs: list
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        check: [unit-x86_64-linux-gnu, unit-aarch64-linux-musl, unit-x86_64-windows-gnu, fmu-x86_64-linux-gnu, lint, tidy]
+        check: ${{ fromJSON(needs.list.outputs.checks) }}
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
@@ -40,7 +49,31 @@ jobs:
       - name: ${{ matrix.check }}
         run: nix build ".#checks.x86_64-linux.${{ matrix.check }}" --print-build-logs
 
-  # The 19 integration scenarios, against a build tree mise installs: stateful, so not a check.
+  cross-checks:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        check: ${{ fromJSON(needs.list.outputs.cross) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v17
+        with:
+          name: naval-group
+      - name: ${{ matrix.check }}
+        run: nix build ".#cross-checks.${{ matrix.check }}" --print-build-logs
+      - name: Upload the release archive
+        if: startsWith(matrix.check, 'binary-')
+        uses: actions/upload-artifact@v7
+        with:
+          name: lxdyn-${{ matrix.check }}
+          path: result/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # Against a build tree mise installs: stateful, so not a check.
   native:
     runs-on: ubuntu-latest
     steps:
