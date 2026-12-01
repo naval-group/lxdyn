@@ -15,6 +15,7 @@ mise run format                # clang-format the C and C++, zig fmt the Zig; li
 mise run lint                  # tabs and clang-format in the C and C++, zig fmt on the Zig
 mise run python:lint           # if you touched Python
 mise run wrapper:test          # if you touched xdyn_wrapper_python/
+mise run fmu:test              # if you touched xdyn_wrapper_fmi/
 mise run integration           # if you touched the CLI or the YAML parser
 mise run integration:grpc      # if you touched proto/ or xdyn_grpc/
 nix flake check                # the native checks, hermetic
