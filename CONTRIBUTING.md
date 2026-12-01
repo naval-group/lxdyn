@@ -101,7 +101,8 @@ mise run integration:grpc      # gRPC and JSON protocol scenarios
 mise run python:test           # Python bindings
 mise run tidy                  # clang-tidy, with the checks .clang-tidy lists
 mise run cross                 # cross targets under qemu and wine, in `nix develop .#cross`
-nix flake check                # everything CI runs
+nix flake check                # the native checks, hermetic
+nix build .#cross-checks       # the other targets' unit tests, and each release binary run
 ```
 
 ### Cross-compiling

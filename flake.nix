@@ -184,9 +184,10 @@
       # the closure's build prefix HDF5 bakes in.
       scrubStore = files: "sed -i -E 's|${builtins.storeDir}/[0-9a-z]{32}|${builtins.storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g' ${files}";
 
-      # Static musl binaries: no loader or closure at runtime, so they run on any Linux and FROM scratch.
-      xdynStatic = pkgs.stdenvNoCC.mkDerivation {
-        pname = "xdyn-static";
+      # Static binaries: no loader or closure at runtime, so the musl ones run on any Linux and FROM scratch.
+      # The binaries lose every symbol; the libraries keep theirs, which linking against them needs.
+      mkXdynStatic = triple: let windows = pkgs.lib.hasInfix "-windows-" triple; libs = if windows then "$out/lib/*.lib" else "$out/lib/*.a"; in pkgs.stdenvNoCC.mkDerivation {
+        pname = "xdyn-static-${triple}";
         inherit version;
         src = xdynSource;
         nativeBuildInputs = [ pkgs.zig pkgs.llvm ];
@@ -194,18 +195,54 @@
         buildPhase = ''
           runHook preBuild
           ${prepareXdyn}
-          zig build -Dtarget=x86_64-linux-musl -Dtests=false ${zigFlags "x86_64-linux-musl"} --prefix $out
+          zig build -Dtarget=${triple} -Dtests=false ${zigFlags triple} --prefix $out
           runHook postBuild
         '';
         installPhase = "runHook preInstall; runHook postInstall";
-        postInstall = ''
-          llvm-strip --strip-debug $out/bin/* $out/lib/*.a
-          ${scrubStore "$out/bin/* $out/lib/*.a"}
+        # The PDB is the Windows debug file, which nothing ships.
+        postInstall = pkgs.lib.optionalString windows ''
+          rm $out/bin/*.pdb
+        '' + ''
+          llvm-strip --strip-all $out/bin/*
+          llvm-strip --strip-debug ${libs}
+          ${scrubStore "$out/bin/* ${libs}"}
+        '' + pkgs.lib.optionalString (!windows) ''
           for b in $out/bin/*; do
             ! llvm-readelf -l -d $b | grep -qE 'INTERP|NEEDED' || { echo "$b is dynamically linked" >&2; exit 1; }
           done
         '';
       };
+      xdynStatic = mkXdynStatic "x86_64-linux-musl";
+
+      # The targets a release ships xdyn for, and what runs their binaries on this machine.
+      releaseTargets = {
+        x86_64-linux-musl = { };
+        aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; };
+        x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; };
+      };
+      # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
+      binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
+      # What a release attaches per target, for users without Nix or a container: xdyn and its license.
+      mkBinaryArchive = triple:
+        let
+          name = binaryName triple;
+          windows = pkgs.lib.hasInfix "-windows-" triple;
+        in pkgs.runCommandLocal name { } (''
+          mkdir -p $out ${name}
+          cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
+          cp ${./LICENSE.md} ${name}/LICENSE.md
+        '' + (if windows then ''
+          # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
+          ${pkgs.python3}/bin/python3 -c '
+          import pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
+              for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
+                  z.write(f)
+          ' $out/${name}.zip ${name}
+        '' else ''
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -c ${name} | gzip -9n > $out/${name}.tar.gz
+        ''));
+      binaryArchives = pkgs.lib.mapAttrs (triple: _: mkBinaryArchive triple) releaseTargets;
 
       # zig's own clang: one major off, clang-tidy fails on zig's headers and clang-format output drifts.
       zigClang = pkgs.lib.findFirst (p: (p.pname or "") == "clang") (throw "zig has no clang input") pkgs.zig.buildInputs;
@@ -372,6 +409,22 @@
         meta.description = "the lxdyn Python wheels, one per CPython, manylinux_2_28 x86_64";
       };
 
+      # A release archive as a user gets it: unpacked, asked its version, and run on a tutorial.
+      # Its output is the archive, so what gets uploaded is what ran.
+      mkBinaryCheck = triple: { tools ? [ ], run ? "", ... }:
+        pkgs.runCommandLocal "xdyn-binary-${triple}" { nativeBuildInputs = tools; } ''
+          export HOME=$TMPDIR WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all
+          for a in ${binaryArchives.${triple}}/*; do
+            case $a in *.zip) unzip -q $a ;; *) tar -xzf $a ;; esac
+          done
+          cd ${binaryName triple}
+          ${run} ./xdyn* --version | grep -q "^xdyn ${version} "
+          cp ${./test_data/tutorials/tutorial_01_falling_ball.yml} ball.yml
+          ${run} ./xdyn* ball.yml --dt 0.1 --tend 1 -o out.csv
+          [ "$(wc -l < out.csv)" -gt 1 ]
+          mkdir $out && cp ${binaryArchives.${triple}}/* $out/
+        '';
+
       # Hermetic unit suites from a cold cache: what CI trusts, too slow for the edit-test loop.
       mkUnitCheck = { name ? "xdyn-unit-${triple}", triple, tools ? [ ], test }:
         pkgs.stdenvNoCC.mkDerivation {
@@ -402,17 +455,6 @@
             done
           '';
         };
-        # -fqemu/-fwine, or the host's binfmt_misc would run the suite without either.
-        unit-aarch64-linux-musl = mkUnitCheck {
-          triple = "aarch64-linux-musl";
-          tools = [ pkgs.qemu ];
-          test = "zig build test -Dtarget=aarch64-linux-musl -fqemu ${zigFlags "aarch64-linux-musl"}";
-        };
-        unit-x86_64-windows-gnu = mkUnitCheck {
-          triple = "x86_64-windows-gnu";
-          tools = [ pkgs.wine64 ];
-          test = "zig build test -Dtarget=x86_64-windows-gnu -fwine ${zigFlags "x86_64-windows-gnu"}";
-        };
         # The pybind11 wrapper is linted too, so the database needs a Python's headers.
         tidy = mkUnitCheck {
           name = "xdyn-tidy";
@@ -432,15 +474,36 @@
           grep -q binaries/linux64/xdyn_fmu.so ship.list
           touch $out
         '';
-        inherit lxdyn-wheels;
         lint = pkgs.runCommandLocal "xdyn-lint" { src = xdynTestSource; nativeBuildInputs = [ pkgs.zig clangPinned ]; } ''
           cp -r $src/. . && sh tools/lint.sh && touch $out
         '';
       };
+
+      # Every release target: its archive run as a user would, and the unit suites of those that need an emulator.
+      crossChecks =
+        pkgs.lib.mapAttrs' (triple: t: pkgs.lib.nameValuePair "binary-${triple}" (mkBinaryCheck triple t)) releaseTargets
+        // pkgs.lib.concatMapAttrs (triple: t: pkgs.lib.optionalAttrs (t ? emulator) {
+          # -fqemu/-fwine, or the host's binfmt_misc would run the suite without either.
+          "unit-${triple}" = mkUnitCheck {
+            inherit triple;
+            inherit (t) tools;
+            test = "zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
+          };
+        }) releaseTargets;
     in {
       packages.${system} = closures // { inherit xdyn xdyn-deploy xdyn-image xdyn-fmu xdyn-fmu-win64 xdyn-fmu-zip lxdyn-wheels; }
-        // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "deps-${triple}" drv) fetched;
+        // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "lxdyn-binary-${triple}" drv) binaryArchives
+        // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "deps-${triple}" drv) fetched
+        # `nix build .#cross-checks` builds them all, `.#cross-checks.<name>` one.
+        // { cross-checks = pkgs.linkFarmFromDrvs "cross-checks" (builtins.attrValues crossChecks) // crossChecks; };
+      # The native target only, so a local run stays one build however many targets a release ships.
       checks.${system} = checks;
+      # The jobs CI runs, one per name.
+      legacyPackages.${system}.ci = {
+        checks = builtins.attrNames checks;
+        cross-checks = builtins.attrNames crossChecks;
+        release-targets = builtins.attrNames releaseTargets;
+      };
 
       # ⛔ No nixpkgs C++ library: pkgs.boost/grpc/hdf5/yaml-cpp/gtest are libstdc++ builds, the ABI
       # wall. xdyn's own closures reach zig build by path only, never on a compiler search path.

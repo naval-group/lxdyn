@@ -17,10 +17,11 @@ mise run python:lint           # if you touched Python
 mise run python:test           # if you touched xdyn_wrapper_python/
 mise run integration           # if you touched the CLI or the YAML parser
 mise run integration:grpc      # if you touched proto/ or xdyn_grpc/
-nix flake check                # what CI runs
+nix flake check                # the native checks, hermetic
+nix build .#cross-checks       # the other targets, if you touched the build or something platform-specific
 ```
 
-Run one test with `mise run test -- --gtest_filter='Gravity*'`, or skip the long end-to-end ones with `--gtest_filter=-'*LONG*'`. The suites write their fixtures and outputs into the directory they run from, so never start `run_all_tests` from the repository root.
+Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the long end-to-end ones with `--gtest_filter=-'*LONG*'`. The suites write their fixtures and outputs into the directory they run from, so never start `run_all_tests` from the repository root.
 
 ## Layout
 

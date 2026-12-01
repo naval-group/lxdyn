@@ -10,30 +10,53 @@ The project, the PyPI package and the image are called lxdyn; everything they ho
 
 | | What | Where |
 |---|---|---|
-| `xdyn` | the simulator: a YAML file in, CSV, TSV, JSON or HDF5 out; `xdyn serve-cs` and `xdyn serve-me` serve a co-simulation or model exchange over gRPC or websocket, `xdyn gz` computes a GZ curve | the container image, `ghcr.io/naval-group/lxdyn` |
+| `xdyn` | the simulator: a YAML file in, CSV, TSV, JSON or HDF5 out; `xdyn serve-cs` and `xdyn serve-me` serve a co-simulation or model exchange over gRPC or websocket, `xdyn gz` computes a GZ curve | the container image, `ghcr.io/naval-group/lxdyn`, and a static binary for Linux x86_64 and aarch64 and Windows x86_64 attached to each [release](https://github.com/naval-group/lxdyn/releases) |
 | `import xdyn` | the Python bindings, CPython 3.11 to 3.15 on Linux x86_64 | the [`lxdyn`](https://pypi.org/project/lxdyn/) wheel on PyPI |
 | `xdyn_fmu` | xdyn as an FMI 2.0 FMU, Linux and Windows, and the script that packs a YAML into a `.fmu` | the zip attached to each [release](https://github.com/naval-group/lxdyn/releases) |
 | `xdyngrpc` | the Python package for writing force models, wave models and controllers that xdyn calls over gRPC | [`xdyn_grpc/`](xdyn_grpc/) |
 
 ## Running a simulation
 
-With [podman](https://podman.io/):
+Each [release](https://github.com/naval-group/lxdyn/releases) attaches `xdyn` as one static binary per platform, with nothing to install: `lxdyn-<version>-x86_64-linux.tar.gz`, `lxdyn-<version>-aarch64-linux.tar.gz` and `lxdyn-<version>-x86_64-windows.zip`.
 
 ```bash
-alias lxdyn='podman run --rm --userns=keep-id -v "$PWD:/data" ghcr.io/naval-group/lxdyn'
-lxdyn --help
-lxdyn my_simulation.yml --dt 0.1 --tend 10
+tar xzf lxdyn-<version>-x86_64-linux.tar.gz
+cd lxdyn-<version>-x86_64-linux
+./xdyn --help
+./xdyn run my_simulation.yml --dt 0.1 --tend 10
 ```
 
-The mount is where the results get written, and `--userns=keep-id` makes you the owner of them. Use `:26.8` instead of `:latest` to pin a release. With docker, replace `--userns=keep-id` with `-u $(id -u):$(id -g)`. The [command-line options](https://sirehna_naval_group.gitlab.io/sirehna/xdyn/#ligne-de-commande) are documented upstream.
-
-The tutorial inputs, with the meshes and HDB files they reference, are in [`test_data/tutorials/`](test_data/tutorials/):
+The tutorial inputs, with the meshes and HDB files they reference, are in [`test_data/tutorials/`](test_data/tutorials/). With `xdyn` on your `PATH`:
 
 ```bash
 git clone --depth 1 https://github.com/naval-group/lxdyn.git
 cd lxdyn/test_data/tutorials
-lxdyn tutorial_01_falling_ball.yml --dt 0.1 --tend 1 -o tsv
+xdyn run tutorial_01_falling_ball.yml --dt 0.1 --tend 1 -o tsv
 ```
+
+### In a container
+
+The image `ghcr.io/naval-group/lxdyn` holds the same binary. With [podman](https://podman.io/):
+
+```bash
+alias xdyn='podman run --rm --userns=keep-id -v "$PWD:/data" ghcr.io/naval-group/lxdyn'
+xdyn run my_simulation.yml --dt 0.1 --tend 10
+```
+
+The mount is where the results get written, and `--userns=keep-id` makes you the owner of them. Use `:26.8` instead of `:latest` to pin a release. With docker, replace `--userns=keep-id` with `-u $(id -u):$(id -g)`.
+
+## Building
+
+You need [Nix](https://nixos.org/download/) with flakes enabled; it provides zig, the tools and the prebuilt C++ dependencies.
+
+```bash
+git clone https://github.com/naval-group/lxdyn.git && cd lxdyn
+nix develop          # the devShell
+mise run zig:build   # xdyn in build/x86_64-linux-gnu/bin
+zig build test       # the unit tests
+```
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md) has the other tests, cross-compiling and debugging.
 
 ## What lxdyn changes from xdyn
 
