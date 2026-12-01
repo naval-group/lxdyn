@@ -1,3 +1,10 @@
+# /// script
+# requires-python = "==3.14.*"
+# dependencies = ["sympy"]
+#
+# [tool.uv]
+# python-preference = "only-managed"
+# ///
 from sympy import *
 
 x, y, z, z1 = symbols('x y z z1')

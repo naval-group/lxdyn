@@ -100,7 +100,7 @@ stop() {
 
 # wait_port <port> [timeout_seconds] -- what wait-for-it did, without the bash.
 wait_port() {
-    "$PYTHON" - "$1" "${2:-20}" <<'PY'
+    uv run --quiet --no-project python - "$1" "${2:-20}" <<'PY'
 import socket, sys, time
 port, timeout = int(sys.argv[1]), float(sys.argv[2])
 deadline = time.monotonic() + timeout
