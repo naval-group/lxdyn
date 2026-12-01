@@ -4,6 +4,7 @@ import logging
 from typing import Any
 
 import numpy as np
+
 from xdyngrpc.forces import force
 
 SERVICE_NAME = "grpc-force"

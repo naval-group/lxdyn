@@ -3,6 +3,7 @@ import unittest
 
 import grpc
 import numpy as np
+
 from xdyngrpc.waves.client import LOGGER, Waves
 
 WAVES_SERVER_URL = os.environ.get("waves_server_url", "localhost:50051")

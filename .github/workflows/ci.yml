@@ -90,7 +90,7 @@ jobs:
       - name: CLI integration tests
         run: nix develop --command mise run integration
       - name: Protocol integration tests
-        run: nix develop --command mise run integration:grpc
+        run: nix develop --command mise run grpc:test
 
   # ruff and ty, then the five wheels built by Nix, each with its 285 binding tests in a clean venv.
   python:

@@ -21,11 +21,8 @@ SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 REPO=$PWD
 BIN=${BIN:-$(sh "$REPO/tools/build-dir.sh")/bin}
-PYTHON=${PYTHON:-$REPO/build/venv/grpc/bin/python}
-
-# xdyngrpc is imported from xdyn_grpc/ rather than installed; $SRC holds a scenario's own models.
-PYTHONPATH="$REPO/xdyn_grpc:$SRC${PYTHONPATH:+:$PYTHONPATH}"
-export PYTHONPATH
+# The lane runs each scenario under `uv run`, which puts its project's venv first on PATH.
+PYTHON=${PYTHON:-python}
 # We run scripts straight out of the source tree; don't litter it with __pycache__.
 PYTHONDONTWRITEBYTECODE=1
 export PYTHONDONTWRITEBYTECODE

@@ -2,6 +2,7 @@
 
 import grpc
 import pytest
+
 from xdyngrpc.forces import force, grpc_force_types
 from xdyngrpc.forces.grpc_force_client import ForceModel
 from xdyngrpc.forces.harmonic_oscillator import HarmonicOscillator

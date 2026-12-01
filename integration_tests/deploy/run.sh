@@ -34,6 +34,9 @@ USERNS=
 IMAGE=${IMAGE:-localhost/lxdyn}
 NAME=lxdyn-deploy-smoke-$$
 
+# The host client is xdyngrpc, run in its own project.
+py() { uv run --quiet --project "$REPO/xdyn_grpc" python "$@"; }
+
 # `kill` first: xdyn ignores SIGTERM, so `rm -f` alone waits out the 10 s stop timeout.
 _cleanup() {
     status=$?
@@ -53,7 +56,7 @@ echo "=== deploy smoke test ($CONTAINER) ==="
 # Refuse to start if 9002 is already taken. xdyn binds with SO_REUSEPORT, so a leftover
 # server does not make the new one fail — both listen, and the kernel hands each connection
 # to one of them. The test then passes or fails depending on which one answers.
-if "$REPO/build/venv/grpc/bin/python" -c \
+if py -c \
     'import socket,sys; s=socket.socket(); s.settimeout(0.5); sys.exit(0 if s.connect_ex(("127.0.0.1",9002))==0 else 1)' 2>/dev/null
 then
     echo "port 9002 is already in use -- a previous run probably leaked a server:" >&2
@@ -86,7 +89,7 @@ echo "--- 3/3  image serves gRPC on a published port"
     "$IMAGE" serve-me tutorial_01_falling_ball.yml --grpc -p 9002 > /dev/null
 
 # A gRPC channel, not a TCP connect: podman's forwarder accepts before the container binds.
-if ! "$REPO/build/venv/grpc/bin/python" - <<'PY'
+if ! py - <<'PY'
 import sys, time
 import grpc
 deadline = time.monotonic() + 60
@@ -110,7 +113,7 @@ fi
 no_proxy=${no_proxy:-localhost,127.0.0.1}; export no_proxy
 
 # The falling ball at rest: every derivative is 0 except dw/dt, which is g.
-PYTHONPATH="$REPO/xdyn_grpc" "$REPO/build/venv/grpc/bin/python" - <<'PY' || { echo "model-exchange call failed. Server log:"; "$CONTAINER" logs "$NAME" 2>&1 | tail -20; exit 1; }
+py - <<'PY' || { echo "model-exchange call failed. Server log:"; "$CONTAINER" logs "$NAME" 2>&1 | tail -20; exit 1; }
 import math, sys
 from xdyngrpc.modelexchange import ModelExchangeEuler
 

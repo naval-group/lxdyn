@@ -97,7 +97,7 @@ mise run xdyn -- tutorial_01_falling_ball.yml --dt 0.1 --tend 10 -o out.csv
 ```bash
 zig build test                 # unit tests
 mise run integration           # CLI scenarios
-mise run integration:grpc      # gRPC and JSON protocol scenarios
+mise run grpc:test             # xdyngrpc, and the gRPC and JSON protocol scenarios
 mise run wrapper:test          # Python bindings
 mise run tidy                  # clang-tidy, with the checks .clang-tidy lists
 mise run cross                 # cross targets under qemu and wine, in `nix develop .#cross`

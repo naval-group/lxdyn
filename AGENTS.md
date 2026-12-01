@@ -17,7 +17,7 @@ mise run python:lint           # if you touched Python
 mise run wrapper:test          # if you touched xdyn_wrapper_python/
 mise run fmu:test              # if you touched xdyn_wrapper_fmi/
 mise run integration           # if you touched the CLI or the YAML parser
-mise run integration:grpc      # if you touched proto/ or xdyn_grpc/
+mise run grpc:test             # if you touched proto/ or xdyn_grpc/
 nix flake check                # the native checks, hermetic
 nix build .#cross-checks       # the other targets, if you touched the build or something platform-specific
 ```
