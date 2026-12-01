@@ -1,6 +1,8 @@
 # Every task runs on the devShell's pinned tools, never the host's: `nix develop`, or direnv.
 [env]
 LXDYN_DEVSHELL = { required = "enter the lxdyn devShell first: `nix develop`, or `direnv allow` once" }
+# A lane fails on a lock out of date with its pyproject.toml rather than rewrite it.
+UV_LOCKED = "1"
 
 [tasks."deps:pack"]
 description = "Pack a built closure, or the host tools, into a release asset: mise run deps:pack x86_64-linux-gnu | host-tools"
@@ -221,11 +223,8 @@ echo "OK -> $PWD/build/doc/doxygen/html/index.html"
 '''
 
 [tasks."python:lint"]
-description = "Check every Python folder with ruff and ty"
+description = "Check every Python project with ruff and ty"
 run = '''
-UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
-build/venv/lint/bin/ruff check
-build/venv/lint/bin/ty check
 for project in xdyn_wrapper_python xdyn_wrapper_fmi xdyn_grpc; do
     uv run --directory "$project" ruff check
     uv run --directory "$project" ty check
@@ -233,18 +232,16 @@ done
 '''
 
 [tasks."python:format"]
-description = "Reformat the Python with ruff (not enforced -- see python:lint)"
+description = "Reformat every Python project with ruff (not enforced -- see python:lint)"
 run = '''
-UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
-build/venv/lint/bin/ruff format
 for project in xdyn_wrapper_python xdyn_wrapper_fmi xdyn_grpc; do
     uv run --directory "$project" ruff format
 done
 '''
 
 [tasks.clean]
-description = "Remove build/ — artifacts, venvs, task scratch and generated docs"
-run = "rm -rf build"
+description = "Remove build/ and the Python projects' venvs: artifacts, task scratch, generated docs"
+run = "rm -rf build xdyn_wrapper_python/.venv xdyn_wrapper_fmi/.venv xdyn_grpc/.venv"
 
 [tasks.format]
 description = "Reformat the first-party C and C++ with the pinned clang-format, and the Zig with zig fmt"

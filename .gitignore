@@ -16,7 +16,7 @@ install
 *.swp
 __pycache__
 /xdyn_grpc/xdyngrpc/_proto/
-/.venv/
+.venv/
 /.direnv/
 
 /host-tools/
