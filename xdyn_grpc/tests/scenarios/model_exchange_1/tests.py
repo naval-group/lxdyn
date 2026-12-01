@@ -6,6 +6,7 @@ import os
 import unittest
 
 import grpc
+
 from xdyngrpc.modelexchange import ModelExchangeEuler, ModelExchangeRequestEuler
 
 SERVICE_NAME = "xdyn-client"
@@ -28,7 +29,7 @@ class Tests(unittest.TestCase):
 
     xdyn = ModelExchangeEuler(os.environ.get("xdyn_server_url", "localhost:9002"))
     d_dt = {}
-    initial_state = {}
+    initial_state: dict[str, float] = {}
 
     def setUp(self):
         self.initial_state = {

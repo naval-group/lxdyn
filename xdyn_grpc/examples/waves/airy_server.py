@@ -1,6 +1,7 @@
 """Airy wave server with a seeded phase draw."""
 
 import numpy as np
+
 from xdyngrpc.waves.server import serve
 from xdyngrpc.waves.server.airy import Airy
 

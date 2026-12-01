@@ -4,8 +4,8 @@ their own wave, force and controller models and have xdyn call them over gRPC.
 Each scenario starts at least two processes — one running xdyn, one running the
 user-implemented model — and a test client that checks what came back. Run them with:
 
-    mise run integration:grpc                       # all of them
-    sh xdyn_grpc/tests/scenarios/waves/run.sh       # one, from the repository root
+    mise run grpc:test                                                     # all of them
+    uv run --project xdyn_grpc sh xdyn_grpc/tests/scenarios/waves/run.sh   # one, from the repository root
 
 | Scenario           | What it exercises                                              |
 |--------------------|----------------------------------------------------------------|

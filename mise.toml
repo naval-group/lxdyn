@@ -66,32 +66,31 @@ UV_PROJECT_ENVIRONMENT=build/venv/cli uv sync --only-group test-cli --quiet
 make -C integration_tests/cli PYTHON="$PWD/build/venv/cli/bin/python" all
 """
 
-[tasks."integration:setup"]
-description = "Python env + protobuf stubs for the gRPC/JSON tests"
+[tasks."grpc:stubs"]
+description = "Generate xdyngrpc's protobuf stubs from proto/ -> xdyn_grpc/xdyngrpc/_proto/"
 run = '''
-UV_PROJECT_ENVIRONMENT=build/venv/grpc uv sync --only-group test-grpc --quiet
 mkdir -p xdyn_grpc/xdyngrpc/_proto
 touch xdyn_grpc/xdyngrpc/_proto/__init__.py
-build/venv/grpc/bin/python -m grpc_tools.protoc \
+uv run --project xdyn_grpc python -m grpc_tools.protoc \
     -I proto \
     --python_out=xdyn_grpc/xdyngrpc/_proto \
     --grpc_python_out=xdyn_grpc/xdyngrpc/_proto \
     proto/*.proto
+# protoc imports a sibling stub by bare name; inside the package it has to be relative.
 for f in xdyn_grpc/xdyngrpc/_proto/*.py; do
     sed -E 's/^import.*_pb2/from . &/' "$f" > "$f.rel" && mv "$f.rel" "$f"
 done
 '''
 
-[tasks."integration:grpc"]
-description = "Run the gRPC and JSON protocol integration tests"
-depends = ["zig:build", "integration:setup"]
-run = """
-PY=$PWD/build/venv/grpc/bin/python
-(cd xdyn_grpc && "$PY" -m pytest -q tests)
+[tasks."grpc:test"]
+description = "Run xdyngrpc's unit tests, then its scenarios against xdyn"
+depends = ["zig:build", "grpc:stubs"]
+run = '''
+uv run --directory xdyn_grpc pytest -q
 for s in xdyn_grpc/tests/scenarios/*/run.sh integration_tests/json_cosim/run.sh; do
-    sh "$s" || exit 1
+    uv run --project xdyn_grpc sh "$s" || exit 1
 done
-"""
+'''
 
 [tasks."deploy:image"]
 description = "Build the lxdyn deploy image with Nix and load it into podman or docker"
@@ -130,7 +129,7 @@ echo "pushed $REGISTRY:$VERSION and $REGISTRY:latest"
 
 [tasks."deploy:test"]
 description = "Deployment smoke test: the image starts, simulates, and serves gRPC"
-depends = ["deploy:image", "integration:setup"]
+depends = ["deploy:image", "grpc:stubs"]
 run = "sh integration_tests/deploy/run.sh"
 
 [tasks."wrapper:build"]
@@ -227,7 +226,7 @@ run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff check
 build/venv/lint/bin/ty check
-for project in xdyn_wrapper_python xdyn_wrapper_fmi; do
+for project in xdyn_wrapper_python xdyn_wrapper_fmi xdyn_grpc; do
     uv run --directory "$project" ruff check
     uv run --directory "$project" ty check
 done
@@ -238,7 +237,7 @@ description = "Reformat the Python with ruff (not enforced -- see python:lint)"
 run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff format
-for project in xdyn_wrapper_python xdyn_wrapper_fmi; do
+for project in xdyn_wrapper_python xdyn_wrapper_fmi xdyn_grpc; do
     uv run --directory "$project" ruff format
 done
 '''
