@@ -10,4 +10,4 @@ demos
 serve xdyn "$BIN/xdyn" serve-cs tutorial_01_falling_ball.yml --dt 0.1 -p 9002
 wait_port 9002
 
-pytest tests.py
+uv run --quiet --script "$SRC/tests.py"

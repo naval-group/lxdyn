@@ -47,5 +47,12 @@ ignore = [
 python = "build/venv/lint"
 
 [tool.ty.src]
-# tetrahedron.py is a one-off sympy derivation; sympy is in no environment.
-exclude = ["external", "xdyn_wrapper_python", "xdyn_wrapper_fmi", "xdyn_grpc", "tools/tetrahedron.py"]
+# ty resolves a PEP 723 script against the script's own environment, which nothing creates.
+exclude = [
+    "external",
+    "xdyn_wrapper_python",
+    "xdyn_wrapper_fmi",
+    "xdyn_grpc",
+    "tools/tetrahedron.py",
+    "integration_tests/json_cosim/tests.py",
+]

@@ -1,3 +1,10 @@
+# /// script
+# requires-python = "==3.14.*"
+# dependencies = ["websocket-client"]
+#
+# [tool.uv]
+# python-preference = "only-managed"
+# ///
 """Integration tests for JSON + websocket cosimulation."""
 
 import json
@@ -125,3 +132,7 @@ class Tests(unittest.TestCase):
     def test_response_starts_at_last_time_of_request(self):
         """Check that the first time stamp in the response is the last time stamp of the request."""
         assert self.res['t'][0] == 2
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

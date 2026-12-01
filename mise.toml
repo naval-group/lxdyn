@@ -59,11 +59,12 @@ dir = "{{cwd}}"
 run = 'exec "$(sh "$MISE_PROJECT_ROOT/tools/build-dir.sh")/bin/xdyn"'
 
 [tasks.integration]
-description = "Run the CLI integration tests against the build tree"
+description = "Run xdyn as a black box: the CLI scenarios and the JSON cosimulation"
 depends = ["zig:build"]
 run = """
 UV_PROJECT_ENVIRONMENT=build/venv/cli uv sync --only-group test-cli --quiet
 make -C integration_tests/cli PYTHON="$PWD/build/venv/cli/bin/python" all
+sh integration_tests/json_cosim/run.sh
 """
 
 [tasks."grpc:stubs"]
@@ -87,7 +88,7 @@ description = "Run xdyngrpc's unit tests, then its scenarios against xdyn"
 depends = ["zig:build", "grpc:stubs"]
 run = '''
 uv run --directory xdyn_grpc pytest -q
-for s in xdyn_grpc/tests/scenarios/*/run.sh integration_tests/json_cosim/run.sh; do
+for s in xdyn_grpc/tests/scenarios/*/run.sh; do
     uv run --project xdyn_grpc sh "$s" || exit 1
 done
 '''
