@@ -21,7 +21,7 @@ pub fn add(ctx: *const root.Ctx) void {
     const step = b.step("tidy", "Write compile_commands.json, for clang-tidy and clangd");
 
     if (!db.has_python) step.dependOn(&b.addFail("the Python wrapper is not configured, so the database would leave it out: " ++
-        "run `mise run python:setup`, or pass -Dpython=<python>.").step);
+        "pass -Dpython=<python> and -Dpybind11=<include dir>, or set $XDYN_PYTHON and $XDYN_PYBIND11 (`nix develop` does).").step);
 
     const template = b.addWriteFiles().add("compile_commands.in.json", std.json.Stringify.valueAlloc(b.allocator, db.entries.items, .{}) catch @panic("OOM"));
     const triple = ctx.target.query.zigTriple(b.allocator) catch @panic("OOM");
