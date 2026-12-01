@@ -520,7 +520,6 @@
             pkgs.doxygen
             pkgs.llvm           # llvm-nm/llvm-strip read every target, unlike binutils
             pkgs.zstd
-            pkgs.hdf5.bin       # h5dump only; pkgs.hdf5 is a C++ library
             clangPinned         # clang-tidy, clang-format and clangd, at zig's clang version
             pkgs.skopeo         # publishes the image from its archive: no daemon, no local store
           ];

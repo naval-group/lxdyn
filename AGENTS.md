@@ -22,7 +22,7 @@ nix flake check                # the native checks, hermetic
 nix build .#cross-checks       # the other targets, if you touched the build or something platform-specific
 ```
 
-Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the long end-to-end ones with `--gtest_filter=-'*LONG*'`. The suites write their fixtures and outputs into the directory they run from, so never start `run_all_tests` from the repository root.
+Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the long end-to-end ones with `--gtest_filter=-'*LONG*'`. Run one CLI scenario with `uv run --script integration_tests/cli/test_cli.py -k issue_39`. The suites write their fixtures and outputs into the directory they run from, so never start `run_all_tests` from the repository root.
 
 ## Layout
 
@@ -39,7 +39,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 | `ssc/` | SSC: units, interpolation, kinematics, solvers, websocket |
 | `proto/`, `xdyn_grpc/` | the gRPC API, and the Python package for writing models against it, with its `examples/` and the scenarios that run them against xdyn |
 | `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` | the pybind11 module and the FMU |
-| `integration_tests/` | xdyn as a black box: the CLI, the JSON cosimulation and the deploy image |
+| `integration_tests/` | xdyn as a black box: the CLI's pytest script, the JSON cosimulation and the deploy image |
 | `tools/deps/` | closure build scripts and `assets.sha256` |
 
 `build.zig` globs its sources, so a new `.cpp` under `xdyn/<module>/` or `xdyn/<module>/unit_tests/` needs no registration. Each component has its own `build.zig` next to its sources. `zig build gen` writes the gRPC stubs and SSC's umbrella headers into the zig cache, so never commit generated files.
@@ -50,7 +50,6 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 - **`zig build test` installs nothing.** The integration lanes depend on `zig:build` for that reason: without it every scenario exits 127.
 - **Debug builds use `-Ddebug` (`mise run zig:debug`), never `-Doptimize=Debug`.** `mise run gdb` and `.gdbinit` expect the former.
 - **Never check a cross target with `zig build test -Dtarget=...`.** On a host with `binfmt_misc` handlers it passes without qemu or wine. Use `mise run cross` in `nix develop .#cross`.
-- **`integration_tests/cli/Makefile` has a hardcoded `all:` list.** A new scenario does not run until it has a target.
 - **The deploy image is `FROM scratch` with static musl binaries.** It has no shell, so `--entrypoint sh` fails, and no CA certificates.
 - **A release bumps `build.zig.zon` to the tag first** (`26.11` is `26.11.0` there), because Nix cannot see tags. The release workflows refuse a mismatch.
 
