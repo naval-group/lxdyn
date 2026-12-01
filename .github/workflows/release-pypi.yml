@@ -38,7 +38,7 @@ jobs:
 
       # One wheel per CPython, each installed and tested in a clean venv before any is published.
       - name: Build and check the wheels
-        run: nix develop --command mise run python:wheels
+        run: nix develop --command mise run wrapper:wheels
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

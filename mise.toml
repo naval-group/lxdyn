@@ -133,15 +133,10 @@ description = "Deployment smoke test: the image starts, simulates, and serves gR
 depends = ["deploy:image", "integration:setup"]
 run = "sh integration_tests/deploy/run.sh"
 
-[tasks."python:setup"]
-description = "Python env for the pybind11 wrapper and its tests"
-run = 'UV_PROJECT_ENVIRONMENT=build/venv/wrapper uv sync --only-group wrapper --quiet'
-
-[tasks."python:build"]
+[tasks."wrapper:build"]
 description = "Build the pybind11 extension module -> build/<triple>/python/"
-depends = ["python:setup"]
 run = '''
-PY=$PWD/build/venv/wrapper/bin/python
+PY=$(uv run --project xdyn_wrapper_python python -c 'import sys; print(sys.executable)')
 zig build python -Dpython="$PY" --prefix "$(sh tools/build-dir.sh)"
 SO_DIR=$(sh tools/build-dir.sh)/python
 SO=$SO_DIR/xdyn$("$PY" -c 'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"))')
@@ -174,19 +169,18 @@ UV_PROJECT_ENVIRONMENT=build/venv/fmu uv sync --only-group fmu --quiet
 sh xdyn_wrapper_fmi/unit_tests/wine.sh
 '''
 
-[tasks."python:test"]
+[tasks."wrapper:test"]
 description = "Run the Python binding tests against the built module"
-depends = ["python:build"]
+depends = ["wrapper:build"]
 run = '''
+ROOT=$PWD
 SO_DIR=$(sh tools/build-dir.sh)/python
-TESTS=$PWD/xdyn_wrapper_python/unit_tests
-PY=$PWD/build/venv/wrapper/bin/python
 mkdir -p build/scratch/python-tests
 cd build/scratch/python-tests
-PYTHONPATH="$SO_DIR" "$PY" -m pytest "$TESTS"
+PYTHONPATH="$SO_DIR" uv run --project "$ROOT/xdyn_wrapper_python" pytest "$ROOT/xdyn_wrapper_python/unit_tests"
 '''
 
-[tasks."python:wheels"]
+[tasks."wrapper:wheels"]
 description = "Build the wheels with Nix -> build/dist/, and test each in a clean venv (3.11 to 3.15)"
 run = '''
 set -e
@@ -198,38 +192,24 @@ for WHL in build/dist/*.whl; do
     V=$(basename "$WHL" | sed -E 's/.*-cp3([0-9]+)-.*/3.\1/')
     echo "--- Python $V: $(basename "$WHL")"
     VENV=$PWD/build/venv/wheel-$V
-    UV_PROJECT_ENVIRONMENT=$VENV uv sync --only-group wrapper --python "$V" --quiet
+    UV_PROJECT_ENVIRONMENT=$VENV uv sync --project xdyn_wrapper_python --python "$V" --quiet
     uv pip install --python "$VENV/bin/python" --quiet --reinstall "$WHL"
     mkdir -p build/scratch/python-tests
     (cd build/scratch/python-tests && "$VENV/bin/python" -m pytest -q "$TESTS")
 done
 '''
 
-[tasks."python:doc"]
+# Sphinx writes the autosummary pages next to its sources, so it builds from a copy.
+[tasks."wrapper:doc"]
 description = "Build the wrapper's Sphinx API documentation -> build/doc/python/html/"
-depends = ["python:build"]
+depends = ["wrapper:build"]
 run = '''
-set -e
-UV_PROJECT_ENVIRONMENT=build/venv/doc uv sync --only-group doc --quiet
 SO_DIR=$(sh tools/build-dir.sh)/python
-PY=$PWD/build/venv/doc/bin/python
-DOC=$PWD/xdyn_wrapper_python/doc
 OUT=$PWD/build/doc/python
-VERSION=$(PYTHONPATH="$SO_DIR" "$PY" -c 'import xdyn; print(xdyn.__version__)')
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cd "$OUT"
-"$PY" -m sphinx.cmd.quickstart --quiet --project xdyn --author "Julien Prodhon" \
-    -v "$VERSION" -r "$VERSION" -l en --sep \
-    --ext-autodoc --ext-doctest --ext-intersphinx --ext-todo \
-    --extensions=sphinx.ext.autosummary \
-    --extensions=sphinx_autopackagesummary \
-    --extensions=myst_parser src
-printf '\nautosummary_generate = True\nautoclass_content = "class"\n' >> src/source/conf.py
-cp "$DOC"/index.rst "$DOC"/api.rst "$DOC"/xdyn.rst src/source/
-mkdir -p src/source/_templates/autosummary
-cp "$DOC"/autosummary/* src/source/_templates/autosummary/
-PYTHONPATH="$SO_DIR" "$PY" -m sphinx -b html src/source html
+cp -R xdyn_wrapper_python/doc "$OUT/src"
+PYTHONPATH="$SO_DIR" uv run --project xdyn_wrapper_python --group doc sphinx-build -b html "$OUT/src" "$OUT/html"
 echo "OK -> $OUT/html/index.html"
 '''
 
@@ -248,6 +228,10 @@ run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff check
 build/venv/lint/bin/ty check
+for project in xdyn_wrapper_python; do
+    uv run --directory "$project" ruff check
+    uv run --directory "$project" ty check
+done
 '''
 
 [tasks."python:format"]
@@ -255,6 +239,9 @@ description = "Reformat the Python with ruff (not enforced -- see python:lint)"
 run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff format
+for project in xdyn_wrapper_python; do
+    uv run --directory "$project" ruff format
+done
 '''
 
 [tasks.clean]

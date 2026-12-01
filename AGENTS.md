@@ -14,7 +14,7 @@ zig build test                 # unit tests, the Zig command line's, then SSC's 
 mise run format                # clang-format the C and C++, zig fmt the Zig; lint fails without it
 mise run lint                  # tabs and clang-format in the C and C++, zig fmt on the Zig
 mise run python:lint           # if you touched Python
-mise run python:test           # if you touched xdyn_wrapper_python/
+mise run wrapper:test          # if you touched xdyn_wrapper_python/
 mise run integration           # if you touched the CLI or the YAML parser
 mise run integration:grpc      # if you touched proto/ or xdyn_grpc/
 nix flake check                # the native checks, hermetic
