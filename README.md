@@ -78,7 +78,7 @@ zig build test       # the unit tests
 | [`xdyn_matlab/`](xdyn_matlab/) | the MATLAB toolbox: run xdyn, load its HDF5 results, plot and animate them |
 | [`external/`](external/) | vendored third-party sources: stb, websocketpp and others |
 | [`test_data/`](test_data/) | every input the tests read, and the tutorials |
-| [`integration_tests/`](integration_tests/) | the CLI, gRPC, JSON and deploy scenarios |
+| [`integration_tests/`](integration_tests/) | xdyn as a black box: the CLI, the JSON cosimulation and the deploy image |
 | [`validation/`](validation/) | a test ship and model-test data to compare xdyn against: turning circles, roll and pitch decay |
 | [`tools/`](tools/) | the dependency recipes, the lint and format scripts |
 

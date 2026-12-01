@@ -63,7 +63,7 @@ description = "Run the CLI integration tests against the build tree"
 depends = ["zig:build"]
 run = """
 UV_PROJECT_ENVIRONMENT=build/venv/cli uv sync --only-group test-cli --quiet
-make -C integration_tests/xdyn PYTHON="$PWD/build/venv/cli/bin/python" all
+make -C integration_tests/cli PYTHON="$PWD/build/venv/cli/bin/python" all
 """
 
 [tasks."integration:setup"]
@@ -88,7 +88,7 @@ depends = ["zig:build", "integration:setup"]
 run = """
 PY=$PWD/build/venv/grpc/bin/python
 (cd xdyn_grpc && "$PY" -m pytest -q tests)
-for s in integration_tests/grpc_tests/*/run.sh integration_tests/grpc_tests/*/*/run.sh integration_tests/json_tests/*/run.sh; do
+for s in xdyn_grpc/tests/scenarios/*/run.sh integration_tests/json_cosim/run.sh; do
     sh "$s" || exit 1
 done
 """

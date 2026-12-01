@@ -206,7 +206,7 @@ xdyn issue_235.yml -s euler --dt 1 --tend 1 -o test.h5
     debug=false
     command_line=
 
-# integration_tests/grpc_tests/*/run.sh and integration_tests/json_tests/cosim/run.sh
+# xdyn_grpc/tests/scenarios/*/run.sh and integration_tests/json_cosim/run.sh
 xdyn tutorial_11_gRPC_controller.yml --dt 1 --tend 500 -o tutorial_11_gRPC_controller.hdf5
     yaml_filenames=tutorial_11_gRPC_controller.yml
     solver=rk4

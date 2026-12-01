@@ -13,7 +13,7 @@
 #   3. the image's own gRPC server, on a published port, answers a host client with the
 #      values the simulation determines
 #
-# It is NOT a protocol test — integration_tests/grpc_tests covers the protocol, natively, in
+# It is NOT a protocol test — xdyn_grpc/tests/scenarios covers the protocol, natively, in
 # 25 s with no daemon. Do not grow this file into a second copy of that suite; the whole
 # point of A4b was that a test needing a container daemon is a test nobody runs.
 set -eu

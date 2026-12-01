@@ -36,9 +36,9 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 | `xdyn/<module>/unit_tests/` | the GoogleTest suite of the module whose code it exercises; a test that builds a `Sim` goes in `simulator_api/unit_tests/` |
 | `xdyn/main.zig`, `xdyn/cli/` | the `xdyn` binary: the command line in Zig, each command run through `xdyn/c_api/` |
 | `ssc/` | SSC: units, interpolation, kinematics, solvers, websocket |
-| `proto/`, `xdyn_grpc/` | the gRPC API and the Python package for writing models against it |
+| `proto/`, `xdyn_grpc/` | the gRPC API, and the Python package for writing models against it, with its `examples/` and the scenarios that run them against xdyn |
 | `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` | the pybind11 module and the FMU |
-| `integration_tests/` | CLI, gRPC, JSON and deploy scenarios |
+| `integration_tests/` | xdyn as a black box: the CLI, the JSON cosimulation and the deploy image |
 | `tools/deps/` | closure build scripts and `assets.sha256` |
 
 `build.zig` globs its sources, so a new `.cpp` under `xdyn/<module>/` or `xdyn/<module>/unit_tests/` needs no registration. Each component has its own `build.zig` next to its sources. `zig build gen` writes the gRPC stubs and SSC's umbrella headers into the zig cache, so never commit generated files.
@@ -49,7 +49,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 - **`zig build test` installs nothing.** The integration lanes depend on `zig:build` for that reason: without it every scenario exits 127.
 - **Debug builds use `-Ddebug` (`mise run zig:debug`), never `-Doptimize=Debug`.** `mise run gdb` and `.gdbinit` expect the former.
 - **Never check a cross target with `zig build test -Dtarget=...`.** On a host with `binfmt_misc` handlers it passes without qemu or wine. Use `mise run cross` in `nix develop .#cross`.
-- **`integration_tests/xdyn/Makefile` has a hardcoded `all:` list.** A new scenario does not run until it has a target.
+- **`integration_tests/cli/Makefile` has a hardcoded `all:` list.** A new scenario does not run until it has a target.
 - **The deploy image is `FROM scratch` with static musl binaries.** It has no shell, so `--entrypoint sh` fails, and no CA certificates.
 - **A release bumps `build.zig.zon` to the tag first** (`26.11` is `26.11.0` there), because Nix cannot see tags. The release workflows refuse a mismatch.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The websocket + JSON cosimulation API -- the same conversation as grpc_tests/cosim, over
+# The websocket + JSON cosimulation API -- the same conversation as xdyn_grpc/tests/scenarios/cosim, over
 # the other transport. This is the only scenario that is not gRPC.
 set -eu
 . tools/scenario.sh

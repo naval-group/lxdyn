@@ -11,7 +11,7 @@ set -eu
 scenario wave+force
 fixtures xdyn.yml
 
-serve force_model "$PYTHON" "$SRC/model.py"
+serve force_model "$PYTHON" "$REPO/xdyn_grpc/examples/wave+force/model.py"
 wait_port 9002
 
 serve xdyn "$BIN/xdyn" serve-cs xdyn.yml --dt 0.1 -g -p 9003
