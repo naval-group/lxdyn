@@ -75,11 +75,11 @@ zig build test       # the unit tests
 | [`xdyn_grpc/`](xdyn_grpc/) | the Python package for external models over gRPC |
 | [`xdyn_wrapper_python/`](xdyn_wrapper_python/) | the Python bindings and the wheel |
 | [`xdyn_wrapper_fmi/`](xdyn_wrapper_fmi/) | the FMU |
+| [`xdyn_matlab/`](xdyn_matlab/) | the MATLAB toolbox: run xdyn, load its HDF5 results, plot and animate them |
 | [`external/`](external/) | vendored third-party sources: stb, websocketpp and others |
 | [`test_data/`](test_data/) | every input the tests read, and the tutorials |
 | [`integration_tests/`](integration_tests/) | the CLI, gRPC, JSON and deploy scenarios |
 | [`validation/`](validation/) | a test ship and model-test data to compare xdyn against: turning circles, roll and pitch decay |
-| [`postprocessing/`](postprocessing/) | MATLAB and Python scripts for xdyn's outputs |
 | [`tools/`](tools/) | the dependency recipes, the lint and format scripts |
 
 ## Contributing

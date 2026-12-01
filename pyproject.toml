@@ -37,8 +37,8 @@ lint = [
 doc = ["sphinx", "sphinx-autopackagesummary", "myst-parser", "numpy"]
 
 [tool.ruff]
-# postprocessing/ waits on its cleanup (python-layout.md); external/ is vendored.
-extend-exclude = ["postprocessing", "external"]
+# Vendored.
+extend-exclude = ["external"]
 line-length = 100
 target-version = "py311"
 # Under build/, so `mise run clean` reaches it.
@@ -66,7 +66,7 @@ extra-paths = ["xdyn_grpc"]
 
 [tool.ty.src]
 # tetrahedron.py is a one-off sympy derivation; sympy is in no environment.
-exclude = ["postprocessing", "external", "tools/tetrahedron.py"]
+exclude = ["external", "tools/tetrahedron.py"]
 
 [tool.ty.analysis]
 # Compiled or generated, with no stubs: xdyn is the pybind11 module, _proto comes from protoc.
