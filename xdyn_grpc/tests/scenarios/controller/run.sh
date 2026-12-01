@@ -1,7 +1,7 @@
 #!/bin/sh
 # Two independent checks against a Python PID controller reached over gRPC:
 #
-#   tutorial_11 -- a 500 s heading-control run; test.py asserts the heading converged on
+#   tutorial_11 -- a 500 s heading-control run; check_heading.py asserts the heading converged on
 #                  both setpoints.
 #   issue 204   -- the first state time must honour --tstart. Regression only: it passes
 #                  if xdyn exits 0.
@@ -16,11 +16,11 @@ demos
 fixtures xdyn_param_issue_204.yml
 
 echo "--- tutorial_11: heading control"
-serve pid "$PYTHON" "$SRC/pid_controller.py"
+serve pid "$PYTHON" "$REPO/xdyn_grpc/examples/controller/pid_controller.py"
 wait_port 9002
 "$BIN/xdyn" tutorial_11_gRPC_controller.yml --dt 1 --tend 500 \
     -o tutorial_11_gRPC_controller.hdf5
-check test.py
+check check_heading.py
 
 echo "--- issue 204: first state time must match --tstart"
 stop pid

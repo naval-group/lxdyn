@@ -5,7 +5,7 @@ Each scenario starts at least two processes — one running xdyn, one running th
 user-implemented model — and a test client that checks what came back. Run them with:
 
     mise run integration:grpc                       # all of them
-    sh integration_tests/grpc_tests/waves/run.sh    # one, from the repository root
+    sh xdyn_grpc/tests/scenarios/waves/run.sh       # one, from the repository root
 
 | Scenario           | What it exercises                                              |
 |--------------------|----------------------------------------------------------------|

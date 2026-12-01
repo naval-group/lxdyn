@@ -6,4 +6,4 @@
 *.sh        text eol=lf
 *.[bB][aA][tT] text eol=crlf
 # Checked out CRLF so the scenario parses a PRECAL_R file as Windows writes it
-integration_tests/xdyn/issue_196_test.raodb.ini eol=crlf
+integration_tests/cli/issue_196_test.raodb.ini eol=crlf

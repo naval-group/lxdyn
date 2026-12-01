@@ -14,7 +14,7 @@ scenario force
 demos
 
 echo "--- sim: simulation driven by a gRPC force model"
-serve force_model "$PYTHON" "$SRC/harmonic_oscillator.py"
+serve force_model "$PYTHON" -m xdyngrpc.forces.harmonic_oscillator
 wait_port 9002
 "$BIN/xdyn" tutorial_10_gRPC_force_model.yml tutorial_10_gRPC_force_model_commands.yml \
     --dt 0.1 --tend 0.2 -o out.csv
@@ -36,21 +36,21 @@ stop xdyn
 stop force_model
 
 echo "--- hdb: HDB coefficients must reach the force model unaltered"
-serve force_model "$PYTHON" "$SRC/hdb_force_model.py"
+serve force_model "$PYTHON" "$REPO/xdyn_grpc/examples/force/hdb_force_model.py"
 wait_port 9002
 "$BIN/xdyn" tutorial_13_hdb_force_model.yml --dt 1 --tend 0 -o out.csv
-check test_hdb.py
+check check_hdb.py
 stop force_model
 
 echo "--- precal-r: same, for a PRECAL-R file"
-serve force_model "$PYTHON" "$SRC/hdb_force_model.py"
+serve force_model "$PYTHON" "$REPO/xdyn_grpc/examples/force/hdb_force_model.py"
 wait_port 9002
 "$BIN/xdyn" tutorial_13_precal_r_force_model.yml --dt 1 --tend 0 -o out.csv
-check test_precal_r.py
+check check_precal_r.py
 stop force_model
 
 echo "--- filtered-states: tutorial 14"
-serve force_model "$PYTHON" "$SRC/filtered_force.py"
+serve force_model "$PYTHON" "$REPO/xdyn_grpc/examples/force/filtered_force.py"
 wait_port 9002
 "$BIN/xdyn" tutorial_14_filtered_states.yml --dt 0.1 --tend 40
-check test_filtered_states.py
+check check_filtered_states.py
