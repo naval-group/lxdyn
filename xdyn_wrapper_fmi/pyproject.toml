@@ -1,0 +1,31 @@
+# The FMU's test environment. make_fmu.py is stdlib only, and Nix wraps it as xdyn-make-fmu.
+[project]
+name = "xdyn-fmu"
+version = "0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+# The same interpreters locally as in CI, never the host's.
+python-preference = "only-managed"
+
+[dependency-groups]
+dev = ["fmpy", "numpy", "pytest", "ruff", "ty"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# RUF009: a call as a dataclass default is shared between instances, and an error on 3.11+.
+select = ["I", "W", "E", "F", "UP", "B", "RUF009"]
+ignore = [
+    "E501",  # no formatter enforces the line length
+]
+
+[tool.pytest.ini_options]
+testpaths = ["unit_tests"]
+
+# Its own, so ty checks this folder rather than climbing to a parent project.
+[tool.ty]

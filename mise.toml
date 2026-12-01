@@ -153,11 +153,11 @@ run = 'zig build fmu --prefix "$(sh tools/build-dir.sh)"'
 description = "Pack a test model as an FMU and run it through FMPy"
 depends = ["fmu:build"]
 run = '''
-UV_PROJECT_ENVIRONMENT=build/venv/fmu uv sync --only-group fmu --quiet
+ROOT=$PWD
 LIB=$(sh tools/build-dir.sh)/fmu/xdyn_fmu.so
 mkdir -p build/scratch/fmu-tests
 cd build/scratch/fmu-tests
-XDYN_FMU_LIBRARY="$LIB" "$OLDPWD/build/venv/fmu/bin/python" -m pytest "$OLDPWD/xdyn_wrapper_fmi/unit_tests"
+XDYN_FMU_LIBRARY="$LIB" uv run --project "$ROOT/xdyn_wrapper_fmi" pytest "$ROOT/xdyn_wrapper_fmi/unit_tests"
 '''
 
 [tasks."fmu:wine"]
@@ -165,7 +165,6 @@ description = "Run the Windows FMU library under wine against the Linux one (nee
 run = '''
 zig build fmu --prefix "$(sh tools/build-dir.sh)"
 zig build fmu -Dtarget=x86_64-windows-gnu --prefix "$(sh tools/build-dir.sh x86_64-windows-gnu)"
-UV_PROJECT_ENVIRONMENT=build/venv/fmu uv sync --only-group fmu --quiet
 sh xdyn_wrapper_fmi/unit_tests/wine.sh
 '''
 
@@ -228,7 +227,7 @@ run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff check
 build/venv/lint/bin/ty check
-for project in xdyn_wrapper_python; do
+for project in xdyn_wrapper_python xdyn_wrapper_fmi; do
     uv run --directory "$project" ruff check
     uv run --directory "$project" ty check
 done
@@ -239,7 +238,7 @@ description = "Reformat the Python with ruff (not enforced -- see python:lint)"
 run = '''
 UV_PROJECT_ENVIRONMENT=build/venv/lint uv sync --only-group lint --quiet
 build/venv/lint/bin/ruff format
-for project in xdyn_wrapper_python; do
+for project in xdyn_wrapper_python xdyn_wrapper_fmi; do
     uv run --directory "$project" ruff format
 done
 '''
