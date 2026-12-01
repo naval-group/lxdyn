@@ -85,7 +85,7 @@ sh tools/format.sh --dry-run --Werror
 echo "C and C++ passed clang-format."
 
 # ast-check adds what AstGen rejects to what fmt parses, such as an unused local.
-zig_files=$(find . \( -name .zig-cache -o -name zig-out -o -name build -o -name 'libcxx-*' -o -name host-tools \) -prune \
+zig_files=$(find . \( -name .zig-cache -o -name zig-out -o -name build -o -name 'libcxx-*' -o -name host-tools -o -name .venv \) -prune \
     -o -name '*.zig' -print)
 zig fmt --check build.zig.zon $zig_files
 for file in $zig_files; do zig ast-check "$file" > /dev/null; done
