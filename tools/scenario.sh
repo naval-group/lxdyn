@@ -1,10 +1,5 @@
-# Shared harness for the native gRPC & JSON integration scenarios.
-#
-# These used to be docker-compose stacks: one container per process. Compose supplied
-# exactly four things -- hostname discovery, volume mounts, uid mapping, and startup
-# ordering. With static binaries and an importable xdyngrpc, only the last one still
-# matters, and that is a port poll, not an orchestrator. So each scenario is now a shell
-# script that starts the same processes on localhost.
+# The harness the gRPC and JSON scenarios source: each starts xdyn and its Python peers on
+# localhost, waits for their ports, runs a client against them, and cleans up.
 #
 # Usage, from <scenario>/run.sh, run from the repository root:
 #
@@ -19,9 +14,8 @@
 #     wait_port 9002
 #     pytest tests.py
 #
-# Every background process is logged to $WORK/<label>.log and killed on exit. If the
-# scenario fails, those logs are dumped -- that is the one thing `docker-compose up`
-# gave for free that a bare `&` does not.
+# Every background process is logged to $WORK/<label>.log and killed on exit; when the
+# scenario fails, the end of each log is printed.
 
 SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
@@ -123,8 +117,7 @@ sys.exit("timed out after %gs waiting for 127.0.0.1:%d" % (timeout, port))
 PY
 }
 
-# The YAMLs name their gRPC peers by compose service name. That is the service discovery
-# compose was providing; on localhost it is a sed.
+# Some tutorial YAMLs name their gRPC peers by hostname; on localhost each becomes localhost.
 #
 # Deliberately not `sed -i`: GNU takes no argument, BSD/macOS takes the backup suffix, so
 # `sed -i -e …` silently means "back up to file-e" there. Temp file + mv works on both.
@@ -154,10 +147,6 @@ fixtures() {
 }
 
 # pytest <file...> -- run a scenario's tests out of the source tree, with $WORK as cwd.
-#
-# The originals were driven by nose2 (grpc) and nosetests (json). nose is dead on modern
-# Python and nose2 is unmaintained; pytest runs both the unittest.TestCase classes and
-# the bare test_* functions these files use, with no edits to either.
 pytest() {
     for f in "$@"; do
         # no:cacheprovider: the tests live in the source tree, .pytest_cache must not.
