@@ -206,19 +206,6 @@ xdyn issue_235.yml -s euler --dt 1 --tend 1 -o test.h5
     debug=false
     command_line=
 
-# integration_tests/integration_tests.py
-xdyn tutorial_03_waves.yml --dt 1 --tend 1 -w tutorial_03_results.h5
-    yaml_filenames=tutorial_03_waves.yml
-    solver=rk4
-    output=
-    wave_output=tutorial_03_results.h5
-    assets_path=
-    dt=1
-    tstart=0
-    tend=1
-    debug=false
-    command_line=
-
 # integration_tests/grpc_tests/*/run.sh and integration_tests/json_tests/cosim/run.sh
 xdyn tutorial_11_gRPC_controller.yml --dt 1 --tend 500 -o tutorial_11_gRPC_controller.hdf5
     yaml_filenames=tutorial_11_gRPC_controller.yml
@@ -329,19 +316,6 @@ xdyn tutorial_01_falling_ball.yml --dt 0.1 --tend 10 -o out.csv
     yaml_filenames=tutorial_01_falling_ball.yml
     solver=rk4
     output=out.csv
-    wave_output=
-    assets_path=
-    dt=0.1
-    tstart=0
-    tend=10
-    debug=false
-    command_line=
-
-# postprocessing/Python/plot.py
-xdyn falling_ball_test.yml -s rkck --dt 0.1 --tstart 0 --tend 10
-    yaml_filenames=falling_ball_test.yml
-    solver=rkck
-    output=
     wave_output=
     assets_path=
     dt=0.1

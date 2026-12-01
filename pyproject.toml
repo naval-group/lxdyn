@@ -75,6 +75,3 @@ replace-imports-with-any = ["xdyn.**", "xdyngrpc._proto.**"]
 [tool.pytest.ini_options]
 testpaths = ["xdyn_wrapper_python/unit_tests"]
 cache_dir = "build/pytest-cache"
-filterwarnings = [
-    "ignore:cannot collect 'test_ship_hdb':pytest.PytestCollectionWarning",
-]
