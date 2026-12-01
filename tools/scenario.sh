@@ -6,11 +6,11 @@
 # matters, and that is a port poll, not an orchestrator. So each scenario is now a shell
 # script that starts the same processes on localhost.
 #
-# Usage, from <scenario>/run.sh:
+# Usage, from <scenario>/run.sh, run from the repository root:
 #
 #     #!/bin/sh
 #     set -eu
-#     . "$(dirname "$0")/../../tools/scenario.sh"
+#     . tools/scenario.sh
 #     scenario waves               # sets $WORK, cds into it, arms the cleanup trap
 #     demos                        # copy the tutorial inputs into $WORK
 #     serve waves-server "$PYTHON" -m xdyngrpc.waves.server.airy
@@ -25,22 +25,7 @@
 
 SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-# Walk up to the repo root rather than counting "..", because the scenarios are not all
-# at the same depth (model_exchange/test-1 is one deeper than waves).
-_find_repo() {
-    d=$1
-    while [ "$d" != "/" ]; do
-        if [ -f "$d/build.zig" ]; then
-            echo "$d"
-            return 0
-        fi
-        d=$(dirname "$d")
-    done
-    echo "scenario.sh: no build.zig above $1 -- where is the repo root?" >&2
-    return 1
-}
-
-REPO=${REPO:-$(_find_repo "$SRC")}
+REPO=$PWD
 BIN=${BIN:-$(sh "$REPO/tools/build-dir.sh")/bin}
 PYTHON=${PYTHON:-$REPO/build/venv/grpc/bin/python}
 

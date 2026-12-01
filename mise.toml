@@ -88,8 +88,9 @@ depends = ["zig:build", "integration:setup"]
 run = """
 PY=$PWD/build/venv/grpc/bin/python
 (cd xdyn_grpc && "$PY" -m pytest -q tests)
-make -C integration_tests/grpc_tests
-make -C integration_tests/json_tests
+for s in integration_tests/grpc_tests/*/run.sh integration_tests/grpc_tests/*/*/run.sh integration_tests/json_tests/*/run.sh; do
+    sh "$s" || exit 1
+done
 """
 
 [tasks."deploy:image"]

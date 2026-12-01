@@ -9,7 +9,7 @@
 # Each uses its own controller process, because tutorial_11 drives the scenario-local
 # pid_controller.py while issue 204 drives the one packaged in xdyngrpc.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario controller
 demos

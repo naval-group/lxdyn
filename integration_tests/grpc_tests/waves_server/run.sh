@@ -2,7 +2,7 @@
 # xdyn's own C++ Airy wave server, exercised by the Python reference client.
 # The one scenario where xdyn is the gRPC *server* and Python is the client.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario waves_server
 

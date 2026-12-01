@@ -1,7 +1,7 @@
 #!/bin/sh
 # Same as test-1, but on a model with a GM (metacentric height) output.
 set -eu
-. "$(dirname "$0")/../../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario model_exchange-2
 demos

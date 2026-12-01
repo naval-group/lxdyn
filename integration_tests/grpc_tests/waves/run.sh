@@ -2,7 +2,7 @@
 # Python Airy wave server <- xdyn (gRPC client) <- tests.py (cosimulation client).
 # Three processes, two protocols, xdyn in the middle.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario waves
 demos

@@ -1,7 +1,7 @@
 #!/bin/sh
 # xdyn as a gRPC cosimulation server, driven by the Python client. No model server.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario cosim
 demos
