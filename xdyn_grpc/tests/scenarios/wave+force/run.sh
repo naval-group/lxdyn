@@ -2,9 +2,7 @@
 # A Python force model that asks xdyn for the linearized wave spectrum, so the wave
 # information makes a full round trip: tests.py -> xdyn -> model.py -> xdyn -> tests.py.
 #
-# Under compose the force model and xdyn both listened on 9002, in separate containers.
-# On localhost that is a port clash, and xdyngrpc hardcodes 9002 for force models, so it
-# is xdyn's cosimulation port that moves.
+# xdyngrpc binds force models to 9002, so xdyn's cosimulation server takes 9003.
 set -eu
 . tools/scenario.sh
 

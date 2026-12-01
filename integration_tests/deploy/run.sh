@@ -1,21 +1,14 @@
 #!/bin/sh
-# Deployment smoke test — the coverage A4b owes back.
-#
-# Deleting docker-compose removed the only test in the repo that crossed a real network
-# boundary, and every compose file carried `no_proxy` — scar tissue from a proxy that once
-# broke this. The 9 native gRPC scenarios replaced it with loopback in one process tree,
-# which is faster and reproducible but proves nothing about *packaging*.
-#
-# So this proves exactly three things, and deliberately no more:
+# Deployment smoke test: what the native scenarios, all on loopback in one process tree,
+# cannot show about the packaged image. It proves three things, and no more:
 #   1. the deploy image starts
 #   2. it runs a real simulation on a bind-mounted workdir, and the output is readable by the
 #      invoking user -- that second half is the uid-mapping assertion, see USERNS below
 #   3. the image's own gRPC server, on a published port, answers a host client with the
 #      values the simulation determines
 #
-# It is NOT a protocol test — xdyn_grpc/tests/scenarios covers the protocol, natively, in
-# 25 s with no daemon. Do not grow this file into a second copy of that suite; the whole
-# point of A4b was that a test needing a container daemon is a test nobody runs.
+# It is not a protocol test: xdyn_grpc/tests/scenarios covers the protocol natively, with no
+# daemon. A test that needs a container daemon is one few people run, so this one stays small.
 set -eu
 
 SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

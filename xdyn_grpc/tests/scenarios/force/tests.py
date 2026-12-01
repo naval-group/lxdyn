@@ -16,7 +16,6 @@ logging.basicConfig(
 LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
 
-# Was hardcoded to the compose service name "ws://xdyn:9002".
 XDYN_SERVER_URL = os.environ.get("xdyn_server_url", "ws://localhost:9002")
 
 

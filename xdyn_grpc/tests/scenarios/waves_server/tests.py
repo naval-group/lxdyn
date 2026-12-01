@@ -5,7 +5,6 @@ import grpc
 import numpy as np
 from xdyngrpc.waves.client import LOGGER, Waves
 
-# Was hardcoded to the compose service name "waves-server:50051".
 WAVES_SERVER_URL = os.environ.get("waves_server_url", "localhost:50051")
 
 DATA_NO_ENV = """

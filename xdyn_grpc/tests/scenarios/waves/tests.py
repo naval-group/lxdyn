@@ -3,7 +3,6 @@ import os
 
 from xdyngrpc.cosimulation import CosimulationEuler
 
-# Was hardcoded to the compose service name "xdyn:9002".
 XDYN_SERVER_URL = os.environ.get("xdyn_server_url", "localhost:9002")
 
 

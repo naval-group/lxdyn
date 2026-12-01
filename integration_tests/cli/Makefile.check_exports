@@ -1,12 +1,5 @@
-# h5dump and python used to come from a purpose-built `xdyn-check` debian image. Both are
-# ordinary host tools, so the image is gone; H5DUMP/PYTHON are overridable if yours are not
-# on PATH.
-#
-# The original recipes accumulated exit codes into .commands.result and then asked
-# `grep -q 0` whether any of them had passed — which reports success as long as *one* of
-# the checks succeeded, and left the file behind to poison the next run. Two of the
-# branches were also unparseable (`exit 1 \` with no `;` before `else`), so the failure
-# path could never have run. These check each command's status directly instead.
+# H5DUMP and PYTHON are overridable when yours are not on PATH. Each check fails on its own
+# command's status, so one passing check cannot hide another's failure.
 
 # Every dataset that must be present when the YAML asks for the extra outputs.
 EXPORTED_DATASETS = /inputs/meshes/TestShip/faces \
