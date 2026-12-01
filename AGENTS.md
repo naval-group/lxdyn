@@ -42,7 +42,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 | `integration_tests/` | xdyn as a black box: the CLI's pytest script, the JSON cosimulation and the deploy image |
 | `tools/deps/` | closure build scripts and `assets.sha256` |
 
-`build.zig` globs its sources, so a new `.cpp` under `xdyn/<module>/` or `xdyn/<module>/unit_tests/` needs no registration. Each component has its own `build.zig` next to its sources. `zig build gen` writes the gRPC stubs and SSC's umbrella headers into the zig cache, so never commit generated files.
+`build.zig` globs its sources, so a new `.cpp` under `xdyn/<module>/` or `xdyn/<module>/unit_tests/` needs no registration. Each component has its own `build.zig` next to its sources. Each Python folder, `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` and `xdyn_grpc/`, is a uv project of its own with a `dev` group; a standalone script declares its dependencies in a PEP 723 header and runs with `uv run --script`. `zig build gen` writes the gRPC stubs and SSC's umbrella headers into the zig cache, so never commit generated files.
 
 ## Traps
 
@@ -50,6 +50,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 - **`zig build test` installs nothing.** The integration lanes depend on `zig:build` for that reason: without it every scenario exits 127.
 - **Debug builds use `-Ddebug` (`mise run zig:debug`), never `-Doptimize=Debug`.** `mise run gdb` and `.gdbinit` expect the former.
 - **Never check a cross target with `zig build test -Dtarget=...`.** On a host with `binfmt_misc` handlers it passes without qemu or wine. Use `mise run cross` in `nix develop .#cross`.
+- **Every lane runs uv with `UV_LOCKED=1`, so a stale lock fails it.** After editing a `pyproject.toml`, run `UV_LOCKED=0 uv lock --project <folder>`: `uv lock` refuses to rewrite the lock wherever mise's environment sets the variable.
 - **The deploy image is `FROM scratch` with static musl binaries.** It has no shell, so `--entrypoint sh` fails, and no CA certificates.
 - **A release bumps `build.zig.zon` to the tag first** (`26.11` is `26.11.0` there), because Nix cannot see tags. The release workflows refuse a mismatch.
 

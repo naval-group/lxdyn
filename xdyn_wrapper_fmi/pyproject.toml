@@ -26,6 +26,3 @@ ignore = [
 
 [tool.pytest.ini_options]
 testpaths = ["unit_tests"]
-
-# Its own, so ty checks this folder rather than climbing to a parent project.
-[tool.ty]
