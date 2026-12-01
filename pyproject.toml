@@ -55,4 +55,5 @@ exclude = [
     "xdyn_grpc",
     "tools/tetrahedron.py",
     "integration_tests/json_cosim/tests.py",
+    "integration_tests/cli/test_cli.py",
 ]

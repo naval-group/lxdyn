@@ -2,7 +2,7 @@
 # subcommands, each followed by what it parses to: the options, the help, or an error. Variables
 # stay unexpanded.
 
-# integration_tests/xdyn/Makefile
+# integration_tests/cli/test_cli.py
 xdyn issue_196_test.yml --dt 1 --tend 1
     yaml_filenames=issue_196_test.yml
     solver=rk4
@@ -94,7 +94,6 @@ xdyn --dt 1 --tend 1 -o tsv tutorial_12_precal_r.yml
     debug=false
     command_line=
 
-# integration_tests/xdyn/Makefile.*
 xdyn --dt 1 --tend 1 stable_cube_test_b.yml
     yaml_filenames=stable_cube_test_b.yml
     solver=rk4

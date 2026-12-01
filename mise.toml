@@ -62,8 +62,7 @@ run = 'exec "$(sh "$MISE_PROJECT_ROOT/tools/build-dir.sh")/bin/xdyn"'
 description = "Run xdyn as a black box: the CLI scenarios and the JSON cosimulation"
 depends = ["zig:build"]
 run = """
-UV_PROJECT_ENVIRONMENT=build/venv/cli uv sync --only-group test-cli --quiet
-make -C integration_tests/cli PYTHON="$PWD/build/venv/cli/bin/python" all
+uv run --quiet --script integration_tests/cli/test_cli.py
 sh integration_tests/json_cosim/run.sh
 """
 
