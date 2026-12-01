@@ -12,7 +12,7 @@ pub fn add(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
     };
     const env = resolvePython(b) orelse {
         step.dependOn(&b.addFail(
-            "no usable interpreter. Point at one with -Dpython=<python> or $XDYN_PYTHON, or run `mise run python:setup`.",
+            "no usable interpreter: pass -Dpython=<python> or set $XDYN_PYTHON (`nix develop` does).",
         ).step);
         return;
     };
@@ -44,12 +44,8 @@ const PythonEnv = struct {
 };
 
 fn resolvePython(b: *std.Build) ?PythonEnv {
-    const explicit = b.option([]const u8, "python", "Interpreter to build the extension module for") orelse
-        b.graph.environ_map.get("XDYN_PYTHON");
-
-    const candidates: []const []const u8 = if (explicit) |e| &.{e} else &.{
-        root.fromRoot(b, b.pathJoin(&.{ "build", "venv", "wrapper", "bin", "python" })),
-    };
+    const exe = b.option([]const u8, "python", "Interpreter to build the extension module for (default: $XDYN_PYTHON, set by the devShell)") orelse
+        b.graph.environ_map.get("XDYN_PYTHON") orelse return null;
 
     const probe =
         \\import sysconfig
@@ -57,17 +53,14 @@ fn resolvePython(b: *std.Build) ?PythonEnv {
         \\print(sysconfig.get_config_var("EXT_SUFFIX"))
     ;
 
-    for (candidates) |exe| {
-        var code: u8 = 0;
-        const out = b.runAllowFail(&.{ exe, "-c", probe }, &code, .ignore) catch continue;
-        if (code != 0) continue;
-        var it = std.mem.tokenizeScalar(u8, out, '\n');
-        const include = it.next() orelse continue;
-        const ext_suffix = it.next() orelse continue;
-        return .{
-            .include = b.dupe(include),
-            .ext_suffix = b.dupe(std.mem.trim(u8, ext_suffix, " \r")),
-        };
-    }
-    return null;
+    var code: u8 = 0;
+    const out = b.runAllowFail(&.{ exe, "-c", probe }, &code, .ignore) catch return null;
+    if (code != 0) return null;
+    var it = std.mem.tokenizeScalar(u8, out, '\n');
+    const include = it.next() orelse return null;
+    const ext_suffix = it.next() orelse return null;
+    return .{
+        .include = b.dupe(include),
+        .ext_suffix = b.dupe(std.mem.trim(u8, ext_suffix, " \r")),
+    };
 }

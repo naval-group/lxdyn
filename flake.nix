@@ -529,6 +529,8 @@
           XDYN_EIGEN = eigenInclude;
           # Headers only, like Eigen: a path, so none of the package's Python lands in the shell.
           XDYN_PYBIND11 = "${pkgs.python3Packages.pybind11}/include";
+          # The interpreter the tidy check passes, so `mise run tidy` reads the same Python headers.
+          XDYN_PYTHON = pkgs.python3.interpreter;
           shellHook = ''
             echo "xdyn devShell: $(zig version), $(uv --version)"
           '';
