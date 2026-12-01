@@ -8,7 +8,7 @@
 #                      model unaltered; the post-checks assert on the exact values.
 #   filtered-states -- filtered states with a zero time constant must equal the raw ones.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario force
 demos

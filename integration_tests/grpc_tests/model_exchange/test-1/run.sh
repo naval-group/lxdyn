@@ -1,7 +1,7 @@
 #!/bin/sh
 # xdyn as a gRPC model-exchange server (state derivatives rather than integration).
 set -eu
-. "$(dirname "$0")/../../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario model_exchange-1
 demos

@@ -4,9 +4,8 @@ their own wave, force and controller models and have xdyn call them over gRPC.
 Each scenario starts at least two processes — one running xdyn, one running the
 user-implemented model — and a test client that checks what came back. Run them with:
 
-    mise run integration:grpc          # all of them
-    make -C integration_tests/grpc_tests waves        # just one
-    sh integration_tests/grpc_tests/waves/run.sh      # same thing, directly
+    mise run integration:grpc                       # all of them
+    sh integration_tests/grpc_tests/waves/run.sh    # one, from the repository root
 
 | Scenario           | What it exercises                                              |
 |--------------------|----------------------------------------------------------------|
@@ -24,7 +23,7 @@ Every scenario was a compose file with one container per process. Compose suppli
 things: hostname discovery, volume mounts, uid mapping, and startup ordering. With static
 binaries and an importable `xdyngrpc`, only the last one still applies — and that is a
 port poll, not an orchestrator. So each scenario is a shell script that starts the same
-processes on localhost. See `../tools/scenario.sh`.
+processes on localhost. See `tools/scenario.sh`.
 
 Two consequences worth knowing:
 

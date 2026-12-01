@@ -6,7 +6,7 @@
 # On localhost that is a port clash, and xdyngrpc hardcodes 9002 for force models, so it
 # is xdyn's cosimulation port that moves.
 set -eu
-. "$(dirname "$0")/../../tools/scenario.sh"
+. tools/scenario.sh
 
 scenario wave+force
 fixtures xdyn.yml
