@@ -76,7 +76,6 @@ void assign(ServerOptions& to, const xdyn_server_options& from)
 {
     to.yaml_filenames = strings(from.yaml_filenames, from.yaml_count);
     assign(to.assets_path, from.assets_path);
-    assign(to.address, from.address);
     to.port = from.port;
     to.verbose = from.verbose;
     to.show_websocket_debug_information = from.websocket_debug;

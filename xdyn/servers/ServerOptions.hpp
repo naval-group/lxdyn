@@ -7,7 +7,6 @@ struct ServerOptions {
     std::vector<std::string> yaml_filenames;
     std::string assets_path;
     bool catch_exceptions{false};
-    std::string address{"127.0.0.1"};
     short unsigned int port{0};
     bool verbose{false};
     bool show_websocket_debug_information{false};

@@ -20,6 +20,6 @@ void serve_cs(const CoSimulationServerOptions& options)
         server.start(options.port);
     } else {
         JSONWebSocketServer<XdynForCS> server(xdyn, options.verbose);
-        server.start(options.address, options.port, options.show_websocket_debug_information);
+        server.start(options.port, options.show_websocket_debug_information);
     }
 }

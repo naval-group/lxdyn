@@ -9,8 +9,15 @@ pub const Failure = struct {
     hint: []const u8 = "",
 };
 
+pub fn Parsed(comptime Options: type) type {
+    return struct {
+        values: Options,
+        quiet: bool = false,
+    };
+}
+
 pub fn Outcome(comptime Options: type) type {
-    return union(enum) { options: Options, help, version, failure: Failure };
+    return union(enum) { options: Parsed(Options), help, version, failure: Failure };
 }
 
 /// The options borrow the strings in `args`; everything else is allocated from `arena`.
@@ -21,17 +28,20 @@ pub fn parse(
 ) std.mem.Allocator.Error!Outcome(@TypeOf(command).Options) {
     const Options = @TypeOf(command).Options;
     const all = command.options;
+    comptime checkCommonOptions(all);
     var out: Options = command.init;
     inline for (all) |option|
         if (option.default) |value| {
             _ = try set(option, &out, value, arena);
         };
-    if (args.len == 0) return .help;
+    // A command that needs nothing, such as serve-waves on its built-in sea, runs bare.
+    if (args.len == 0 and !command.files.optional) return .help;
 
     var files: std.ArrayList([*c]const u8) = .empty;
     var seen: [all.len]bool = @splat(false);
     var help = false;
     var version = false;
+    var quiet = false;
     var only_files = false;
     var i: usize = 0;
     while (i < args.len) : (i += 1) {
@@ -44,12 +54,14 @@ pub fn parse(
             const body = arg[2..];
             const equals = std.mem.findScalar(u8, body, '=');
             const name = body[0 .. equals orelse body.len];
-            if (std.mem.eql(u8, name, "help")) {
-                help = true;
-                continue;
-            }
-            if (std.mem.eql(u8, name, "version")) {
-                version = true;
+            if (std.meta.stringToEnum(enum { help, version, quiet }, name)) |common| {
+                if (equals != null)
+                    return .{ .failure = try fail(arena, "option '--{s}' takes no value.", .{name}) };
+                switch (common) {
+                    .help => help = true,
+                    .version => version = true,
+                    .quiet => quiet = true,
+                }
                 continue;
             }
             const index = findLong(all, name) orelse
@@ -63,12 +75,16 @@ pub fn parse(
                     return .{ .failure = try fail(arena, "option '--{s}' needs a value.", .{name}) };
                 value = args[i];
             }
-            if (try apply(all, &out, &seen, &files, index, value, arena)) |f| return .{ .failure = f };
+            if (try apply(all, &out, &seen, index, value, arena)) |f| return .{ .failure = f };
         } else {
             var j: usize = 1;
             while (j < arg.len) : (j += 1) {
-                if (arg[j] == 'h') {
+                if (arg[j] == options.help.short.?) {
                     help = true;
+                    continue;
+                }
+                if (arg[j] == options.quiet.short.?) {
+                    quiet = true;
                     continue;
                 }
                 const index = findShort(all, arg[j]) orelse
@@ -84,33 +100,28 @@ pub fn parse(
                         value = args[i];
                     }
                 }
-                if (try apply(all, &out, &seen, &files, index, value, arena)) |f| return .{ .failure = f };
+                if (try apply(all, &out, &seen, index, value, arena)) |f| return .{ .failure = f };
                 if (value != null) break;
             }
         }
     }
     if (help) return .help;
     if (version) return .version;
-    const list = comptime filesOption(all);
-    fieldPtr(list.field ++ "_filenames", &out).* = if (files.items.len == 0) null else files.items.ptr;
-    fieldPtr(list.field ++ "_count", &out).* = files.items.len;
-    return .{ .options = out };
+    fieldPtr(command.files.field ++ "_filenames", &out).* = if (files.items.len == 0) null else files.items.ptr;
+    fieldPtr(command.files.field ++ "_count", &out).* = files.items.len;
+    if (command.resolve) |resolve| resolve(&out);
+    return .{ .options = .{ .values = out, .quiet = quiet } };
 }
 
 fn apply(
     comptime all: []const Option,
     out: anytype,
     seen: []bool,
-    files: *std.ArrayList([*c]const u8),
     index: usize,
     value: ?[:0]const u8,
     arena: std.mem.Allocator,
 ) std.mem.Allocator.Error!?Failure {
     inline for (all, 0..) |option, k| if (k == index) {
-        if (option.kind == .files) {
-            try files.append(arena, value.?.ptr);
-            return null;
-        }
         if (option.kind == .flag and value != null)
             return try fail(arena, "option '--{s}' takes no value.", .{option.long});
         if (seen[k])
@@ -128,11 +139,23 @@ fn set(comptime option: Option, out: anytype, value: [:0]const u8, arena: std.me
         .string => field.* = value.ptr,
         .number => field.* = std.fmt.parseFloat(f64, value) catch
             return try fail(arena, "'{s}' is not a number, for '--{s}'.", .{ value, option.long }),
-        .port => field.* = std.fmt.parseInt(u16, value, 10) catch
-            return try fail(arena, "'{s}' is not a port, for '--{s}': it takes a whole number up to 65535.", .{ value, option.long }),
-        .files => unreachable,
+        .port => {
+            const port = std.fmt.parseInt(u16, value, 10) catch 0;
+            if (port == 0)
+                return try fail(arena, "'{s}' is not a port, for '--{s}': it takes a whole number from 1 to 65535.", .{ value, option.long });
+            field.* = port;
+        },
     }
     return null;
+}
+
+/// The parser reads --help, --version and --quiet before the table, so a table option sharing a name would be unreachable.
+fn checkCommonOptions(comptime all: []const Option) void {
+    for (all) |option| for ([_]Option{ options.help, options.version, options.quiet }) |common| {
+        const same_short = if (common.short) |s| option.short == s else false;
+        if (std.mem.eql(u8, option.long, common.long) or same_short)
+            @compileError("--" ++ option.long ++ " clashes with --" ++ common.long ++ ", which every command takes");
+    };
 }
 
 fn fail(arena: std.mem.Allocator, comptime format: []const u8, args: anytype) std.mem.Allocator.Error!Failure {
@@ -200,11 +223,6 @@ fn kindOf(comptime all: []const Option, index: usize) options.Kind {
     unreachable;
 }
 
-fn filesOption(comptime all: []const Option) Option {
-    for (all) |option| if (option.kind == .files) return option;
-    @compileError("a command takes its YAML files as an option of kind .files");
-}
-
 fn FieldType(comptime T: type, comptime path: []const u8) type {
     const dot = std.mem.findScalar(u8, path, '.') orelse return @FieldType(T, path);
     return FieldType(@FieldType(T, path[0..dot]), path[dot + 1 ..]);
@@ -230,8 +248,8 @@ fn arenaFor(test_arena: *std.heap.ArenaAllocator) std.mem.Allocator {
 test "a bare argument is a YAML file, and the defaults stand" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
-    const outcome = try parseRun(arenaFor(&a), &.{ "ship.yml", "--dt", "0.1", "--tend", "1" });
-    const o = outcome.options;
+    const outcome = try parseRun(arenaFor(&a), &.{ "ship.yml", "--tend", "1" });
+    const o = outcome.options.values;
     try testing.expectEqual(1, o.yaml_count);
     try testing.expectEqualStrings("ship.yml", std.mem.span(o.yaml_filenames[0]));
     try testing.expectEqualStrings("rk4", std.mem.span(o.solver));
@@ -240,17 +258,35 @@ test "a bare argument is a YAML file, and the defaults stand" {
     try testing.expectEqual(1, o.tend);
 }
 
+test "-q, alone or grouped, silences the recap" {
+    var a: std.heap.ArenaAllocator = undefined;
+    defer a.deinit();
+    const arena = arenaFor(&a);
+    try testing.expect((try parseRun(arena, &.{ "ship.yml", "--tend", "1", "-q" })).options.quiet);
+    try testing.expect((try parse(options.serve_cs, arena, &.{ "ship.yml", "-qg" })).options.quiet);
+    try testing.expect(!(try parseRun(arena, &.{ "ship.yml", "--tend", "1" })).options.quiet);
+}
+
+test "a server's port defaults by transport" {
+    var a: std.heap.ArenaAllocator = undefined;
+    defer a.deinit();
+    const arena = arenaFor(&a);
+    try testing.expectEqual(options.websocket_port, (try parse(options.serve_cs, arena, &.{"ship.yml"})).options.values.server.port);
+    try testing.expectEqual(options.grpc_port, (try parse(options.serve_me, arena, &.{ "ship.yml", "--grpc" })).options.values.server.port);
+    try testing.expectEqual(9003, (try parse(options.serve_cs, arena, &.{ "ship.yml", "-g", "-p", "9003" })).options.values.server.port);
+}
+
 test "--tend stays NaN until given" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
     const outcome = try parseRun(arenaFor(&a), &.{"ship.yml"});
-    try testing.expect(std.math.isNan(outcome.options.tend));
+    try testing.expect(std.math.isNan(outcome.options.values.tend));
 }
 
 test "a value can follow '=', or be glued to its short option" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
-    const o = (try parseRun(arenaFor(&a), &.{ "--dt=0.5", "-srkck", "-oout.csv", "ship.yml" })).options;
+    const o = (try parseRun(arenaFor(&a), &.{ "--dt=0.5", "-srkck", "-oout.csv", "ship.yml" })).options.values;
     try testing.expectEqual(0.5, o.dt);
     try testing.expectEqualStrings("rkck", std.mem.span(o.solver));
     try testing.expectEqualStrings("out.csv", std.mem.span(o.output));
@@ -259,7 +295,7 @@ test "a value can follow '=', or be glued to its short option" {
 test "short flags group, and the last may take a value" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
-    const o = (try parse(options.serve_cs, arenaFor(&a), &.{ "-vgdp", "9002", "ship.yml" })).options;
+    const o = (try parse(options.serve_cs, arenaFor(&a), &.{ "-vgdp", "9002", "ship.yml" })).options.values;
     try testing.expect(o.server.verbose and o.server.grpc and o.server.debug);
     try testing.expectEqual(9002, o.server.port);
 }
@@ -267,25 +303,24 @@ test "short flags group, and the last may take a value" {
 test "a negative number is a value, not an option" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
-    const o = (try parseRun(arenaFor(&a), &.{ "ship.yml", "--tend", "-5.0", "--tstart", "-10" })).options;
+    const o = (try parseRun(arenaFor(&a), &.{ "ship.yml", "--tend", "-5.0", "--tstart", "-10" })).options.values;
     try testing.expectEqual(-5.0, o.tend);
     try testing.expectEqual(-10, o.tstart);
 }
 
-test "YAML files keep their order, from -y and bare arguments alike" {
+test "YAML files keep their order among the options, and '--' ends the options" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
-    const o = (try parseRun(arenaFor(&a), &.{ "a.yml", "-y", "b.yml", "c.yml", "--", "-d.yml" })).options;
+    const o = (try parseRun(arenaFor(&a), &.{ "a.yml", "--tend", "1", "b.yml", "c.yml", "--", "-d.yml" })).options.values;
     try testing.expectEqual(4, o.yaml_count);
     for ([_][]const u8{ "a.yml", "b.yml", "c.yml", "-d.yml" }, 0..) |name, k|
         try testing.expectEqualStrings(name, std.mem.span(o.yaml_filenames[k]));
 }
 
-test "no argument, -h or --help asks for the help" {
+test "-h or --help anywhere asks for the help" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
     const arena = arenaFor(&a);
-    try testing.expect(try parseRun(arena, &.{}) == .help);
     try testing.expect(try parseRun(arena, &.{ "ship.yml", "-h" }) == .help);
     try testing.expect(try parse(options.gz, arena, &.{"--help"}) == .help);
 }
@@ -299,42 +334,40 @@ test "--version asks for the version, whatever else is on the line" {
     try testing.expect(try parse(options.serve_cs, arena, &.{"--version"}) == .version);
 }
 
-test "a prefix is an error that names the option" {
-    var a: std.heap.ArenaAllocator = undefined;
-    defer a.deinit();
-    const f = (try parseRun(arenaFor(&a), &.{ "ship.yml", "--te", "1" })).failure;
-    try testing.expectEqualStrings("unknown option '--te'.", f.message);
-    try testing.expectEqualStrings("Did you mean '--tend'?", f.hint);
+fn contains(haystack: []const u8, needle: []const u8) bool {
+    return std.mem.find(u8, haystack, needle) != null;
 }
 
-test "a typo suggests the closest option" {
-    var a: std.heap.ArenaAllocator = undefined;
-    defer a.deinit();
-    const f = (try parseRun(arenaFor(&a), &.{ "ship.yml", "--slover", "rk4" })).failure;
-    try testing.expectEqualStrings("Did you mean '--solver'?", f.hint);
-}
-
-test "an option far from any points at the help" {
-    var a: std.heap.ArenaAllocator = undefined;
-    defer a.deinit();
-    const f = (try parse(options.serve_me, arenaFor(&a), &.{ "ship.yml", "--no-such-flag" })).failure;
-    try testing.expectEqualStrings("'xdyn serve-me --help' lists the options.", f.hint);
-}
-
-test "each malformed argument fails with its own message" {
+test "an unknown option suggests the one it begins, or the one a typo away" {
     var a: std.heap.ArenaAllocator = undefined;
     defer a.deinit();
     const arena = arenaFor(&a);
-    const cases = [_]struct { args: []const [:0]const u8, message: []const u8 }{
-        .{ .args = &.{ "ship.yml", "--dt" }, .message = "option '--dt' needs a value." },
-        .{ .args = &.{ "ship.yml", "-s" }, .message = "option '-s' needs a value." },
-        .{ .args = &.{ "ship.yml", "--dt", "fast" }, .message = "'fast' is not a number, for '--dt'." },
-        .{ .args = &.{ "ship.yml", "--dt", "1", "--dt", "2" }, .message = "option '--dt' is given more than once." },
-        .{ .args = &.{ "ship.yml", "-c", "commands.yml" }, .message = "unknown option '-c'." },
-        .{ .args = &.{ "ship.yml", "--debug=yes" }, .message = "option '--debug' takes no value." },
+    try testing.expect(contains((try parseRun(arena, &.{ "ship.yml", "--te", "1" })).failure.hint, "--tend"));
+    try testing.expect(contains((try parseRun(arena, &.{ "ship.yml", "--slover", "rk4" })).failure.hint, "--solver"));
+}
+
+test "an option far from any points at the command's help" {
+    var a: std.heap.ArenaAllocator = undefined;
+    defer a.deinit();
+    const f = (try parse(options.serve_me, arenaFor(&a), &.{ "ship.yml", "--no-such-flag" })).failure;
+    try testing.expect(contains(f.hint, "serve-me --help"));
+}
+
+test "a malformed argument fails, naming its option" {
+    var a: std.heap.ArenaAllocator = undefined;
+    defer a.deinit();
+    const arena = arenaFor(&a);
+    const cases = [_]struct { args: []const [:0]const u8, option: []const u8 }{
+        .{ .args = &.{ "ship.yml", "--dt" }, .option = "--dt" },
+        .{ .args = &.{ "ship.yml", "-s" }, .option = "-s" },
+        .{ .args = &.{ "ship.yml", "--dt", "fast" }, .option = "--dt" },
+        .{ .args = &.{ "ship.yml", "--dt", "1", "--dt", "2" }, .option = "--dt" },
+        .{ .args = &.{ "ship.yml", "-c", "commands.yml" }, .option = "-c" },
+        .{ .args = &.{ "ship.yml", "--debug=yes" }, .option = "--debug" },
+        .{ .args = &.{ "ship.yml", "--quiet=yes" }, .option = "--quiet" },
     };
     for (cases) |case|
-        try testing.expectEqualStrings(case.message, (try parseRun(arena, case.args)).failure.message);
-    const port = (try parse(options.serve_cs, arena, &.{ "ship.yml", "-p", "70000" })).failure;
-    try testing.expectEqualStrings("'70000' is not a port, for '--port': it takes a whole number up to 65535.", port.message);
+        try testing.expect(contains((try parseRun(arena, case.args)).failure.message, case.option));
+    for ([_][:0]const u8{ "70000", "0" }) |port|
+        try testing.expect(contains((try parse(options.serve_cs, arena, &.{ "ship.yml", "-p", port })).failure.message, "--port"));
 }

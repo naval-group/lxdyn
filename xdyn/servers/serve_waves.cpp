@@ -5,7 +5,6 @@
 #include "ssc/text_file_reader.hpp"
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/servers/AiryGRPC.hpp"
 #include "xdyn/simulator_api/simulator_api.hpp"
 
@@ -56,11 +55,9 @@ output:
 void serve_waves(const WavesServerOptions& options)
 {
     validate(options);
-    std::string yaml = default_yaml;
-    if (options.yaml_filenames.empty()) {
-        xdyn::info("Using default input YAML:\n" + yaml);
-    } else {
-        yaml = ssc::text_file_reader::TextFileReader(options.yaml_filenames).get_contents();
-    }
+    const std::string yaml =
+        options.yaml_filenames.empty()
+            ? default_yaml
+            : ssc::text_file_reader::TextFileReader(options.yaml_filenames).get_contents();
     run_xdyn_airy_server(get_environment_for_wave_queries(yaml), options.port);
 }

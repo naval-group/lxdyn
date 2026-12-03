@@ -1,12 +1,9 @@
 #pragma once
 
-#include <chrono>
-#include <memory>
-#include <thread>
-// For handling Ctrl+C
-#include <csignal>
 #include <cstdio>
+#include <ctime>
 #include <memory>
+#include <string>
 
 #include <boost/algorithm/string/replace.hpp>
 #include <unistd.h>
@@ -16,16 +13,8 @@
 
 #include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/servers/JSONSerializer.hpp"
+#include "xdyn/servers/wait_for_stop.hpp"
 #include "xdyn/simulator_api/ErrorReporter.hpp"
-
-static volatile sig_atomic_t stop;
-
-#define ADDRESS "127.0.0.1"
-#define WEBSOCKET_ADDRESS "ws://" ADDRESS
-constexpr int WEBSOCKET_PORT = 1234;
-#include <cstdio>
-#include <ctime>
-#include <string>
 
 inline std::string current_date_time()
 {
@@ -42,26 +31,14 @@ public:
     JSONWebSocketServer(const ServiceT& service, const bool verbose) : handler(service, verbose) {}
     virtual ~JSONWebSocketServer() = default;
 
-    void start(const std::string& address, const short unsigned int port, const bool debug)
+    void start(const short unsigned int port, const bool debug)
     {
-        xdyn::info(
-            "Starting websocket server on " + address + ":" + std::to_string(port) +
-            " (press Ctrl+C to terminate)");
         std::shared_ptr<ssc::websocket::Server> w =
             std::make_shared<ssc::websocket::Server>(handler, port, debug);
-        signal(SIGINT, stop_simulation);
-        while (!stop) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(500));
-        }
-        xdyn::info("Gracefully stopping the websocket server...");
+        wait_for_stop();
     }
 
 private:
-    static void stop_simulation(int)
-    {
-        stop = 1;
-    }
-
     class JSONHandler : public ssc::websocket::MessageHandler {
     public:
         JSONHandler(const ServiceT& simserver, const bool verbose_)

@@ -5,6 +5,7 @@ const c = @import("c_api");
 const command_line = @import("cli/command_line.zig");
 const help = @import("cli/help.zig");
 const options = @import("cli/options.zig");
+const recap = @import("cli/recap.zig");
 const report = @import("cli/report.zig");
 const version = @import("version");
 
@@ -17,22 +18,27 @@ pub fn main(init: std.process.Init) !u8 {
     const argv = try init.minimal.args.toSlice(arena);
     const args = argv[1..];
     switch (try command_line.read(arena, args)) {
+        .overview => {
+            try writeHelp(init, struct {
+                fn f(t: std.Io.Terminal, width: usize) !void {
+                    try help.overview(t, width);
+                }
+            }.f);
+            return 0;
+        },
         inline else => |outcome, tag| switch (outcome) {
             .help => {
-                const stdout_file = std.Io.File.stdout();
-                var buffer: [4096]u8 = undefined;
-                var stdout = stdout_file.writer(init.io, &buffer);
-                const mode = try std.Io.Terminal.Mode.detect(init.io, stdout_file, given(init, "NO_COLOR"), given(init, "CLICOLOR_FORCE"));
-                const width = @min(try columns(init.io, stdout_file) orelse help_width, help_max_width);
-                try help.banner(&stdout.interface, version.XDYN_VERSION, version.XDYN_COMMIT);
-                try help.write(@field(options, @tagName(tag)), .{ .writer = &stdout.interface, .mode = mode }, width);
-                try stdout.interface.flush();
+                try writeHelp(init, struct {
+                    fn f(t: std.Io.Terminal, width: usize) !void {
+                        try help.write(@field(options, @tagName(tag)), t, width);
+                    }
+                }.f);
                 return 0;
             },
             .version => {
-                var buffer: [256]u8 = undefined;
+                var buffer: [1024]u8 = undefined;
                 var stdout = std.Io.File.stdout().writer(init.io, &buffer);
-                try stdout.interface.print("xdyn {s} ({s})\n", .{ version.XDYN_VERSION, version.XDYN_COMMIT });
+                try stdout.interface.print("xdyn {s} ({s})\n\n{s}", .{ version.XDYN_VERSION, version.XDYN_COMMIT, help.copyright });
                 try stdout.interface.flush();
                 return 0;
             },
@@ -45,18 +51,40 @@ pub fn main(init: std.process.Init) !u8 {
                 return 1;
             },
             .options => |parsed| {
-                var o = parsed;
+                var o = parsed.values;
                 if (tag == .run) {
+                    // "xdyn" rather than argv[0]'s path, so the record reads alike on every machine.
                     const words = try arena.alloc([]const u8, argv.len);
-                    for (argv, words) |arg, *word| word.* = arg;
+                    words[0] = "xdyn";
+                    for (args, words[1..]) |arg, *word| word.* = arg;
                     o.command_line = try std.mem.joinZ(arena, " ", words);
                 }
+                if (!parsed.quiet) recap.print(init.io, recap.format, .{try recap.items(arena, tag, o)});
+                const start = std.Io.Clock.awake.now(init.io);
                 var context: report.Context = .{ .io = init.io, .debug = debug(o) };
                 const status = @field(c, "xdyn_" ++ @tagName(tag))(&o, report.callback, &context);
+                if (status == c.XDYN_OK and !parsed.quiet) switch (tag) {
+                    .run => recap.print(init.io, recap.formatDone, .{start.durationTo(std.Io.Clock.awake.now(init.io))}),
+                    .serve_cs, .serve_me, .serve_waves => recap.print(init.io, recap.formatStopped, .{}),
+                    else => {},
+                };
                 return if (status == c.XDYN_OK) 0 else 1;
             },
         },
     }
+}
+
+/// A help on stdout, coloured and wrapped to the terminal when stdout is one.
+fn writeHelp(init: std.process.Init, comptime body: fn (std.Io.Terminal, usize) anyerror!void) !void {
+    const stdout_file = std.Io.File.stdout();
+    var buffer: [4096]u8 = undefined;
+    var stdout = stdout_file.writer(init.io, &buffer);
+    const mode = try std.Io.Terminal.Mode.detect(init.io, stdout_file, given(init, "NO_COLOR"), given(init, "CLICOLOR_FORCE"));
+    const width = @min(try columns(init.io, stdout_file) orelse help_width, help_max_width);
+    const t: std.Io.Terminal = .{ .writer = &stdout.interface, .mode = mode };
+    try help.header(t, version.XDYN_VERSION, version.XDYN_COMMIT);
+    try body(t, width);
+    try stdout.interface.flush();
 }
 
 fn debug(o: anytype) bool {

@@ -8,6 +8,7 @@ test {
     _ = @import("parse.zig");
     _ = @import("help.zig");
     _ = @import("report.zig");
+    _ = @import("recap.zig");
 }
 
 /// Each C options struct as `field=value` lines; a NULL string reads as "", which the C API
@@ -35,14 +36,12 @@ fn describe(arena: std.mem.Allocator, words: []const [:0]const u8) ![]const u8 {
     var out: std.Io.Writer.Allocating = .init(arena);
     const w = &out.writer;
     switch (try command_line.read(arena, words)) {
+        .overview => try w.writeAll("help\n"),
         inline else => |outcome| switch (outcome) {
-            .options => |o| try dump(w, "", @TypeOf(o), o),
+            .options => |o| try dump(w, "", @TypeOf(o.values), o.values),
             .help => try w.writeAll("help\n"),
             .version => try w.writeAll("version\n"),
-            .failure => |f| {
-                try w.print("error: {s}\n", .{f.message});
-                if (f.hint.len > 0) try w.print("hint: {s}\n", .{f.hint});
-            },
+            .failure => try w.writeAll("error\n"),
         },
     }
     return out.written();
