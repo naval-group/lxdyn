@@ -1,5 +1,6 @@
 #include "xdyn/servers/AiryGRPC.hpp"
 
+#include <chrono>
 #include <string>
 #include <vector>
 
@@ -12,6 +13,7 @@
 #include "xdyn/core/EnvironmentAndFrames.hpp"
 #include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/grpc/ToGRPCCommon.hpp"
+#include "xdyn/servers/wait_for_stop.hpp"
 
 using grpc::Server;
 using grpc::ServerBuilder;
@@ -146,6 +148,7 @@ void run_xdyn_airy_server(const EnvironmentAndFrames& env, const short unsigned 
     builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
     builder.RegisterService(&service);
     std::unique_ptr<Server> server(builder.BuildAndStart());
-    xdyn::info("Server listening on " + server_address);
-    server->Wait();
+    wait_for_stop();
+    // A deadline, so an open stream cannot hold the shutdown.
+    server->Shutdown(std::chrono::system_clock::now() + std::chrono::seconds(1));
 }

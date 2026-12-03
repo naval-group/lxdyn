@@ -28,7 +28,7 @@ constexpr const char* internal_hint =
     "Please send the support team the input YAML file(s), the STL file if there is one, the command line and this message.";
 constexpr const char* diverged_prefix = "The simulation has diverged and cannot continue: ";
 constexpr const char* solver_hint =
-    "Maybe you can use another solver? For example, if you used a Euler integration scheme, maybe the simulation can be run with a Runge-Kutta 4 solver (--solver rk4) or a Runge-Kutta-Cash-Karp solver (--solver rkck).";
+    "Try a smaller time step (--dt), or a more stable solver than Euler: Runge-Kutta 4 (--solver rk4) or Runge-Kutta-Cash-Karp (--solver rkck).";
 }  // namespace
 
 void ErrorReporter::run_and_report_errors(const std::function<void(void)>& f)

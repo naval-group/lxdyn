@@ -64,7 +64,6 @@ typedef struct {
     const char* const* yaml_filenames;
     size_t yaml_count;
     const char* assets_path;
-    const char* address;
     unsigned short port;
     bool verbose;
     bool websocket_debug;
