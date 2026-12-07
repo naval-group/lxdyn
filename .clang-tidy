@@ -25,7 +25,7 @@ Checks:
 WarningsAsErrors: '*'
 # Third-party headers arrive through -isystem and stay quiet; these are the rest that are not ours.
 HeaderFilterRegex: '.*'
-ExcludeHeaderFilterRegex: '(/\.zig-cache/|/external/|/xdyn_wrapper_fmi/fmi2/)'
+ExcludeHeaderFilterRegex: '(/\.zig-cache/|/external/)'
 CheckOptions:
   # Allocation failure ends in std::terminate wherever it surfaces.
   bugprone-exception-escape.IgnoredExceptions: 'bad_alloc,bad_array_new_length,length_error'

@@ -10,7 +10,7 @@ pub fn add(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
     // Stripped, since it travels inside every .fmu. Not on Windows: debug info goes to a .pdb
     // anyway, and stripping makes lld-link reject the closure's path_traits.obj.
     const m = ctx.module(.{ .pic = true, .strip = !ctx.debug and !ctx.isWindows() });
-    m.addIncludePath(b.path("xdyn_wrapper_fmi/fmi2"));
+    m.addSystemIncludePath(b.path("external/fmi2"));
     m.addCSourceFiles(.{
         .root = b.path("xdyn_wrapper_fmi/src"),
         .files = &.{ "fmu.cpp", "co_simulation.cpp", "model_exchange.cpp", "model.cpp" },

@@ -4,7 +4,7 @@ const root = @import("../../build.zig");
 const LazyPath = std.Build.LazyPath;
 
 // Vendored code, someone else's to lint.
-const excluded = [_][]const u8{ "external/", "xdyn_wrapper_fmi/fmi2/" };
+const excluded = [_][]const u8{"external/"};
 
 const Entry = struct { directory: []const u8, file: []const u8, arguments: []const []const u8 };
 
