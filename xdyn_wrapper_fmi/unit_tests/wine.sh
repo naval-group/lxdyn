@@ -16,9 +16,9 @@ py xdyn_wrapper_fmi/make_fmu.py xdyn_wrapper_fmi/unit_tests/propelled_ship.yml \
     --binary win64=build/x86_64-windows-gnu/fmu/xdyn_fmu.dll
 py -m zipfile -e "$work/ship.fmu" "$work/ship"
 
-zig cc -O2 -I xdyn_wrapper_fmi/fmi2 xdyn_wrapper_fmi/unit_tests/run_steps.c -ldl \
+zig cc -O2 -isystem external/fmi2 xdyn_wrapper_fmi/unit_tests/run_steps.c -ldl \
     -o "$work/run_steps"
-zig cc -O2 -target x86_64-windows-gnu -I xdyn_wrapper_fmi/fmi2 \
+zig cc -O2 -target x86_64-windows-gnu -isystem external/fmi2 \
     xdyn_wrapper_fmi/unit_tests/run_steps.c -o "$work/run_steps.exe"
 
 "$work/run_steps" "$repo/$work/ship" "$work/ship/binaries/linux64/xdyn_fmu.so" > "$work/linux.txt"
