@@ -21,7 +21,7 @@ const executables = [_]Executable{
 };
 
 // Warnings the tree already satisfies, kept satisfied by -Werror: a warning nobody promotes is one nobody sees.
-const warning_flags = [_][]const u8{
+pub const warning_flags = [_][]const u8{
     "-Wcast-align",           "-Wcast-qual",
     "-Wcomma",                "-Wctad-maybe-unsupported",
     "-Wduplicate-enum",       "-Wembedded-directive",
@@ -45,11 +45,6 @@ const warning_flags = [_][]const u8{
 // The hand-written C++ flag set, shared by every component.
 pub fn cppFlags(ctx: *const root.Ctx) []const []const u8 {
     return root.concat(ctx.b, ctx.withDebug(&.{ "-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-fPIC" }), &warning_flags);
-}
-
-// The C counterpart, shared by xdyn's and SSC's C.
-pub fn cFlags(ctx: *const root.Ctx) []const []const u8 {
-    return root.concat(ctx.b, ctx.withDebug(&.{ "-std=gnu11", "-Wall", "-Wextra", "-Werror", "-fno-common", "-fPIC" }), &warning_flags);
 }
 
 pub fn addSources(ctx: *const root.Ctx, lib: *std.Build.Module) void {
