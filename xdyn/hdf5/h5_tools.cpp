@@ -1,6 +1,6 @@
 #include "xdyn/hdf5/h5_tools.hpp"
 
-#include <fstream>
+#include <filesystem>
 
 #include "xdyn/exceptions/InternalErrorException.hpp"
 
@@ -114,18 +114,6 @@ H5::DataSet H5_Tools::createDataSet(
     }
 }
 
-H5::DataSet H5_Tools::openDataSet(const H5::H5File& file, const std::string& datasetName)
-{
-    if (H5_Tools::doesDataSetExist(file, datasetName)) {
-        return file.openDataSet(datasetName);
-    } else {
-        THROW(
-            __PRETTY_FUNCTION__,
-            InternalErrorException,
-            "Attempting to open a non existing dataset '" << datasetName << "' twice");
-    }
-}
-
 bool H5_Tools::doesDataSetExist(const H5::H5File& file, const std::string& datasetName)
 {
     const htri_t dataset_status = H5Lexists(file.getId(), datasetName.c_str(), H5P_DEFAULT);
@@ -158,11 +146,6 @@ H5::DataSpace H5_Tools::createDataSpace1DUnlimited()
     return H5::DataSpace(1, dims, maxdims);
 }
 
-bool H5_Tools::doesFileExists(const std::string& filename)
-{
-    return std::ifstream(filename).good();
-}
-
 void H5_Tools::createEmptyHdf5File(const std::string& filename)
 {
     H5::H5File file(filename, H5F_ACC_TRUNC);
@@ -171,7 +154,7 @@ void H5_Tools::createEmptyHdf5File(const std::string& filename)
 
 void H5_Tools::ifFileDoesNotExistsCreateOne(const std::string& filename)
 {
-    if (not H5_Tools::doesFileExists(filename)) {
+    if (not std::filesystem::exists(filename)) {
         H5_Tools::createEmptyHdf5File(filename);
     }
 }
@@ -192,11 +175,7 @@ void H5_Tools::write(
     const std::string& datasetName,
     const std::string& stringToWrite)
 {
-    if (not H5_Tools::doesFileExists(filename))
-        H5_Tools::createEmptyHdf5File(filename);
-    H5::H5File f(filename, H5F_ACC_RDWR);
-    H5_Tools::write(f, datasetName, stringToWrite);
-    f.close();
+    H5_Tools::write(H5_Tools::openOrCreateAHdf5File(filename), datasetName, stringToWrite);
 }
 
 void H5_Tools::write(
@@ -235,11 +214,7 @@ void H5_Tools::write(
 
 void H5_Tools::write(const std::string& filename, const std::string& datasetName, const double& v)
 {
-    if (not H5_Tools::doesFileExists(filename))
-        H5_Tools::createEmptyHdf5File(filename);
-    H5::H5File f(filename, H5F_ACC_RDWR);
-    H5_Tools::write(f, datasetName, v);
-    f.close();
+    H5_Tools::write(H5_Tools::openOrCreateAHdf5File(filename), datasetName, v);
 }
 
 void H5_Tools::write(const H5::H5File& file, const std::string& datasetName, const double& v)
@@ -258,11 +233,7 @@ void H5_Tools::write(
     const std::string& datasetName,
     const std::vector<double>& v)
 {
-    if (not H5_Tools::doesFileExists(filename))
-        H5_Tools::createEmptyHdf5File(filename);
-    H5::H5File f(filename, H5F_ACC_RDWR);
-    H5_Tools::write(f, datasetName, v);
-    f.close();
+    H5_Tools::write(H5_Tools::openOrCreateAHdf5File(filename), datasetName, v);
 }
 
 void H5_Tools::write(
@@ -317,11 +288,7 @@ void H5_Tools::write(
     const std::string& datasetName,
     const std::vector<std::vector<double>>& v)
 {
-    if (not H5_Tools::doesFileExists(filename))
-        H5_Tools::createEmptyHdf5File(filename);
-    H5::H5File f(filename, H5F_ACC_RDWR);
-    H5_Tools::write(f, datasetName, v);
-    f.close();
+    H5_Tools::write(H5_Tools::openOrCreateAHdf5File(filename), datasetName, v);
 }
 
 void H5_Tools::write(
@@ -344,11 +311,7 @@ void H5_Tools::write(
     const std::string& datasetName,
     const std::vector<std::vector<std::vector<double>>>& v)
 {
-    if (not H5_Tools::doesFileExists(filename))
-        H5_Tools::createEmptyHdf5File(filename);
-    H5::H5File file(filename, H5F_ACC_RDWR);
-    H5_Tools::write(file, datasetName, v);
-    file.close();
+    H5_Tools::write(H5_Tools::openOrCreateAHdf5File(filename), datasetName, v);
 }
 
 void H5_Tools::write(
