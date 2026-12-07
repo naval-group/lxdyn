@@ -37,15 +37,6 @@ H5::DataSet createDataSet(
     const H5::DataSpace& space);
 
 /**
- * \brief open an existing data set
- * \param[in] file HDF5 file descriptor
- * \param[in] datasetName Location of the dataset. May contain /,
- *                        indicating groups
- * \return the dataset
- */
-H5::DataSet openDataSet(const H5::H5File& file, const std::string& datasetName);
-
-/**
  * \brief checks if a dataset already exists in a HDF5 file
  * \param[in] file HDF5 file descriptor
  * \param[in] datasetName Location of the dataset. May contain /,
@@ -70,17 +61,6 @@ void write(
     const std::string& filename,
     const std::string& datasetName,
     const std::string& stringToWrite);
-
-void write(
-    const H5::H5File& file,
-    const std::string& datasetName,
-    const std::string& stringToWrite);
-
-void write(
-    const H5::H5File& file,
-    char const* const datasetName,
-    char const* const stringToWrite,
-    const size_t sizeStringToWrite);
 
 void write(
     const H5::H5File& file,
@@ -151,8 +131,6 @@ void read(
     const H5::H5File& file,
     const std::string& datasetName,
     std::vector<std::vector<std::vector<double>>>& res);
-
-bool doesFileExists(const std::string& filename);
 
 /**
  * \brief creates an empty HDF5 file. It deletes the file if existing.

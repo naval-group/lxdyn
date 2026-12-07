@@ -7,6 +7,7 @@
 
 #include "xdyn/hdf5/unit_tests/h5_interface_tests.hpp"
 
+#include <filesystem>
 #include <string>
 
 #include "xdyn/exceptions/InternalErrorException.hpp"
@@ -340,7 +341,7 @@ TEST_F(H5InterfaceTest, should_be_able_to_write_a_double_in_hdf5_files_and_read_
 {
     const std::string filename = "file.h5";
     const std::string datasetname = "/inputs/command";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     H5_Tools::write(filename, datasetname, 1.2);
     double res;
@@ -352,7 +353,7 @@ TEST_F(H5InterfaceTest, should_be_able_to_write_a_double_in_hdf5_files_and_read_
 TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_of_doubles_in_hdf5_files)
 {
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     H5_Tools::write(filename, "/inputs/command", std::vector<double>(5, 666.0));
     ASSERT_EQ(0, remove(filename.c_str()));
@@ -361,7 +362,7 @@ TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_of_doubles_in_hdf5_file
 TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_of_doubles_in_hdf5_files_and_read_it_back)
 {
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     const std::string datasetname = "/inputs/command";
     std::vector<double> a({1.0, 2.0, 3.0});
@@ -378,7 +379,7 @@ TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_of_doubles_in_hdf5_file
 TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_vector_of_doubles_in_hdf5_files)
 {
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     std::vector<std::vector<double>> a;
     a.push_back(std::vector<double>(3, 0.0));
@@ -392,7 +393,7 @@ TEST_F(
     should_be_able_to_write_a_vector_vector_of_doubles_in_hdf5_files_and_read_it_back)
 {
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     const std::string datasetname = "/inputs/command";
     std::vector<std::vector<double>> a;
@@ -415,7 +416,7 @@ TEST_F(
 TEST_F(H5InterfaceTest, should_be_able_to_write_a_vector_vector_vector_of_doubles_in_hdf5_files)
 {
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     std::vector<std::vector<std::vector<double>>> aaa;
     std::vector<std::vector<double>> aa;
@@ -432,7 +433,7 @@ TEST_F(
 {
     const size_t n0 = 4;
     const std::string filename = "file.h5";
-    if (H5_Tools::doesFileExists(filename))
+    if (std::filesystem::exists(filename))
         remove(filename.c_str());
     const std::string datasetname = "/inputs/command";
     std::vector<std::vector<std::vector<double>>> res;
