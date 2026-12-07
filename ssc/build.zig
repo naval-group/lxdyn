@@ -2,6 +2,7 @@
 // tested by its own runner, run_ssc_tests.
 const std = @import("std");
 const root = @import("../build.zig");
+const xdyn = @import("../xdyn/build.zig");
 
 const modules = [_][]const u8{
     "csv_file_reader", "data_source",           "decode_unit", "exception_handling",
@@ -22,7 +23,7 @@ const tested = [_][]const u8{
     "numeric",         "random_data_generator", "solver",      "text_file_reader", "websocket",
 };
 
-const Flags = struct { cpp: []const []const u8, ws: []const []const u8 };
+const Flags = struct { cpp: []const []const u8, c: []const []const u8, ws: []const []const u8 };
 
 // Every file that includes websocketpp needs the same set: its templates otherwise get two layouts in one binary.
 const websocketpp_defines = [_][]const u8{
@@ -35,6 +36,7 @@ fn flags(ctx: *const root.Ctx) Flags {
     return .{
         // SSC's 11 misleading-indentation sites are all in .cpp files, so suppressing them here stays out of xdyn's headers.
         .cpp = root.concat(b, ctx.cpp_flags, &.{"-Wno-misleading-indentation"}),
+        .c = root.concat(b, ctx.withDebug(&.{ "-std=gnu11", "-Wall", "-Wextra", "-Werror", "-fPIC" }), &xdyn.warning_flags),
         .ws = ctx.withDebug(&([_][]const u8{ "-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-fPIC" } ++ websocketpp_defines ++
             [_][]const u8{ "-isystem", "external/websocketpp" })),
     };
@@ -50,7 +52,7 @@ pub fn addSources(ctx: *const root.Ctx, lib: *std.Build.Module) void {
     }
     // The Fortran-derived C in these two.
     for ([_][]const u8{ "ssc/integrate", "ssc/interpolation" }) |dir|
-        lib.addCSourceFiles(.{ .root = b.path(dir), .files = root.sourcesIn(b, dir, ".c"), .flags = ctx.c_flags });
+        lib.addCSourceFiles(.{ .root = b.path(dir), .files = root.sourcesIn(b, dir, ".c"), .flags = f.c });
     lib.addCSourceFiles(.{ .root = b.path("ssc/websocket/src"), .files = root.sourcesIn(b, "ssc/websocket/src", ".cpp"), .flags = f.ws });
 }
 
@@ -95,7 +97,7 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile, test_ste
         const src = b.pathJoin(&.{ "ssc", name, "unit_tests", "src" });
         const cpp = if (std.mem.eql(u8, name, "websocket")) root.concat(b, f.cpp, &websocketpp_defines) else f.cpp;
         m.addCSourceFiles(.{ .root = b.path(src), .files = root.sourcesIn(b, src, ".cpp"), .flags = cpp });
-        m.addCSourceFiles(.{ .root = b.path(src), .files = root.sourcesIn(b, src, ".c"), .flags = ctx.c_flags });
+        m.addCSourceFiles(.{ .root = b.path(src), .files = root.sourcesIn(b, src, ".c"), .flags = f.c });
     }
     m.addCSourceFiles(.{ .root = b.path("xdyn/executables"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
     m.linkLibrary(libxdyn);
