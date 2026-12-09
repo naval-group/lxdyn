@@ -418,7 +418,7 @@
             case $a in *.zip) unzip -q $a ;; *) tar -xzf $a ;; esac
           done
           cd ${binaryName triple}
-          ${run} ./xdyn* --version | grep -q "^xdyn ${version} "
+          ${run} ./xdyn* --version | grep -q "^xdyn ${release} "
           cp ${./test_data/tutorials/tutorial_01_falling_ball.yml} ball.yml
           ${run} ./xdyn* ball.yml --dt 0.1 --tend 1 -o out.csv
           [ "$(wc -l < out.csv)" -gt 1 ]
