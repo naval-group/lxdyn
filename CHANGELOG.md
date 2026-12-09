@@ -1,3 +1,21 @@
+# 26.12 (2026-12-09)
+
+- One `xdyn` binary runs every command: `xdyn-for-cs`, `xdyn-for-me` and `xdyn-grpc-airy` become `xdyn serve-cs`, `xdyn serve-me` and `xdyn serve-waves`, and `gz` becomes `xdyn gz`, so it no longer shadows Gazebo's
+- `--address`/`-a` and `-y`/`--yml` go: the servers listen on every interface, and YAML files are bare arguments
+- `--dt` defaults to 0.1 s, and `--port` to 9002, or 50051 with `--grpc`
+- Each release attaches a stripped static `xdyn` for `x86_64-linux`, `aarch64-linux` and `x86_64-windows`
+- A result file names the xdyn version and commit in the HDF5 attributes `xdyn_version` and `xdyn_commit`, in place of `Description`
+- #75 Run every command through one xdyn binary
+- #74 Run each command through a C interface
+- #73 Name the version and commit in a generated header and in HDF5 attributes
+- #72 Report errors and warnings as one diagnostic, on stderr
+- #71 Report bad options, units, flags and seeds as input errors
+- #59 Include every header by its path from the root
+- #58 Guard every header with #pragma once
+- #57 Take the dependency closures and Eigen from the devShell
+- #55 Write only xdyn's own outputs into HDF5 files
+
+
 # 26.11.2 (2026-11-24)
 
 - Python API: the fields of `YamlFilteredStates` are `YamlStateFilter` objects, a `type_of_filter` and a `duration_in_seconds`, instead of YAML text
