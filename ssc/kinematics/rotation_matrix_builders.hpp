@@ -7,15 +7,8 @@ namespace kinematics {
 class EulerAngles;
 
 /**
- *  \brief 36 different rotation matrices
- *  \details Intrinsic/Extrinsic, axis/angle order convention, Proper Euler/Cardan
- *  \ingroup kinematics
- *  \section ex1 Example
- *  \snippet kinematics/unit_tests/src/rotation_matrix_buildersTest.cpp rotation_matrix_buildersTest
- * example
- *  \section ex2 Expected output
- *  \snippet kinematics/unit_tests/src/rotation_matrix_buildersTest.cpp rotation_matrix_buildersTest
- * expected output
+ *  36 different rotation matrices
+ *  Intrinsic/Extrinsic, axis/angle order convention, Proper Euler/Cardan
  */
 
 using IntrinsicOrExtrinsic = enum { EXTRINSIC, INTRINSIC };

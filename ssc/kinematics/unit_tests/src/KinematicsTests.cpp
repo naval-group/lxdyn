@@ -32,18 +32,14 @@ TEST_F(KinematicsTests, can_retrieve_a_transform)
 
 TEST_F(KinematicsTests, can_retrieve_inverse_transform)
 {
-    //! [KinematicsTests get_example]
     ssc::kinematics::Kinematics k;
     const std::string from_frame = a.random<std::string>();
     const std::string to_frame = a.random<std::string>();
     const auto aTb = random_transform(a, from_frame, to_frame);
     k.add(aTb);
     const auto bTa = k.get(to_frame, from_frame);
-    //! [KinematicsTests get_example]
-    //! [KinematicsTests get_example output]
     ASSERT_TRUE(double_equal(identity(from_frame), aTb * bTa, EPS));
     ASSERT_TRUE(double_equal(identity(to_frame), bTa * aTb, EPS));
-    //! [KinematicsTests get_example output]
 }
 
 TEST_F(KinematicsTests, throws_if_transform_is_not_computable)

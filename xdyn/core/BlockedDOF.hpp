@@ -1,6 +1,6 @@
-/** \addtogroup Body
- *  \brief The logic to deal with forced DoFs
- *  \details It is this class' responsibility to force DoFs of a body. This includes:
+/**
+ *  The logic to deal with forced DoFs
+ *  It is this class' responsibility to force DoFs of a body. This includes:
  * - Initialization
  * - Calculation of the value of a forced state at a given time
  * - Update of the states derivatives taking into account forced states
@@ -29,8 +29,8 @@ std::ostream& operator<<(std::ostream& os, const BlockableState& s);
 
 class BlockedDOF {
 public:
-    /** \brief Initialize DoFs forcing
-     *  \details To be able to force a state, one must provide:
+    /** Initialize DoFs forcing
+     *  To be able to force a state, one must provide:
      *
      * - the name of the forced state (among x,y,z,u,v,w,p,q,r,phi,theta,psi),
      * - its value at some times
@@ -41,33 +41,28 @@ public:
      * */
     explicit BlockedDOF(const YamlBlockedDOF& input, const size_t body_idx = 0);
 
-    /** \brief Update states taking into accoung forcing
-     *  \details This method replaces forced states in x by forced values. The forced values are
+    /** Update states taking into accoung forcing
+     *  This method replaces forced states in x by forced values. The forced values are
      * calculated according to the method defined at initialization.
-     *  \param x state vector
-     *  \param t time
-     *  \returns x updated state vector taking into accoung forcing
+     *  Returns: x updated state vector taking into accoung forcing
      */
     void force_states(StateType& x, const double t) const;
 
-    /** \brief Update states derivatives taking into accoung forcing
-     *  \details This method replaces forced states derivatives in dx_dt by forced values. The
+    /** Update states derivatives taking into accoung forcing
+     *  This method replaces forced states derivatives in dx_dt by forced values. The
      * forced values are calculated according to the method defined at initialization.
-     *  \param dx_dt states derivatives vector
-     *  \param t time
-     *  \returns dx_dt updated states derivates taking into accoung forcing
+     *  Returns: dx_dt updated states derivates taking into accoung forcing
      */
     void force_state_derivatives(StateType& dx_dt, const double t) const;
 
-    /** \brief Calculate the force required to achieve forced states
-     *  \details This method calculates the forcing force which is required to achieve the required
+    /** Calculate the force required to achieve forced states
+     *  This method calculates the forcing force which is required to achieve the required
      * forced states. This force is equal to the inertia matrix * (the forced accelerations - the
      * free accelerations). The free accelerations are obtained from the inertia and sum of other
      * forces.
-     *  \param dx_dt states derivatives vector
-     *  \param total_inertia inertia matrix (including added mass)
-     *  \param sum_of_other_forces sum of forces excluding the forcing force
-     *  \returns The forcing force (6 components, at COG, in body reference frame)
+     *  total_inertia: inertia matrix (including added mass)
+     *  sum_of_other_forces: sum of forces excluding the forcing force
+     *  Returns: The forcing force (6 components, at COG, in body reference frame)
      */
     using Vector = Eigen::Matrix<double, 6, 1>;
     Vector get_delta_F(
@@ -75,28 +70,26 @@ public:
         const Eigen::Matrix<double, 6, 6>& total_inertia,
         const ssc::kinematics::Wrench& sum_of_other_forces) const;
 
-    /** \brief Get the k derivative of forced positions at current time
-     *  \details This method calculates and returns the k derivative of the forced positions
+    /** Get the k derivative of forced positions at current time
+     *  This method calculates and returns the k derivative of the forced positions
      * $(x^(k),y^(k),z^(k),phi^(k),theta^(k),psi^(k))$ at current time.
      *
      *  If a position is not forced, the input value is left unchanged.
-     *  \param t the current time
-     *  \returns $x^(k)$
+     *  Returns: $x^(k)$
      */
     void get_forced_x_k(const double t, Eigen::Matrix<double, 6, 1>& x, size_t k) const;
 
-    /** \brief Get the k derivative of forced velocities at current time
-     *  \details This method calculates and returns the k derivative of the forced positions
+    /** Get the k derivative of forced velocities at current time
+     *  This method calculates and returns the k derivative of the forced positions
      * $(u^(k),v^(k),w^(k),p^(k),q^(k),r^(k))$ at current time.
      *
      *  If a position is not forced, the input value is left unchanged.
-     *  \param t the current time
-     *  \returns $v^(k)$
+     *  Returns: $v^(k)$
      */
     void get_forced_v_k(const double t, Eigen::Matrix<double, 6, 1>& v, size_t k) const;
 
-    /** \brief Get the forcing matrix of motion (x, y, z, roll, pitch, yaw) at time t
-     *  \details The forcing matrix of angles is a 6x6 diagonal matrix. It is such as:         *
+    /** Get the forcing matrix of motion (x, y, z, roll, pitch, yaw) at time t
+     *  The forcing matrix of angles is a 6x6 diagonal matrix. It is such as:         *
      * - (0,0)=1 if the x-coordinate is forced (0 otherwise)
      * - (1,1)=1 if the y-coordinate is forced (0 otherwise)
      * - (2,2)=1 if the z-coordinate is forced (0 otherwise)
@@ -104,18 +97,18 @@ public:
      * - (4,4)=1 if the pitch angle is forced (0 otherwise)
      * - (5,5)=1 if the yaw angle is forced (0 otherwise)
      * Note : it depends on time as the forced and unforced degrees of freedom may change over time
-     * \returns The forcing matrix of angles
+     * Returns: The forcing matrix of angles
      */
     Eigen::Matrix<double, 6, 6> get_delta_x(const double& t = 0.) const;
 
-    /** \brief Get the forcing matrix of velocities (u, v, w,p, q, r)*/
+    /** Get the forcing matrix of velocities (u, v, w,p, q, r)*/
     Eigen::Matrix<double, 6, 6> get_delta_v(const double& t = 0.) const;
 
-    /** \brief Get the T operator for forcing motion (x, y, z, roll, pitch, yaw)
-     *  \details The T operator of angles is a 6x6  matrix. It reflects how the forcing is applied
+    /** Get the T operator for forcing motion (x, y, z, roll, pitch, yaw)
+     *  The T operator of angles is a 6x6  matrix. It reflects how the forcing is applied
      * (see 2023 JST paper for details)
      *
-     * \returns The T operator
+     * Returns: The T operator
      */
     Eigen::Matrix<double, 6, 6> get_T_x() const;  // Velocities
 

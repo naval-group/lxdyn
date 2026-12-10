@@ -18,7 +18,6 @@ LinearInterpolationVariableStepTest::LinearInterpolationVariableStepTest()
 
 TEST_F(LinearInterpolationVariableStepTest, example)
 {
-    //! [LinearInterpolationVariableStepTest example]
     std::vector<double> x;
     x.push_back(2);
     x.push_back(5);
@@ -34,16 +33,12 @@ TEST_F(LinearInterpolationVariableStepTest, example)
     y.push_back(8);
     y.push_back(7);
     LinearInterpolationVariableStep interpolate(x, y);
-    //! [LinearInterpolationVariableStepTest example]
-    //! [LinearInterpolationVariableStepTest expected output]
     ASSERT_DOUBLE_EQ(2, interpolate.f(2));
     ASSERT_DOUBLE_EQ(2, interpolate.f(5));
     ASSERT_DOUBLE_EQ(5, interpolate.f(7));
     ASSERT_DOUBLE_EQ(4, interpolate.f(7.5));
     ASSERT_DOUBLE_EQ(8, interpolate.f(11));
     ASSERT_DOUBLE_EQ(7, interpolate.f(13));
-
-    //! [LinearInterpolationVariableStepTest expected output]
 }
 
 TEST_F(LinearInterpolationVariableStepTest, should_be_able_to_retrieve_initial_values_bug)

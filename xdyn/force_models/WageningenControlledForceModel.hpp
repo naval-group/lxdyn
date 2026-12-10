@@ -7,7 +7,7 @@ constexpr int NB_COEFF_KQ = 47;
 
 #include "xdyn/input/YamlPosition.hpp"
 
-/** \brief Wageningen Controlled Force Model
+/** Wageningen Controlled Force Model
  */
 class WageningenControlledForceModel : public AbstractWageningen {
 public:

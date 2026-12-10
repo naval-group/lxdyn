@@ -13,8 +13,7 @@ using Matrix3x = Eigen::Matrix<double, 3, Eigen::Dynamic>;
 using ArrayOfEdges = std::array<std::vector<size_t>, 2>;
 
 /**
- * \details Holds the indices of the vertices in the mesh rather than duplicating the coordinates
- * \ingroup mesh
+ * Holds the indices of the vertices in the mesh rather than duplicating the coordinates
  */
 struct Facet {
     Facet()

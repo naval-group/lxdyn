@@ -6,15 +6,6 @@
 
 #include "xdyn/hydro_db/HydroDBParser.hpp"
 
-/** \brief
- *  \details
- *  \addtogroup hdb_interpolators
- *  \ingroup hdb_interpolators
- *  \section ex1 Example
- *  \snippet hydro_db/unit_tests/HDBParserTest.cpp HDBDataTest example
- *  \section ex2 Expected output
- *  \snippet hydro_db/unit_tests/HDBParserTest.cpp HDBDataTest expected output
- */
 class HDBParser : public HydroDBParser {
 public:
     static HDBParser from_file(const std::string& filename);
@@ -58,17 +49,17 @@ public:
     std::vector<double> get_froude_krylov_module_periods() const override;
 
     /**
-     * @brief Get the wave drift forces (by angular frequency a and incidence i M[a][i]), in
+     * Get the wave drift forces (by angular frequency a and incidence i M[a][i]), in
      * N/(m².s).
      */
     std::array<std::vector<std::vector<double>>, 6> get_wave_drift_tables() const override;
     /**
-     * @brief Get the incidences at which the wave drift forces are expressed (in rad).
+     * Get the incidences at which the wave drift forces are expressed (in rad).
      */
     std::vector<double> get_wave_drift_psis() const override;
 
     /**
-     * @brief Periods at which the wave drift forces are expressed (in seconds).
+     * Periods at which the wave drift forces are expressed (in seconds).
      */
     std::vector<double> get_wave_drift_periods() const override;
 

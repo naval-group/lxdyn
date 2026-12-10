@@ -107,7 +107,6 @@ TEST_F(SurfaceElevationFromWavesTest, default_constructor_contains_an_empty_outp
 
 TEST_F(SurfaceElevationFromWavesTest, relative_wave_height)
 {
-    //! [SurfaceElevationFromWavesTest relative_wave_height example]
     const double psi0 = PI / 4;
     const double Hs = 3;
     const double Tp = 10;
@@ -115,8 +114,6 @@ TEST_F(SurfaceElevationFromWavesTest, relative_wave_height)
     ssc::kinematics::KinematicsPtr k = std::make_shared<ssc::kinematics::Kinematics>();
     SurfaceElevationFromWaves wave(get_model());
     const double phi = 3.4482969340598712549;
-    //! [SurfaceElevationFromWavesTest relative_wave_height example]
-    //! [SurfaceElevationFromWavesTest relative_wave_height expected output]
     for (int i = 0; i < 300; ++i) {
         const double t = 0.1 * i;
         const ssc::kinematics::Point P(
@@ -132,12 +129,10 @@ TEST_F(SurfaceElevationFromWavesTest, relative_wave_height)
             wave.get_and_check_wave_height(x, y, t).at(0),
             1E-5);
     }
-    //! [SurfaceElevationFromWavesTest relative_wave_height expected output]
 }
 
 TEST_F(SurfaceElevationFromWavesTest, dynamic_pressure)
 {
-    //! [SurfaceElevationFromWavesTest dynamic_pressure example]
     const double psi0 = PI / 4;
     const double Hs = 3;
     const double Tp = 10;
@@ -145,8 +140,6 @@ TEST_F(SurfaceElevationFromWavesTest, dynamic_pressure)
     ssc::kinematics::KinematicsPtr k = std::make_shared<ssc::kinematics::Kinematics>();
     SurfaceElevationFromWaves wave(get_model());
     const double phi = 3.4482969340598712549;
-    //! [SurfaceElevationFromWavesTest dynamic_pressure example]
-    //! [SurfaceElevationFromWavesTest dynamic_pressure expected output]
     for (int i = 0; i < 300; ++i) {
         const double t = 0.1 * i;
 
@@ -169,7 +162,6 @@ TEST_F(SurfaceElevationFromWavesTest, dynamic_pressure)
             1E-6)
             << "t = " << t;
     }
-    //! [SurfaceElevationFromWavesTest dynamic_pressure expected output]
 }
 
 TEST_F(SurfaceElevationFromWavesTest, orbital_velocity)

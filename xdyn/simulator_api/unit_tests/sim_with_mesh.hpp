@@ -38,7 +38,7 @@ inline Sim sim_with_mesh(
     return sim_with_mesh(SimulatorYamlParser(yaml).parse(), mesh, t0, commands);
 }
 
-/** \brief `stl` is the STL text, not its path */
+/** `stl` is the STL text, not its path */
 inline Sim sim_with_mesh(
     const std::string& yaml,
     const std::string& stl,

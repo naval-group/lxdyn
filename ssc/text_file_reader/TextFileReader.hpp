@@ -6,15 +6,10 @@
 namespace ssc {
 namespace text_file_reader {
 /**
- *  \brief This class was created to separate file reading from YAML parsing.
- *  \details It has the following responsibilities:
+ *  This class was created to separate file reading from YAML parsing.
+ *  It has the following responsibilities:
  *  - Attempt to read all the supplied text files & report any errors
  *  - Can return the contents read as a string
- *  \section ex1 Example
- *  \snippet text_file_reader/unit_tests/src/TextFileReaderTest.cpp TextFileReaderTest example
- *  \section ex2 Expected output
- *  \snippet text_file_reader/unit_tests/src/TextFileReaderTest.cpp TextFileReaderTest expected
- * output
  */
 
 class TextFileReader {

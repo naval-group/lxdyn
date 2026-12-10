@@ -2,13 +2,7 @@
 
 #include "xdyn/wave_models/WaveDirectionalSpreading.hpp"
 
-/** \brief No directional spreading: 1 in a particular direction theta0 & zero elsewhere?
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/DiracDirectionalSpreadingTest.cpp
- * DiracDirectionalSpreadingTest example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/DiracDirectionalSpreadingTest.cpp
+/** No directional spreading: 1 in a particular direction theta0 & zero elsewhere?
  * DiracDirectionalSpreadingTest expected output
  */
 class DiracDirectionalSpreading : public WaveDirectionalSpreading {
@@ -18,9 +12,9 @@ public:
     );
 
     /**
-     *  \brief Wave density by direction.
-     *  \details Equals one if psi=psi0 & 0 otherwise.
-     *  \returns Density (between 0 and 1, no unit)
+     *  Wave density by direction.
+     *  Equals one if psi=psi0 & 0 otherwise.
+     *  Returns: Density (between 0 and 1, no unit)
      */
     double operator()(const double psi  //!< Primary wave direction in radians.
     ) const override;
@@ -28,9 +22,7 @@ public:
     WaveDirectionalSpreading* clone() const override;
 
     /**
-     *  \details Returns a vector containing only psi0
-     *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
-     * get_omega0_example
+     *  Returns a vector containing only psi0
      */
     std::vector<double> get_directions(
         const size_t n,              //!< Ignored

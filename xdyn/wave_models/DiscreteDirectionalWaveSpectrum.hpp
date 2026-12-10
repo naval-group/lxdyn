@@ -4,13 +4,7 @@
 #include <vector>
 
 /**
- *  \brief Used by 'discretize'
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/DirectionalWaveSpectrumTest.cpp
- * DirectionalWaveSpectrumTest example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/DirectionalWaveSpectrumTest.cpp
+ *  Used by 'discretize'
  * DirectionalWaveSpectrumTest expected output
  */
 struct DiscreteDirectionalWaveSpectrum {
@@ -35,16 +29,10 @@ struct DiscreteDirectionalWaveSpectrum {
     void check_sizes() const;
 };
 
-/** \brief Used by the wave models (eg. Airy, Stokes, etc.)
- *  \details Avoids having to double loop on frequency and direction. All vectors should have the
+/** Used by the wave models (eg. Airy, Stokes, etc.)
+ *  Avoids having to double loop on frequency and direction. All vectors should have the
  * same size as each element corresponds to a (direction, omega) pair: that way we only need one
  * loop (over, say, i) to go over all possible (omega[i], psi[i]).
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/DirectionalWaveSpectrumTest.cpp
- * DirectionalWaveSpectrumTest example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/DirectionalWaveSpectrumTest.cpp
  * DirectionalWaveSpectrumTest expected output
  */
 struct FlatDiscreteDirectionalWaveSpectrum {

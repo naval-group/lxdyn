@@ -23,7 +23,6 @@ BasicBuoyancyForceModelTest::BasicBuoyancyForceModelTest()
 
 TEST_F(BasicBuoyancyForceModelTest, example)
 {
-    //! [BasicBuoyancyForceModelTest example]
     EnvironmentAndFrames env;
     env.g = 9.81;
     env.rho = 1000;
@@ -35,8 +34,6 @@ TEST_F(BasicBuoyancyForceModelTest, example)
     ASSERT_EQ("basic buoyancy", F.model_name());
     BodyStates states = get_body(BODY)->get_states();
     const auto f = F(states, a.random<double>(), env);
-    //! [BasicBuoyancyForceModelTest example]
-    //! [BasicBuoyancyForceModelTest expected output]
     ASSERT_EQ(BODY, f.get_frame());
     ASSERT_DOUBLE_EQ(0, f.K());
     ASSERT_DOUBLE_EQ(0, f.M());
@@ -44,7 +41,6 @@ TEST_F(BasicBuoyancyForceModelTest, example)
     ASSERT_DOUBLE_EQ(0, f.X());
     ASSERT_DOUBLE_EQ(0, f.Y());
     ASSERT_DOUBLE_EQ(-16677, f.Z());
-    //! [BasicBuoyancyForceModelTest expected output]
 }
 
 TEST_F(BasicBuoyancyForceModelTest, example_with_an_orientation)

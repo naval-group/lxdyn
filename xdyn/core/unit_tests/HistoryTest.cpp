@@ -46,7 +46,6 @@ TEST_F(HistoryTest, cannot_retrieve_value_in_the_future)
 
 TEST_F(HistoryTest, linear_interpolation_should_be_accurate)
 {
-    //! [HistoryTest example]
     History h(1e3);
     h.record(24, 1);
     h.record(216, 277);
@@ -54,13 +53,10 @@ TEST_F(HistoryTest, linear_interpolation_should_be_accurate)
     h.record(421, 1);
     h.record(540, 239);
 
-    //! [HistoryTest example]
-    //! [HistoryTest expected output]
     ASSERT_DOUBLE_EQ(1, h(516));
     ASSERT_DOUBLE_EQ(73, h(120));
     ASSERT_DOUBLE_EQ(1, h(119));
     ASSERT_DOUBLE_EQ(239, h(0));
-    //! [HistoryTest expected output]
     ASSERT_DOUBLE_EQ(277, h(324));
     ASSERT_DOUBLE_EQ(24, h(500));
     ASSERT_DOUBLE_EQ(193, h(240));
@@ -114,20 +110,17 @@ TEST_F(HistoryTest, should_shift_history)
 TEST_F(HistoryTest, can_get_history_max_length)
 {
     for (size_t i = 0; i < 1000; ++i) {
-        //! [HistoryTest get_Tmax_example]
         const double Tmax = a.random<double>().greater_than(0);
         History h(Tmax);
         const double t = a.random<double>().between(0, 10);
         h.record(t, a.random<double>());
         h.record(t + Tmax, a.random<double>());
         ASSERT_DOUBLE_EQ(Tmax, h.get_Tmax());
-        //! [HistoryTest get_Tmax_example]
     }
 }
 
 TEST_F(HistoryTest, can_get_history_length)
 {
-    //! [HistoryTest get_length_example]
     History h(1e10);
     ASSERT_DOUBLE_EQ(0, h.get_duration());
     h.record(24, 1);
@@ -142,7 +135,6 @@ TEST_F(HistoryTest, can_get_history_length)
     ASSERT_DOUBLE_EQ(540 - 24, h.get_duration());
     h.record(2400, 1);
     ASSERT_DOUBLE_EQ(2400 - 24, h.get_duration());
-    //! [HistoryTest get_length_example]
 }
 
 TEST_F(HistoryTest, history_should_not_grow_indefinitely)

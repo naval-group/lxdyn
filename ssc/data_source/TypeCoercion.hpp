@@ -37,9 +37,7 @@ DECLARE_ARITHMETIC_TYPE(double);
 DECLARE_ARITHMETIC_TYPE(size_t);
 
 /**
- *  \ingroup data_source
- *  \brief Converts type to list of doubles
- *  \snippet data_source/unit_tests/src/TypeCoercionTest.cpp example
+ *  Converts type to list of doubles
  */
 
 template <class T>

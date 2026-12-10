@@ -8,17 +8,13 @@ SignalContainerTest::SignalContainerTest() : a(ssc::random_data_generator::DataG
 
 TEST_F(SignalContainerTest, example)
 {
-    //! [SignalContainerTest example]
     SignalContainer signals;
     const std::string s = a.random<std::string>();
     signals.set<std::string>("signal name", s);
     const double d = a.random<double>();
     signals.set("another signal", d);
-    //! [SignalContainerTest example]
-    //! [SignalContainerTest expected output]
     ASSERT_EQ(s, signals.get<std::string>("signal name"));
     ASSERT_DOUBLE_EQ(d, signals.get<double>("another signal"));
-    //! [SignalContainerTest expected output]
 }
 
 TEST_F(SignalContainerTest, should_throw_if_retrieving_an_inexistent_signal)

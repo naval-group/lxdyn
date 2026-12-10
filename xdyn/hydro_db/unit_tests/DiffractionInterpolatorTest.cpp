@@ -15,13 +15,10 @@ DiffractionInterpolatorTest::DiffractionInterpolatorTest()
 
 TEST_F(DiffractionInterpolatorTest, example)
 {
-    //! [DiffractionInterpolatorTest example]
     const HDBParser parser = HDBParser::from_string(test_data::read("tutorials/test_ship.hdb"));
     YamlRAO yaml;
     yaml.mirror = true;
     RaoInterpolator radiation(parser, yaml);
-    //! [DiffractionInterpolatorTest example]
-    //! [DiffractionInterpolatorTest expected output]
     const size_t k = 0;  // X-axis
     double module = radiation.interpolate_module(k, 64.0, 0.0);
     ASSERT_NEAR(3.378373E+03, module, 1E-9);
@@ -31,7 +28,6 @@ TEST_F(DiffractionInterpolatorTest, example)
     ASSERT_NEAR(2.088816E+00, phase, 1E-9);
     phase = radiation.interpolate_phase(k, 125.0, 30.0 / 180.0 * PI);
     ASSERT_NEAR(2.123063E+00, phase, 1E-9);
-    //! [DiffractionInterpolatorTest expected output]
 }
 
 TEST_F(DiffractionInterpolatorTest, example_deprecated_aquaplus_format)

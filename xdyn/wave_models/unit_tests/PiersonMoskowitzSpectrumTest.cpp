@@ -14,17 +14,13 @@ PiersonMoskowitzSpectrumTest::PiersonMoskowitzSpectrumTest()
 
 TEST_F(PiersonMoskowitzSpectrumTest, example)
 {
-    //! [PiersonMoskowitzSpectrumTest example]
     const PiersonMoskowitzSpectrum S(10, 5. * PI / 8.);
-    //! [PiersonMoskowitzSpectrumTest example]
-    //! [PiersonMoskowitzSpectrumTest expected output]
     const double eps = 1e-10;
     ASSERT_NEAR(0.004600020635184, S(1.8888888888), eps);
     ASSERT_NEAR(0.179258995153943, S(2.166666666666667), eps);
     ASSERT_NEAR(0.955512136348661, S(2.444444444444445), eps);
     ASSERT_NEAR(2.014925308286375, S(2.722222222222222), eps);
     ASSERT_NEAR(2.673499618095267, S(3), 1E-3);
-    //! [PiersonMoskowitzSpectrumTest expected output]
 }
 
 TEST_F(PiersonMoskowitzSpectrumTest, Jonswap_reduces_to_Pierson_Moskowitz_for_gamma_equals_1_)

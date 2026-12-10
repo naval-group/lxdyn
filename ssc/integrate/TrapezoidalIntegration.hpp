@@ -5,16 +5,9 @@
 #include "ssc/integrate/Integrator.hpp"
 
 /**
- *  \brief This class was created to
- *  \ingroup quadpack
- *  \details It has the following responsibilities:
+ *  This class was created to
+ *  It has the following responsibilities:
  *  - Resp. 1 ...
- *  \section ex1 Example
- *  \snippet quadpack/unit_tests/src/TrapezoidalIntegrationTest.cpp TrapezoidalIntegrationTest
- * example
- *  \section ex2 Expected output
- *  \snippet quadpack/unit_tests/src/TrapezoidalIntegrationTest.cpp TrapezoidalIntegrationTest
- * expected output
  */
 namespace ssc {
 namespace integrate {

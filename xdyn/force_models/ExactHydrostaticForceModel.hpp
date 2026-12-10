@@ -2,7 +2,7 @@
 
 #include "xdyn/force_models/FastHydrostaticForceModel.hpp"
 
-/** \brief Same as FastHydrostaticForceModel but with the exact application point
+/** Same as FastHydrostaticForceModel but with the exact application point
  */
 class ExactHydrostaticForceModel : public FastHydrostaticForceModel {
 public:

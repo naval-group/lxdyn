@@ -49,7 +49,6 @@ ForceModelTest::ForceModelTest() : a(ssc::random_data_generator::DataGenerator(5
 
 TEST_F(ForceModelTest, bug_2838)
 {
-    //! [ForceModelTest example]
     ssc::data_source::DataSource command_listener;
     EnvironmentAndFrames env = make_env(a);
     RandomForce F(a, env);
@@ -58,9 +57,6 @@ TEST_F(ForceModelTest, bug_2838)
     const double t = a.random<double>();
 
     auto w = F(states, t, env, command_listener);
-    //! [ForceModelTest example]
-    //! [ForceModelTest expected output]
     ASSERT_EQ("body", w.get_frame());
     ASSERT_NEAR((states.G - w.get_point()).norm(), 0, 1E-10);
-    //! [ForceModelTest expected output]
 }

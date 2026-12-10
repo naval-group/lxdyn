@@ -8,23 +8,18 @@ struct YamlDynamics6x6Matrix;
 struct YamlRotation;
 
 /**
- *  \brief Builds a Body object from the YAML & STL describing it
- *  \ingroup simulator
- *  \section ex1 Example
- *  \snippet core/unit_tests/BodyBuilderTest.cpp BodyBuilderTest example
- *  \section ex2 Expected output
- *  \snippet core/unit_tests/BodyBuilderTest.cpp BodyBuilderTest expected output
+ *  Builds a Body object from the YAML & STL describing it
  */
 class BodyBuilder {
 public:
-    /** \details It makes no sense to build a 'Body' object without knowing
+    /** It makes no sense to build a 'Body' object without knowing
      *           the rotation conventions, which is why this is the only
      *           constructor available.
      */
     explicit BodyBuilder(const YamlRotation& convention);
 
-    /** \brief Build a 'Body' object from YAML & STL data
-     *  \returns New Body object
+    /** Build a 'Body' object from YAML & STL data
+     *  Returns: New Body object
      */
     BodyPtr build(
         const YamlBody& input,
@@ -35,10 +30,10 @@ public:
         const double Tmax,
         const bool has_surface_forces = false) const;
 
-    /** \details Only used for testing purposes when we don't want to go
+    /** Only used for testing purposes when we don't want to go
      *           through the hassle of defining the inertia matrix & initial
      *           positions
-     *  \returns New Body object
+     *  Returns: New Body object
      */
     BodyPtr build(
         const std::string& name,
@@ -57,8 +52,8 @@ private:
         const YamlDynamics6x6Matrix& rigid_body_inertia,
         const YamlDynamics6x6Matrix& added_mass) const;
 
-    /** \brief Puts the mesh in the body frame
-     *  \details Uses the body frame's initial position relative to the mesh
+    /** Puts the mesh in the body frame
+     *  Uses the body frame's initial position relative to the mesh
      */
     void change_mesh_ref_frame(BodyStates& states, const VectorOfVectorOfPoints& mesh) const;
 

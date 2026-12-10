@@ -103,9 +103,8 @@ struct Client::Impl {
     }
 
     /**
-     * \param[in] uri
-     * \note
-     * The \param uri can looks like
+     * Note:
+     * The uri: can looks like
      *  - "ws://localhost:9002"
      *  - "ws://localhost:9002/ws?username=me"
      */

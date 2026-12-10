@@ -5,9 +5,7 @@
 
 class Body;
 
-/** \brief Provides an interface to QuadraticDampingForceModel & LinearDampingForceModel
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
+/** Provides an interface to QuadraticDampingForceModel & LinearDampingForceModel
  */
 class GMForceModel : public ImmersedSurfaceForceModel {
 public:

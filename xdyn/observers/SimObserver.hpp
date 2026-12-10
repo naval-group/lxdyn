@@ -9,15 +9,6 @@
 
 class Sim;
 
-/**
- *  \brief
- *  \details
- *  \ingroup simulator
- *  \section ex1 Example
- *  \snippet simulator/unit_tests/SimObserverTest.cpp SimObserverTest example
- *  \section ex2 Expected output
- *  \snippet simulator/unit_tests/SimObserverTest.cpp SimObserverTest expected output
- */
 class SimObserver {
 public:
     void check_variables_to_serialize_are_available() const;

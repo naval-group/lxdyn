@@ -64,11 +64,11 @@ PIDController::Input PIDController::parse(const std::string& yaml)
 }
 
 /**
- * @brief Updates the controller output value in the datasource
+ * Updates the controller output value in the datasource
  *
  * This method will be called by the "ssc::solver::DiscreteSystem::callback" method.
- * @param time Current simulation time (in seconds).
- * @param system The continuous system. Used to retrieve the continuous states.
+ * time: Current simulation time (in seconds).
+ * system: The continuous system. Used to retrieve the continuous states.
  */
 void PIDController::update_discrete_states(const double time, ssc::solver::ContinuousSystem& sys)
 {
@@ -79,7 +79,7 @@ void PIDController::update_discrete_states(const double time, ssc::solver::Conti
     Controller::set_discrete_state(sys, input.command_name, command_value);
 }
 
-/** \brief Gets the value of the controller measured input used by `compute_command` from the system
+/** Gets the value of the controller measured input used by `compute_command` from the system
  * states
  */
 double PIDController::get_measured_value(const ssc::solver::ContinuousSystem& sys) const
@@ -91,7 +91,7 @@ double PIDController::get_measured_value(const ssc::solver::ContinuousSystem& sy
     return measured_state;
 }
 
-/** \brief Computes the command value from the input data, using a PID
+/** Computes the command value from the input data, using a PID
  * controller algorithm.
  * https://en.wikipedia.org/wiki/PID_controller#Pseudocode
  */

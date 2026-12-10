@@ -203,11 +203,9 @@ void ssc::data_source::DataSource::update_dependencies()
 }
 
 /**
- *  \brief Registers a derivative: the corresponding variable is added to the
+ *  Registers a derivative: the corresponding variable is added to the
  *  list of states. The order in which this list is sorted corresponds to the
  *  order in which successive calls to define_derivative were made.
- *  \returns Nothing.
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest set_derivative_example
  */
 void ssc::data_source::DataSource::define_derivative(
     const std::string& state_name,
@@ -237,9 +235,8 @@ void ssc::data_source::DataSource::define_derivative(
 }
 
 /**
- *  \brief Computes the derivatives of all state variables in the DataSource
- *  \returns A vector of doubles containing all the values of the state variables
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest get_derivatives_example
+ *  Computes the derivatives of all state variables in the DataSource
+ *  Returns: A vector of doubles containing all the values of the state variables
  */
 void ssc::data_source::DataSource::get_derivatives(
     std::vector<double>&
@@ -259,9 +256,7 @@ void ssc::data_source::DataSource::get_derivatives(
 }
 
 /**
- *  \brief Sets the values of the state variables.
- *  \returns Nothing.
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest set_derivatives_example
+ *  Sets the values of the state variables.
  */
 void ssc::data_source::DataSource::set_states(const std::vector<double>& v)
 {
@@ -278,10 +273,9 @@ void ssc::data_source::DataSource::set_states(const std::vector<double>& v)
 }
 
 /**
- *  \brief Get the names of all the states in the DataSource
- *  \returns A vector of state names, sorted in the same order as set_states &
+ *  Get the names of all the states in the DataSource
+ *  Returns: A vector of state names, sorted in the same order as set_states &
  * get_state_derivatives.
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest get_state_names_example
  */
 std::vector<std::string> ssc::data_source::DataSource::get_state_names() const
 {
@@ -294,8 +288,8 @@ std::vector<std::string> ssc::data_source::DataSource::get_state_names() const
 }
 
 /**
- *  \brief Get the current value of all states
- *  \returns A vector of state state values, sorted in the same order as set_states &
+ *  Get the current value of all states
+ *  Returns: A vector of state state values, sorted in the same order as set_states &
  * get_state_derivatives.
  */
 std::vector<double> ssc::data_source::DataSource::get_states()
@@ -309,9 +303,7 @@ std::vector<double> ssc::data_source::DataSource::get_states()
 }
 
 /**
- *  \returns All the signals currently in the DataSource
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
- * DataSource::get_all_signal_names_example
+ *  Returns: All the signals currently in the DataSource
  */
 std::vector<std::string> ssc::data_source::DataSource::get_all_signal_names() const
 {

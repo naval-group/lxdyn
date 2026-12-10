@@ -3,13 +3,8 @@
 
 using Function = std::function<double(const double&)>;
 /**
- *  \ingroup MODULE_NAME
- *  \brief Responsibility
- *  \details
- *  \section ex1 Example
- *  \snippet MODULE_NAME/unit_tests/src/IntegratorTest.cpp IntegratorTest example
- *  \section ex2 Expected output
- *  \snippet MODULE_NAME/unit_tests/src/IntegratorTest.cpp IntegratorTest expected output
+ *  Responsibility
+ *
  */
 namespace ssc {
 namespace integrate {

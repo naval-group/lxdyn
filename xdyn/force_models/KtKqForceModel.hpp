@@ -2,13 +2,7 @@
 
 #include "xdyn/force_models/AbstractWageningen.hpp"
 
-/** \details This class was created to
- *  \addtogroup module
- *  \ingroup module
- *  \section ex1 Example
- *  \snippet module/unit_tests/KtKqForceModelTest.cpp KtKqForceModelTest example
- *  \section ex2 Expected output
- *  \snippet module/unit_tests/KtKqForceModelTest.cpp KtKqForceModelTest expected output
+/** This class was created to
  */
 class KtKqForceModel : public AbstractWageningen {
 public:

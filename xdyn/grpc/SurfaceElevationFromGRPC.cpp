@@ -501,24 +501,23 @@ std::vector<double> SurfaceElevationFromGRPC::wave_height(
     return pimpl->elevations(x, y, t);
 }
 
-/**  \brief Unsteady pressure field induced by undisturbed waves. Used to compute the Froude-Krylov
+/**  Unsteady pressure field induced by undisturbed waves. Used to compute the Froude-Krylov
  * forces.
- *  \details Also called "subsurface pressure" (by DNV), "unsteady pressure" (by Faltinsen) or
+ *  Also called "subsurface pressure" (by DNV), "unsteady pressure" (by Faltinsen) or
  * constant pressure contour (by Lloyd) The dynamic pressure is in fact one of the terms of
  * Bernoulli's equation, which can be derived from the conservation of energy for a fluid in motion.
- *           \f[\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}\f]
- *  \returns Dynamic pressure in Pascal
- *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+ *           $$\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}$$
+ *  Returns: Dynamic pressure in Pascal
+ *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
  * Veritas AS, page 47
- *  \see "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page 185
- *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+ *  See "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page 185
+ *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
  * Technology Series, page 16
- *  \see "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de l'ENSTA,
+ *  See "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de l'ENSTA,
  * equation VI.34, page 183
- *  \see "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
+ *  See "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
  * Series in Marine Technology, page 68
- *  \see "The dynamic of marine craft", 2004, Lewandoski, page 148
- *  \snippet wave_models/unit_tests/AiryTest.cpp AiryTest elevation_example
+ *  See "The dynamic of marine craft", 2004, Lewandoski, page 148
  */
 std::vector<double> SurfaceElevationFromGRPC::dynamic_pressure(
     const double,                  //!< water density (in kg/m^3) (not used for gRPC)
@@ -533,16 +532,16 @@ std::vector<double> SurfaceElevationFromGRPC::dynamic_pressure(
     return pimpl->dynamic_pressures(x, y, z, t);
 }
 
-/**  \brief Wave velocity (projected in the NED frame, at a point (x,y,z)).
- *  \returns Orbital velocity in m/s
- *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+/**  Wave velocity (projected in the NED frame, at a point (x,y,z)).
+ *  Returns: Orbital velocity in m/s
+ *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
  * Veritas AS, page 47
- *  \see "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page 70
- *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+ *  See "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page 70
+ *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
  * Technology Series, page 16
- *  \see "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
+ *  See "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
  * Series in Marine Technology, page 75
- *  \see "The dynamic of marine craft", 2004, Lewandoski, page 148
+ *  See "The dynamic of marine craft", 2004, Lewandoski, page 148
  */
 ssc::kinematics::Point SurfaceElevationFromGRPC::orbital_velocity(
     const double g,   //!< gravity (in m/s^2) (not used for gRPC)

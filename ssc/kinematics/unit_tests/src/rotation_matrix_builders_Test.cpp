@@ -62,16 +62,12 @@ TEST_F(rotation_matrix_builders_Test, can_get_rotation_around_z_axis)
 
 TEST_F(rotation_matrix_builders_Test, example)
 {
-    //! [rotation_matrix_builders_Test example]
     const EulerAngles angles(PI / 3, PI / 4, PI / 6);
     // const EulerAngles angles(PI/2,0,0);
     const RotationMatrix R = rotation_matrix<INTRINSIC, CHANGING_ANGLE_ORDER, 3, 2, 1>(angles);
-    //! [rotation_matrix_builders_Test example]
-    //! [rotation_matrix_builders_Test expected output]
     ASSERT_DOUBLE_EQ(sqrt(6) / 4, R(0, 0));
     ASSERT_DOUBLE_EQ(sqrt(3) / 4 + sqrt(6) / 8, R(1, 1));
     ASSERT_DOUBLE_EQ(sqrt(2) / 4, R(2, 2));
-    //! [rotation_matrix_builders_Test expected output]
 }
 
 TEST_F(rotation_matrix_builders_Test, matrix_to_euler)

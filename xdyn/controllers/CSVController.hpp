@@ -39,37 +39,35 @@ public:
 
 private:
     /**
-     * @brief Updates the controller output value in the datasource
+     * Updates the controller output value in the datasource
      *
      * This method will be called by the "ssc::solver::DiscreteSystem::callback" method.
-     * @param time Current simulation time (in seconds).
-     * @param system The continuous system. Used to retrieve the continuous states.
+     * time: Current simulation time (in seconds).
+     * system: The continuous system. Used to retrieve the continuous states.
      */
     void update_discrete_states(const double time, ssc::solver::ContinuousSystem& system) override;
 
     /**
-     * @brief Get the date of next discrete state update (next line in CSV file)
+     * Get the date of next discrete state update (next line in CSV file)
      */
     double get_date_of_next_update(const double current_time) const override;
 
     /**
-     * @brief Initializes member tstart on the first controller call: for the CSV controller, this
+     * Initializes member tstart on the first controller call: for the CSV controller, this
      * is the first simulation step. This value does not necessarily correspond to the date of the
      * first line in the CSV file: it is used to shift the time values of the CSV file
      * (if shift_time_column is set to true). When it is used, all dates in the CSV file are shifted
      * so the first date (on the CSV's first line) matches the simulation tstart.
-     * @param t Current simulation time
      */
     void initialize_tstart_on_first_call(const double t);
 
     /**
-     * @brief Calculates a shifted time value if shift_time_column is set to true. If
+     * Calculates a shifted time value if shift_time_column is set to true. If
      * shift_time_column is false, simply return the 'time' input unchanged. If the time is shifted,
      * it is done so the date of the first line in the CSV file matches the simulation start date.
      * This means only the time span between two consecutive lines of the CSV file is preserved: all
      * original dates will be changed.
-     * @param time Current simulation time
-     * @return Shifted time (or just 'time' if no shift was requested)
+     * Returns: Shifted time (or just 'time' if no shift was requested)
      */
     double shift_time_if_necessary(const double time) const;
 

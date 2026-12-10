@@ -24,7 +24,7 @@ using ListOfForces = std::vector<ForcePtr>;
 class Observer;
 
 /**
- * @brief This allows us to observe the force before integration without calculating the model
+ * This allows us to observe the force before integration without calculating the model
  * unnecessarily
  */
 class Memoization {
@@ -59,14 +59,8 @@ private:
     Wrench cached_force;
 };
 
-/** \brief These force models read commands from a DataSource.
- *  \details Provides facilities to the derived classes to retrieve the commands
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet core/unit_tests/ForceModelTest.cpp ForceModelTest example
- *  \section ex2 Expected output
- *  \snippet core/unit_tests/ForceModelTest.cpp ForceModelTest expected output
+/** These force models read commands from a DataSource.
+ *  Provides facilities to the derived classes to retrieve the commands
  */
 class ForceModel {
 public:

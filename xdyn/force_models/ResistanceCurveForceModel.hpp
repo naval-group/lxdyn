@@ -6,15 +6,8 @@
 
 struct EnvironmentAndFrames;
 
-/** \brief Resistance curve given by interpolation table
- *  \details
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet model_wrappers/unit_tests/ResistanceCurveForceModelTest.cpp
- * ResistanceCurveForceModelTest example
- *  \section ex2 Expected output
- *  \snippet model_wrappers/unit_tests/ResistanceCurveForceModelTest.cpp
+/** Resistance curve given by interpolation table
+ *
  * ResistanceCurveForceModelTest expected output
  */
 class ResistanceCurveForceModel : public ForceModel {

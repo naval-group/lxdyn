@@ -15,7 +15,6 @@ TransformTest::TransformTest() : a(ssc::random_data_generator::DataGenerator(121
 
 TEST_F(TransformTest, can_translate_a_point)
 {
-    //! [TransformTest example]
     for (size_t i = 0; i < 20; ++i) {
         const Point P1 = random_point(a);
         const Point P2 = random_point_in_frame(a, P1.get_frame());
@@ -26,9 +25,6 @@ TEST_F(TransformTest, can_translate_a_point)
         ASSERT_SMALL_RELATIVE_ERROR(P1.y() + P2.y(), Q.y(), EPS);
         ASSERT_SMALL_RELATIVE_ERROR(P1.z() + P2.z(), Q.z(), EPS);
     }
-    //! [TransformTest example]
-    //! [TransformTest expected output]
-    //! [TransformTest expected output]
 }
 
 TEST_F(TransformTest, can_compose_two_translations)
@@ -71,7 +67,6 @@ TEST_F(TransformTest, can_compose_two_translations_for_a_point_matrix)
 /**
  * The assertions produced in C++ code comes from the following code
  *
- * \code{.py}
     import sympy as sp
     ctm_x = lambda alpha: sp.Matrix(
         [
@@ -113,7 +108,6 @@ TEST_F(TransformTest, can_compose_two_translations_for_a_point_matrix)
     z = sp.Symbol("z")
     point = sp.Matrix([[x],[y],[z],[1]])
     print(tr_ab * tr_bc * point)
-    \endcode
 */
 TEST_F(TransformTest, can_compose_two_translations_and_two_rotations)
 {
@@ -298,7 +292,6 @@ TEST_F(TransformTest, can_compute_the_inverse_transform)
 TEST_F(TransformTest, can_swap_the_from_and_to_frames_of_a_transform)
 {
     for (size_t i = 0; i < 20; ++i) {
-        //! [TransformTest swap_example]
         const std::string frame_a = a.random<std::string>();
         const std::string frame_b = a.random<std::string>();
         auto bTa = random_transform(a, frame_a, frame_b);
@@ -323,6 +316,5 @@ TEST_F(TransformTest, can_swap_the_from_and_to_frames_of_a_transform)
         ASSERT_DOUBLE_EQ(M1(2, 0), M2(2, 0));
         ASSERT_DOUBLE_EQ(M1(2, 1), M2(2, 1));
         ASSERT_DOUBLE_EQ(M1(2, 2), M2(2, 2));
-        //! [TransformTest swap_example]
     }
 }

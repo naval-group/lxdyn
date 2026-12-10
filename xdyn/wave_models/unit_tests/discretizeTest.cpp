@@ -31,7 +31,6 @@ std::vector<double> discretizeTest::random_increasing_vector_of_size(const size_
 
 TEST_F(discretizeTest, example)
 {
-    //! [discretizeTest example]
     const double Hs = 3;
     const double Tp = 4;
     const double gamma = 1.4;
@@ -40,11 +39,8 @@ TEST_F(discretizeTest, example)
     YamlStretching y;
     const Stretching s(y);
     const DiscreteDirectionalWaveSpectrum A = discretize(S, D, 0.01, 3, 1000, 1000, s, false);
-    //! [discretizeTest example]
-    //! [discretizeTest expected output]
     ASSERT_EQ(1000, A.Dj.size());
     ASSERT_EQ(1000, A.Si.size());
-    //! [discretizeTest expected output]
 }
 
 TEST_F(discretizeTest, Dirac_in_frequency)
@@ -239,22 +235,19 @@ TEST_F(discretizeTest, should_throw_if_omega_min_equals_omega_max_but_nfreq_is_n
 }
 
 /**
- * \brief This test checks that the flatten and filter functions work correctly
+ * This test checks that the flatten and filter functions work correctly
  * on the following spectrum discretization
  *
- * \code
  *    |  3  2  4
  *  ------------
  *  1 |  3  2  4
  *  5 | 15 10 20
  *  4 | 12  8 16
  *  3 |  9  6 12
- * \endcode
  *
  * The following Python code was used to generated threshold input for the
  * filter function
  *
- * \code{.py}
  * import numpy as np
  *  S = np.array([3,2,4])
  * D = np.array([1,5,4,3])
@@ -263,7 +256,6 @@ TEST_F(discretizeTest, should_throw_if_omega_min_equals_omega_max_but_nfreq_is_n
  * pct = np.cumsum(np.flip(np.sort(np.hstack(M)),axis=0)) / M.sum()
  * # Evaluate the sorted contribution of each component
  * filter_ratio = np.floor(100*pct)
- * \endcode
  */
 TEST_F(discretizeTest, filtering_with_a_ratio_of_1_should_merely_sort_the_spectrum_by_amplitude)
 {
@@ -331,7 +323,6 @@ TEST_F(discretizeTest, filtering_with_a_ratio_of_r_should_give_us_at_least_a_rat
 
 TEST_F(discretizeTest, dynamic_pressure_factor)
 {
-    //! [discretizeTest dynamic_pressure_factor example]
     YamlStretching y;
     const Stretching s(y);
     ASSERT_DOUBLE_EQ(exp(-3), dynamic_pressure_factor(1, 3, 2, s));
@@ -342,7 +333,6 @@ TEST_F(discretizeTest, dynamic_pressure_factor)
     ASSERT_DOUBLE_EQ(
         (exp(0.14) + exp(-0.14)) / (exp(0.08) + exp(-0.08)),
         dynamic_pressure_factor(0.2, -0.3, 0.4, -0.5, s));
-    //! [discretizeTest dynamic_pressure_factor example]
 }
 
 TEST_F(discretizeTest, equal_area_abscissae_should_return_empty_list_if_xs_and_ys_are_empty)
@@ -653,7 +643,6 @@ TEST_F(discretizeTest, can_find_given_area_in_area_curve_2)
 
 TEST_F(discretizeTest, equal_area_abscissae_should_return_equally_spaced_values_for_test_case)
 {
-    //! [discretizeTest example]
     const std::vector<double> xs = {1, 2, 3, 4, 5.5};
     const std::vector<double> ys = {2, 3, 3, 4, 0};
     const auto res = equal_area_abscissae(xs, ys);
@@ -667,7 +656,6 @@ TEST_F(discretizeTest, equal_area_abscissae_should_return_equally_spaced_values_
 
 TEST_F(discretizeTest, equal_energy_bins)
 {
-    //! [discretizeTest equal_area_abscissae_example]
     const double Hs = 3;
     const double Tp = 4;
     const double gamma = 1.4;
@@ -676,8 +664,6 @@ TEST_F(discretizeTest, equal_energy_bins)
     YamlStretching y;
     const Stretching s(y);
     const DiscreteDirectionalWaveSpectrum A = discretize(S, D, 0.01, 3, 1000, 1840, s, true);
-    //! [discretizeTest equal_area_abscissae_example]
-    //! [discretizeTest equal_area_abscissae_expected_output]
     ASSERT_EQ(1000, A.omega.size());
     ASSERT_NEAR(0.01, A.omega[0], EPS);
     ASSERT_NEAR(1.025029449067951, A.omega[1], EPS);
@@ -717,7 +703,6 @@ TEST_F(discretizeTest, equal_energy_bins)
     ASSERT_NEAR(2.1335838860523002, B.omega[7], EPS);
     ASSERT_NEAR(2.4226798199184207, B.omega[8], EPS);
     ASSERT_NEAR(3, B.omega[9], EPS);
-    //! [discretizeTest equal_area_abscissae_expected_output]
 }
 
 TEST_F(discretizeTest, periodic_directions_are_distinct_and_sorted)

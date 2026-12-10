@@ -14,7 +14,6 @@ SplineVariableStepTest::SplineVariableStepTest()
 
 TEST_F(SplineVariableStepTest, example)
 {
-    //! [SplineVariableStepTest example]
     std::vector<double> x, y;
     x.push_back(1);
     x.push_back(0);
@@ -25,13 +24,10 @@ TEST_F(SplineVariableStepTest, example)
     y.push_back(9);
     y.push_back(45);
     SplineVariableStep S(x, y);
-    //! [SplineVariableStepTest example]
-    //! [SplineVariableStepTest expected output]
     ASSERT_NEAR(1, S.f(1), EPS);
     ASSERT_NEAR(4, S.f(0), EPS);
     ASSERT_NEAR(9, S.f(20), EPS);
     ASSERT_NEAR(45, S.f(2), EPS);
-    //! [SplineVariableStepTest expected output]
 }
 
 TEST_F(SplineVariableStepTest, should_throw_if_vectors_are_not_the_same_length)

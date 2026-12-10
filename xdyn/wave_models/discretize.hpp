@@ -11,19 +11,18 @@ DiscreteDirectionalWaveSpectrum add_constant_phases(
     DiscreteDirectionalWaveSpectrum spectrum,
     const double constant_phase);
 
-/** \brief Phases uniform in [0, 2π), reproducible from the seed */
+/** Phases uniform in [0, 2π), reproducible from the seed */
 DiscreteDirectionalWaveSpectrum add_random_phases(
     DiscreteDirectionalWaveSpectrum spectrum,
     const int random_number_generator_seed);
 
 FlatDiscreteDirectionalWaveSpectrum flatten(const DiscreteDirectionalWaveSpectrum& spectrum);
 
-/**  \brief Only select the most important spectrum components & create single vector
- *  \details No need to loop on all frequencies & all directions: we only select
+/**  Only select the most important spectrum components & create single vector
+ *  No need to loop on all frequencies & all directions: we only select
  *  the most important ones (i.e. those representing a given ratio of the total
  *  energy in the spectrum.
- *  \returns A flat spectrum (i.e. one where the freq & direct. loops have been unrolled)
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest flatten_example
+ *  Returns: A flat spectrum (i.e. one where the freq & direct. loops have been unrolled)
  */
 FlatDiscreteDirectionalWaveSpectrum filter(
     const FlatDiscreteDirectionalWaveSpectrum& spectrum,  //!< Spectrum to filter
@@ -32,12 +31,8 @@ FlatDiscreteDirectionalWaveSpectrum filter(
 );
 
 /**
- *  \brief Discretize a wave spectrum
- *  \details Infinite depth hypothesis (for the wave number)
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest example
- *  \section ex1 Expected output
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest expected output
+ *  Discretize a wave spectrum
+ *  Infinite depth hypothesis (for the wave number)
  */
 DiscreteDirectionalWaveSpectrum discretize(
     const WaveSpectralDensity& S,       //!< Frequency spectrum
@@ -55,9 +50,8 @@ DiscreteDirectionalWaveSpectrum discretize(
 );
 
 /**
- *  \brief Discretize a wave spectrum
- *  \details Finite depth hypothesis (for the wave number)
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest discretize_example
+ *  Discretize a wave spectrum
+ *  Finite depth hypothesis (for the wave number)
  */
 DiscreteDirectionalWaveSpectrum discretize(
     const WaveSpectralDensity& S,       //!< Frequency spectrum
@@ -76,20 +70,14 @@ DiscreteDirectionalWaveSpectrum discretize(
 );
 
 /**
- *  \brief Calculates consecutive intervals where a function has constant area.
- * \param `xs` Vector of strictly increasing abscissae
- * \param `ys` Positive values of the function at each `xs`.
- * \returns `x` a vector of abscissae between xmin and xmax (x[0] == xs[0] and
+ *  Calculates consecutive intervals where a function has constant area.
+ * xs: Vector of strictly increasing abscissae
+ * ys: Positive values of the function at each `xs`.
+ * Returns: `x` a vector of abscissae between xmin and xmax (x[0] == xs[0] and
  * x[n-1] == xs[n-1] where n denotes the number of values in `xs` and `ys`).
- * \details If `f` denotes a function such that ys[i] = f(xs[i]), this function
+ * If `f` denotes a function such that ys[i] = f(xs[i]), this function
  * returns a list of increasing `x`-values such that integrating f between x[i-1]
  * and x[i] will give a constant value, for each i between 1 and n-1.
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest
- * equal_area_abscissae_example
- *  \section ex1 Expected output
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest
- * equal_area_abscissae_expected_output
  */
 std::vector<double> equal_area_abscissae(
     const std::vector<double>& xs,  //!< Input abscissae at which the function is defined
@@ -97,20 +85,20 @@ std::vector<double> equal_area_abscissae(
 );
 
 /**
- * \brief Calculates the cumulative integral using trapezoidal quadrature.
- * \param xs Vector of strictly increasing abscissae.
- * \param ys Positive values of the function at each `xs`.
- * \return For each x, integral of ys from xmin to x.
+ * Calculates the cumulative integral using trapezoidal quadrature.
+ * xs: Vector of strictly increasing abscissae.
+ * ys: Positive values of the function at each `xs`.
+ * Returns: For each x, integral of ys from xmin to x.
  */
 std::vector<double> area_curve(const std::vector<double>& xs, const std::vector<double>& ys);
 
 /**
- * \brief Finds the abscissa at which the area curve has a given value.
- * \details This is not a simple linear interpolation because integrating half
+ * Finds the abscissa at which the area curve has a given value.
+ * This is not a simple linear interpolation because integrating half
  * of an interval does not necessarily give half the area.
- * \param xs Abscissae at which the area curve is defined.
- * \param as Area curve.
- * \return Abscissa at which the integral has the given value.
+ * xs: Abscissae at which the area curve is defined.
+ * as: Area curve.
+ * Returns: Abscissa at which the integral has the given value.
  */
 double find_integration_bound_yielding_target_area(
     const double target_area,
@@ -118,12 +106,10 @@ double find_integration_bound_yielding_target_area(
     const std::vector<double>& ys,
     const std::vector<double>& as);
 
-/**  \brief Utility function used by the discretize function. Infinite depth approximation. This is
+/**  Utility function used by the discretize function. Infinite depth approximation. This is
  * where the stretching is taken into account.
- *  \returns Factor \f$f(k,z)\f$ such that \f$p_{\mbox{dyn}}=\rho g \eta_a f(k,z)\f$ (no unit),
+ *  Returns: Factor $f(k,z)$ such that $p_{\mbox{dyn}}=\rho g \eta_a f(k,z)$ (no unit),
  * infinite depth approximation
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest dynamic_pressure_factor
- * example
  */
 double dynamic_pressure_factor(
     const double k,    //!< Wave number (in 1/m)
@@ -133,12 +119,10 @@ double dynamic_pressure_factor(
         stretching  //!< Dilate z-axis to properly compute orbital velocities (delta-stretching)
 );
 
-/**  \brief Utility function used by the discretize function. Finite depth. This is where the
+/**  Utility function used by the discretize function. Finite depth. This is where the
  * stretching is taken into account.
- *  \returns Factor \f$f(k,z,h)\f$ such that \f$p_{\mbox{dyn}}=\rho g \eta_a f(k,z,h)\f$ (no unit),
+ *  Returns: Factor $f(k,z,h)$ such that $p_{\mbox{dyn}}=\rho g \eta_a f(k,z,h)$ (no unit),
  * finite depth.
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest dynamic_pressure_factor
- * example
  */
 double dynamic_pressure_factor(
     const double k,    //!< Wave number (in 1/m)
@@ -149,11 +133,9 @@ double dynamic_pressure_factor(
         stretching  //!< Dilate z-axis to properly compute orbital velocities (delta-stretching)
 );
 
-/**  \brief Utility function used by the discretize function. Finite depth.
- *  \returns Factor \f$f(k,z,h)\f$ such that \f$p_{\mbox{dyn}}=\rho g \eta_a f(k,z,h)\f$ (no unit),
+/**  Utility function used by the discretize function. Finite depth.
+ *  Returns: Factor $f(k,z,h)$ such that $p_{\mbox{dyn}}=\rho g \eta_a f(k,z,h)$ (no unit),
  * finite depth.
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest dynamic_pressure_factor
- * example
  */
 double dynamic_pressure_factor_sh(
     const double k,    //!< Wave number (in 1/m)

@@ -14,13 +14,7 @@ public:
 };
 
 /**
- *  \ingroup interpolation
- *  \brief Performs a cubic spline interpolation for non-equidistant abscissae
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/SplineVariableStepTest.cpp SplineVariableStepTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/SplineVariableStepTest.cpp SplineVariableStepTest expected
- * output
+ *  Performs a cubic spline interpolation for non-equidistant abscissae
  */
 
 class SplineVariableStep : public VariableStepInterpolation {

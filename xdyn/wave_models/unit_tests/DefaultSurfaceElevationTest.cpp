@@ -13,17 +13,13 @@ DefaultSurfaceElevationTest::DefaultSurfaceElevationTest()
 
 TEST_F(DefaultSurfaceElevationTest, example)
 {
-    //! [DefaultWaveModelTest example]
     std::shared_ptr<ssc::kinematics::Kinematics> k =
         std::make_shared<ssc::kinematics::Kinematics>();
     const ssc::kinematics::Point P("NED", 0, 0, -20);
     ssc::kinematics::PointMatrixPtr mesh(new ssc::kinematics::PointMatrix(P.v, "NED"));
     DefaultSurfaceElevation w(10, mesh);
-    //! [DefaultWaveModelTest example]
-    //! [DefaultWaveModelTest expected output]
     w.update_surface_elevation(mesh, k, a.random<double>());
     ASSERT_DOUBLE_EQ(-30, w.get_relative_wave_height().front());
-    //! [DefaultWaveModelTest expected output]
 }
 
 TEST_F(DefaultSurfaceElevationTest, more_interesting_example)
@@ -114,7 +110,6 @@ TEST_F(DefaultSurfaceElevationTest, more_interesting_example_with_rotation)
 
 TEST_F(DefaultSurfaceElevationTest, can_compute_relative_wave_height_for_PointMatrix)
 {
-    //! [DefaultWaveModelTest example]
     ssc::kinematics::PointMatrix M("body", 5);
     M.m(0, 0) = 12;
     M.m(1, 0) = -11;
@@ -141,13 +136,10 @@ TEST_F(DefaultSurfaceElevationTest, can_compute_relative_wave_height_for_PointMa
     ssc::kinematics::PointMatrixPtr Mptr = std::make_shared<ssc::kinematics::PointMatrix>(M);
     w.update_surface_elevation(Mptr, k, a.random<double>());
     const std::vector<double> delta = w.get_relative_wave_height();
-    //! [DefaultWaveModelTest example]
-    //! [DefaultWaveModelTest expected output]
     ASSERT_EQ(5, delta.size());
     ASSERT_DOUBLE_EQ(-888 + 300 + 10, delta.at(0));
     ASSERT_DOUBLE_EQ(-888 + 300 + 71, delta.at(1));
     ASSERT_DOUBLE_EQ(-888 + 300 + 14, delta.at(2));
     ASSERT_DOUBLE_EQ(-888 + 300 - 11, delta.at(3));
     ASSERT_DOUBLE_EQ(-888 + 300 - 91, delta.at(4));
-    //! [DefaultWaveModelTest expected output]
 }

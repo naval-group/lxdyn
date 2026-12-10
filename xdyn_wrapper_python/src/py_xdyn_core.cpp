@@ -850,13 +850,11 @@ void py_add_module_xdyn_core(py::module& m0)
             - `eta` (List[float]) Wave elevations at (x,y) in the NED frame (in meters)
             )");
     //
-    //        /**  \brief Computes the dynamic pressure at given points.
-    //          *  \details The input point matrix P can be projected into any reference
+    //        /**  Computes the dynamic pressure at given points.
+    //          *  The input point matrix P can be projected into any reference
     //          *           frame: this method will request a transform from a
     //          *           Kinematics object to express it in the NED frame.
-    //          *  \returns Pdyn (in Pascal)
-    //          *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp
-    //          WaveModelInterfaceTest get_relative_wave_height_example
+    //          *  Returns: Pdyn (in Pascal)
     //          */
     //        std::vector<double> get_dynamic_pressure(
     //            const double rho,                        //!< Water density (in kg/m^3)
@@ -877,26 +875,24 @@ void py_add_module_xdyn_core(py::module& m0)
     //            meters) const double t                  //!< Current time instant (in seconds) )
     //            const;
     //
-    //        /**  \brief Computes the wave heights at the points given in the 'output' section of
+    //        /**  Computes the wave heights at the points given in the 'output' section of
     //        the YAML file.
-    //          *  \returns Vector of coordinates on the free surface (in the NED frame),
+    //          *  Returns: Vector of coordinates on the free surface (in the NED frame),
     //          *           the z coordinate being the wave height (in meters), for each
     //          *           point in output_mesh
-    //          *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp
-    //          WaveModelInterfaceTest method_example
     //          */
     //        ssc::kinematics::PointMatrix get_waves_on_mesh(
     //                const ssc::kinematics::KinematicsPtr& k, //!< Object used to compute the
     //                transforms to the NED frame const double t                           //!<
     //                Current instant (in seconds) ) const;
     //
-    //        /**  \brief Computes the wave heights at the points given in the 'output' section of
+    //        /**  Computes the wave heights at the points given in the 'output' section of
     //        the YAML file.
-    //          *  \returns a structure containing vector \a x, vector \a y and
-    //          *           matrix \a z where
-    //          *           \li \a x gives the X-variation of the mesh
-    //          *           \li \a y gives the Y-variation of the mesh
-    //          *           \li \a z gives the associated free surface elevation in
+    //          *  Returns: a structure containing vector x, vector y and
+    //          *           matrix z where
+    //          *           - x gives the X-variation of the mesh
+    //          *           - y gives the Y-variation of the mesh
+    //          *           - z gives the associated free surface elevation in
     //          *           the NED frame.
     //          */
     //        SurfaceElevationGrid get_waves_on_mesh_as_a_grid(
@@ -904,21 +900,19 @@ void py_add_module_xdyn_core(py::module& m0)
     //                transforms to the NED frame const double t                              //!<
     //                Current instant (in seconds) ) const;
     //
-    //        /**  \brief Computes the wave heights on a mesh. Used by get_waves_on_mesh
-    //          *  \returns Vector of coordinates on the free surface (in the NED frame),
+    //        /**  Computes the wave heights on a mesh. Used by get_waves_on_mesh
+    //          *  Returns: Vector of coordinates on the free surface (in the NED frame),
     //          *           the z coordinate being the wave height (in meters), for each
     //          *           point in P
-    //          *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp
-    //          WaveModelInterfaceTest method_example
     //          */
     //        ssc::kinematics::PointMatrix get_points_on_free_surface(
     //                const double t,                               //!< Current instant (in
     //                seconds) const ssc::kinematics::PointMatrixPtr& Mned   //!< Output mesh in NED
     //                frame ) const;
     //
-    //        /**  \brief Computes the surface elevation at given points.
-    //          *  \returns Surface elevations of a list of points at a given instant, in meters.
-    //          *  \returns zwave - z
+    //        /**  Computes the surface elevation at given points.
+    //          *  Returns: Surface elevations of a list of points at a given instant, in meters.
+    //          *  Returns: zwave - z
     //          */
     //        std::vector<double> get_and_check_wave_height(const std::vector<double> &x, //!<
     //        x-coordinates of the points, relative to the centre of the NED frame, projected in the
@@ -934,7 +928,7 @@ void py_add_module_xdyn_core(py::module& m0)
     //        virtual std::vector<FlatDiscreteDirectionalWaveSpectrum>
     //        get_flat_directional_spectra(const double x, const double y, const double t) const =
     //        0;
-    //        /**  \brief If the wave output mesh is not defined in NED, use Kinematics to update
+    //        /**  If the wave output mesh is not defined in NED, use Kinematics to update
     //        its x-y coordinates
     //          */
 

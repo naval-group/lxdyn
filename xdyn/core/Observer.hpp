@@ -52,7 +52,7 @@ public:
         const std::vector<std::shared_ptr<ssc::solver::DiscreteSystem>>& discrete_systems);
 
     /**
-     * @brief For variables such as forces & discrete states, which should only be observed before a
+     * For variables such as forces & discrete states, which should only be observed before a
      * solver step
      */
     template <typename T>
@@ -63,7 +63,7 @@ public:
     }
 
     /**
-     * @brief For variables such as continuous states, which should only be observed after a solver
+     * For variables such as continuous states, which should only be observed after a solver
      * step
      */
     template <typename T>

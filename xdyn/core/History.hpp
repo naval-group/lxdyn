@@ -4,15 +4,6 @@
 #include <sstream>
 #include <vector>
 
-/** \brief
- *  \details
- *  \addtogroup hdb_interpolators
- *  \ingroup hdb_interpolators
- *  \section ex1 Example
- *  \snippet core/unit_tests/HistoryTest.cpp HistoryTest example
- *  \section ex2 Expected output
- *  \snippet core/unit_tests/HistoryTest.cpp HistoryTest expected output
- */
 class History {
 public:
     explicit History(
@@ -21,47 +12,41 @@ public:
                                //!< go before defaulting to zero)
     );
 
-    /**  \brief Returns the average value integrated between t-length and t, t being the current
+    /**  Returns the average value integrated between t-length and t, t being the current
      * instant.
-     *   \details A trapezoidal integration is used.
-     *  \returns Value at t-tau in history
-     *  \snippet hdb_interpolator/unit_tests/HistoryTest.cpp HistoryTest get_example
+     *   A trapezoidal integration is used.
+     *  Returns: Value at t-tau in history
      */
     double average(double length) const;
 
-    /**  \brief Returns the value at t-tau, t being the current instant
-     *  \returns Value at t-tau in history
-     *  \snippet hdb_interpolator/unit_tests/HistoryTest.cpp HistoryTest get_example
+    /**  Returns the value at t-tau, t being the current instant
+     *  Returns: Value at t-tau in history
      */
     double operator()(
         double tau = 0  //!< How far back in history do we need to go (in seconds)?
     ) const;
     // double operator()() const;
 
-    /**  \brief Adds a value to history
-     *  \details
-     *  \snippet core/unit_tests/HistoryTest.cpp HistoryTest record_example
+    /**  Adds a value to history
+     *
      */
     void record(
         double t,         //!< Instant corresponding to the value being added
         const double val  //!< Value to add
     );
 
-    /**  \brief Number of points in history
-     *  \snippet hdb_interpolator/unit_tests/HistoryTest.cpp HistoryTest size_example
+    /**  Number of points in history
      */
     size_t size() const;
 
-    /**  \brief Accessor for Tmax
-     *   \returns Tmax (in seconds)
-     *  \snippet hdb_interpolator/unit_tests/HistoryTest.cpp HistoryTest get_Tmax_example
+    /**  Accessor for Tmax
+     *   Returns: Tmax (in seconds)
      */
     double get_Tmax() const;
 
-    /**  \brief How far back in history can we currently go
-     *   \details Maximum value is Tmax, but during initialization it can be less.
-     *   \returns Difference between last & first instants in L.
-     *  \snippet hdb_interpolator/unit_tests/HistoryTest.cpp HistoryTest get_length_example
+    /**  How far back in history can we currently go
+     *   Maximum value is Tmax, but during initialization it can be less.
+     *   Returns: Difference between last & first instants in L.
      */
     double get_duration() const;
 

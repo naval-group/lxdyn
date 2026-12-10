@@ -12,20 +12,16 @@ JonswapSpectrumTest::JonswapSpectrumTest() : a(ssc::random_data_generator::DataG
 
 TEST_F(JonswapSpectrumTest, example)
 {
-    //! [JonswapSpectrumTest example]
     const double EPS = 1e-15;
     const double Hs = 1.0;
     const double Tp = 10.0;
     const double gamma = 3.3;
     const JonswapSpectrum S(Hs, Tp, gamma);
-    //! [JonswapSpectrumTest example]
-    //! [JonswapSpectrumTest expected output]
     ASSERT_NEAR(0.001548977510098, S(0.4), EPS);
     ASSERT_NEAR(0.046145520023689, S(0.5), EPS);
     ASSERT_NEAR(0.241661465488933, S(0.6), EPS);
     ASSERT_NEAR(0.144435240716521, S(0.7), EPS);
     ASSERT_NEAR(0.061449169843241, S(0.8), EPS);
-    //! [JonswapSpectrumTest expected output]
 }
 
 TEST_F(JonswapSpectrumTest, spectrum_looks_like_the_one_in_DNV_RPC_C205_fig_3_9)

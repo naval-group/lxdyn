@@ -7,7 +7,6 @@ GaussKronrodTest::GaussKronrodTest() : a(ssc::random_data_generator::DataGenerat
 
 TEST_F(GaussKronrodTest, example)
 {
-    //! [QuadPackTest example]
     ssc::integrate::GaussKronrod integrator([](double x) { return x * x; });
     for (size_t i = 0; i < 1000; ++i) {
         const double a_ = a.random<double>().between(-10, 0);
@@ -17,7 +16,6 @@ TEST_F(GaussKronrodTest, example)
             integrator.integrate_f(a_, b_),
             1E-10);
     }
-    //! [QuadPackTest example]
 }
 
 TEST_F(GaussKronrodTest, sine_squared_plus_cosine_squared_should_equal_one)

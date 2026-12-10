@@ -13,7 +13,6 @@ PiecewiseConstantVariableStepTest::PiecewiseConstantVariableStepTest()
 
 TEST_F(PiecewiseConstantVariableStepTest, example)
 {
-    //! [PiecewiseConstantVariableStepTest example]
     std::vector<double> x;
     x.push_back(2);
     x.push_back(5);
@@ -29,10 +28,7 @@ TEST_F(PiecewiseConstantVariableStepTest, example)
     y.push_back(8);
     y.push_back(7);
     PiecewiseConstantVariableStep<double> interpolate(x, y);
-    //! [PiecewiseConstantVariableStepTest example]
-    //! [PiecewiseConstantVariableStepTest expected output]
     ASSERT_DOUBLE_EQ(4, interpolate.f(7.5));
-    //! [PiecewiseConstantVariableStepTest expected output]
 }
 
 TEST_F(PiecewiseConstantVariableStepTest, should_be_able_to_retrieve_initial_values)

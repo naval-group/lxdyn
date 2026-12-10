@@ -53,19 +53,17 @@ public:
         RudderModel(const Input& parameters, const double rho, const double nu);
         virtual ~RudderModel() = default;
 
-        /**  \brief Calculates the rudder area (in or outside wake)
-         *  \returns Rudder area (in m^2)
+        /**  Calculates the rudder area (in or outside wake)
+         *  Returns: Rudder area (in m^2)
          */
         InOutWake<double> get_Ar(
             const double CTh  //!< Thrust loading coefficient, Cf. "Manoeuvring Technical Manual",
                               //!< J. Brix, Seehafen Verlag p. 84, eq. 1.2.20
         ) const;
 
-        /**  \brief Calculates the angle between the fluid flow & the rudder
-         *  \details When positive, the flow is coming towards the rudder's port side
-         *  \returns Angle of attack (in radian)
-         *  \snippet force_models/unit_tests/RudderForceModelTest.cpp RudderForceModelTest
-         * get_alpha_example
+        /**  Calculates the angle between the fluid flow & the rudder
+         *  When positive, the flow is coming towards the rudder's port side
+         *  Returns: Angle of attack (in radian)
          */
         double get_angle_of_attack(
             const double
@@ -75,8 +73,8 @@ public:
                                       //!< positive if fluid is coming from starboard)
         ) const;
 
-        /**  \brief Calculates the norm of the lift force acting on the rudder
-         *  \returns Lift force (in Newton)
+        /**  Calculates the norm of the lift force acting on the rudder
+         *  Returns: Lift force (in Newton)
          */
         double get_lift(
             const double Vs,     //!< Norm of the speed of the ship relative to the fluid
@@ -85,9 +83,9 @@ public:
             const double area    //!< Rudder area (in or outside wake) in m^2
         ) const;
 
-        /**  \brief Calculates the norm of the drag force acting on the rudder
-         *  \returns Drag force (in Newton)
-         *  \note While the lift is multiply by cos(aoa) (aka cos(alpha)) to take into
+        /**  Calculates the norm of the drag force acting on the rudder
+         *  Returns: Drag force (in Newton)
+         *  Note: While the lift is multiply by cos(aoa) (aka cos(alpha)) to take into
          *        account the reduced lift for high angle, the drag should not.
          */
         double get_drag(
@@ -96,8 +94,8 @@ public:
             const double area  //!< Rudder area (in or outside wake) in m^2
         ) const;
 
-        /**  \brief Calculates the drag coefficient (non-dimensional)
-         *   \ref // Soeding formula, "Maneuvering Technical Manual", J. Brix, Seehafen Verlag, p.
+        /**  Calculates the drag coefficient (non-dimensional)
+         *   // Soeding formula, "Maneuvering Technical Manual", J. Brix, Seehafen Verlag, p.
          * 78 eq. 1.2.9
          */
         double get_Cd(
@@ -105,17 +103,17 @@ public:
             const double Cl   //!< Rudder lift coefficient (non-dimensional)
         ) const;
 
-        /**  \brief Calculates the lift coefficient (non-dimensional)
-         *   \ref // Soeding formula, "Maneuvering Technical Manual", J. Brix, Seehafen Verlag, p.
+        /**  Calculates the lift coefficient (non-dimensional)
+         *   // Soeding formula, "Maneuvering Technical Manual", J. Brix, Seehafen Verlag, p.
          * 97 eq 1.2.48 & p. 77 eq. 1.2.8
          */
         double get_Cl(
             const double alpha_wake  //!< Angle of rudder wrt the fluid (in radian)
         ) const;
 
-        /**  \brief Wrench created by the rudder on the ship, separated into the contributions
+        /**  Wrench created by the rudder on the ship, separated into the contributions
          * inside and outside the propeller wake
-         *   \details Expressed in body frame at the rudder location
+         *   Expressed in body frame at the rudder location
          */
         InOutWake<ssc::kinematics::Vector6d> get_wrench(
             const double
@@ -125,8 +123,8 @@ public:
             const InOutWake<double>& area  //!< Rudder area (in or outside wake) in m^2
         ) const;
 
-        /**  \brief Wrench created by the rudder on the ship
-         *   \details Expressed in body frame at the rudder location
+        /**  Wrench created by the rudder on the ship
+         *   Expressed in body frame at the rudder location
          */
         ssc::kinematics::Vector6d get_wrench(
             const double
@@ -135,9 +133,9 @@ public:
             const double area                  //!< Rudder area (in or outside wake) in m^2
         ) const;
 
-        /**  \brief Tota wrench created by the rudder on the ship, considering the contributions
+        /**  Tota wrench created by the rudder on the ship, considering the contributions
          * inside and outside the propeller wake
-         *   \details Expressed in body frame at the rudder location
+         *   Expressed in body frame at the rudder location
          */
         ssc::kinematics::Vector6d get_force(
             const double lift,  //!< Norm of the lift (in N)
@@ -145,10 +143,10 @@ public:
             const double angle  //!< Angle between the fluid & the rudder (in radian)
         ) const;
 
-        /**  \brief Calculates flow velocity at the rudder location booth inside & outside the
+        /**  Calculates flow velocity at the rudder location booth inside & outside the
          * propeller wake
-         *   \details Ship speed relative to the fluid, in m/s
-         *  \returns Rudder area (in m^2)
+         *   Ship speed relative to the fluid, in m/s
+         *  Returns: Rudder area (in m^2)
          */
         InOutWake<ssc::kinematics::Point> get_vs(
             const double CTh,  //!< Thrust loading coefficient, Cf. "Manoeuvring Technical Manual",
@@ -159,21 +157,21 @@ public:
                                //!< Y-axis of the ship's reference frame (m/s)
         ) const;
 
-        /**  \brief Calculates the angle of incidence of the fluid at the rudder location
-         *  \returns Angle in radian
+        /**  Calculates the angle of incidence of the fluid at the rudder location
+         *  Returns: Angle in radian
          */
         double get_fluid_angle(
             const ssc::kinematics::Point&
                 Vs  //!< Ship speed relative to the fluid, inside & outside wake
         ) const;
 
-        /**  \brief Returns propeller diameter
-         *  \returns propeller diameter (in m)
+        /**  Returns propeller diameter
+         *  Returns: propeller diameter (in m)
          */
         double get_D() const;
 
-        /**  \brief Returns rudder location in body frame
-         *  \returns Rudder location in body frame
+        /**  Returns rudder location in body frame
+         *  Returns: Rudder location in body frame
          */
         Eigen::Vector3d get_rudder_frame_location() const;
 

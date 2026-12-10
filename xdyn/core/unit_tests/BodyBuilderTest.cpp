@@ -86,13 +86,11 @@ TEST_F(BodyBuilderTest, should_be_able_to_detect_inconsistent_inertia_matrix)
 }
 
 /**
- * \code
     import scipy.linalg
     M = scipy.linalg.pascal(6)
     for i in range(6):
         for j in range(6):
             print('    m({0},{1}) = {2};'.format(i,j,M[i,j]))
- * \endcode
  */
 TEST_F(BodyBuilderTest, should_be_able_to_detect_inconsistent_inertia_matrix_pascal6)
 {
@@ -145,8 +143,7 @@ TEST_F(BodyBuilderTest, relative_position_should_be_correct)
 }
 
 /**
- * \brief Unit test where instructions where generated with MatLab
- * \code
+ * Unit test where instructions where generated with MatLab
  *
     % Data
     euler = [1 3 2];
@@ -236,7 +233,6 @@ TEST_F(BodyBuilderTest, relative_position_should_be_correct)
         fprintf('ASSERT_NEAR(%18.12f, body.states.mesh->facets.at(%d).barycenter(2),
  EPS);\n',body_bary(3),i-1); fprintf('\n'); end
 
-   \endcode
  */
 TEST_F(BodyBuilderTest, mesh_is_correct)
 {
@@ -366,7 +362,6 @@ TEST_F(BodyBuilderTest, mesh_to_body_is_correct)
 }
 
 /**
- * \code
     import scipy.linalg
     M = scipy.linalg.pascal(6)
     Mrb = M + 10
@@ -376,7 +371,6 @@ TEST_F(BodyBuilderTest, mesh_to_body_is_correct)
         for j in range(6):
             print('    ASSERT_DOUBLE_EQ({2}.0,
  states.solid_body_inertia({0},{1}));'.format(i,j,Mrb[i,j]))
- * \endcode
  */
 TEST_F(BodyBuilderTest, rigid_body_inertia_is_correct)
 {
@@ -420,7 +414,6 @@ TEST_F(BodyBuilderTest, rigid_body_inertia_is_correct)
 }
 
 /**
- * \code
     import scipy.linalg
     M = scipy.linalg.pascal(6)
     Mrb = M + 10
@@ -430,7 +423,6 @@ TEST_F(BodyBuilderTest, rigid_body_inertia_is_correct)
         for j in range(6):
             print('    ASSERT_DOUBLE_EQ({2}.0,
  states.total_inertia->operator()({0},{1}));'.format(i,j,Mt[i,j]))
- * \endcode
  */
 TEST_F(BodyBuilderTest, total_inertia_is_correct)
 {
@@ -474,8 +466,7 @@ TEST_F(BodyBuilderTest, total_inertia_is_correct)
 }
 
 /**
- * \brief Unit test where instructions were generated with MatLab
- * \code
+ * Unit test where instructions were generated with MatLab
     % Data
     raw_mesh_points = ...
     [[-0.5, 0.5, 0.5,-0.5, 0.5, -0.5, -0.5, 0.5];
@@ -501,7 +492,6 @@ TEST_F(BodyBuilderTest, total_inertia_is_correct)
         fprintf('ASSERT_NEAR(%18.12f, body->states.M->m(2,%d), EPS);\n',body_mesh_points(3,i),i-1);
         fprintf('\n');
     end
-   \endcode
  */
 TEST_F(BodyBuilderTest, mesh_should_be_correct)
 {

@@ -13,17 +13,13 @@ constexpr int NINT = 20000;
 TEST_F(TrapezoidalIntegrationTest, should_be_able_to_integrate_x)
 {
     for (size_t i = 0; i < 100; ++i) {
-        //! [TrapezoidalIntegrationTest example]
         ssc::integrate::TrapezoidalIntegration integrator([](const double& x) { return x; });
         const double xa = a.random<double>().between(-100, 100);
         const double xb = a.random<double>().between(xa, 100);
-        //! [TrapezoidalIntegrationTest example]
-        //! [TrapezoidalIntegrationTest expected output]
         ASSERT_SMALL_RELATIVE_ERROR(
             integrator.integrate_f(xa, xb, (xb - xa) / NINT),
             (xb * xb - xa * xa) / 2.,
             EPS);
-        //! [TrapezoidalIntegrationTest expected output]
     }
 }
 

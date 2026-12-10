@@ -4,8 +4,7 @@
 
 #include "xdyn/input/YamlController.hpp"
 
-/**  \brief Parses the controllers for use by controlled forces.
- *  \snippet yaml_parser/unit_tests/parse_controllersTest.cpp parse_controllersTest example
+/**  Parses the controllers for use by controlled forces.
  */
 std::vector<YamlController> parse_controller_yaml(
     const std::string& yaml  //!< YAML data

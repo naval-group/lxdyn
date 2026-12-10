@@ -10,11 +10,11 @@ struct YamlSimulatorInput;
 
 // Every get_system runs check_input_yaml on its input before building it.
 
-/** \brief Builds each body with the mesh its YAML names, and the commands and setpoints its YAML
+/** Builds each body with the mesh its YAML names, and the commands and setpoints its YAML
  * declares */
 Sim get_system(const YamlSimulatorInput& input, const double t0 = 0.0);
 
-/** \brief Builds each body with its mesh in `meshes`, and with `commands` in place of the YAML's
+/** Builds each body with its mesh in `meshes`, and with `commands` in place of the YAML's
  * when given */
 Sim get_system(
     const YamlSimulatorInput& input,

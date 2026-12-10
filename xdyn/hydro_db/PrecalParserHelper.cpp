@@ -11,10 +11,8 @@
 #include "xdyn/exceptions/InvalidInputException.hpp"
 
 /**
- * @brief Add the trimmed contents of the buffer to the list of tokens & reset the buffer.
+ * Add the trimmed contents of the buffer to the list of tokens & reset the buffer.
  *
- * @param buffer
- * @param tokens
  */
 void flush(std::string& buffer, std::vector<std::string>& tokens);
 void flush(std::string& buffer, std::vector<std::string>& tokens)

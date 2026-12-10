@@ -11,7 +11,7 @@
 
 using WindModelFactory = WindModelPtr (*)(const std::string& yaml);
 
-/** \brief The factory of the wind model named `name`, nullptr when none has that name */
+/** The factory of the wind model named `name`, nullptr when none has that name */
 WindModelFactory find_wind_model(const std::string& name);
 
 std::vector<std::string> wind_model_names();

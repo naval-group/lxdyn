@@ -7,15 +7,6 @@
 
 namespace ssc {
 namespace kinematics {
-/**
- *  \brief
- *  \details
- *  \ingroup kinematics
- *  \section ex1 Example
- *  \snippet kinematics/unit_tests/src/PointTest.cpp PointTest example
- *  \section ex2 Expected output
- *  \snippet kinematics/unit_tests/src/PointTest.cpp PointTest expected output
- */
 class Point {
 public:
     Point();

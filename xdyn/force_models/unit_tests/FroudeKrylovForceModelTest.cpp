@@ -68,7 +68,6 @@ VectorOfVectorOfPoints FroudeKrylovForceModelTest::get_points() const
 
 TEST_F(FroudeKrylovForceModelTest, example)
 {
-    //! [FroudeKrylovForceModelTest example]
     const EnvironmentAndFrames env = get_environment_and_frames(get_wave_model());
     const auto points = get_points();
 
@@ -82,15 +81,12 @@ TEST_F(FroudeKrylovForceModelTest, example)
     const double t = 0;
     body->update_intersection_with_free_surface(env, t);
     const ssc::kinematics::Wrench Ffk = F(body->get_states(), t, env);
-    //! [FroudeKrylovForceModelTest example]
-    //! [FroudeKrylovForceModelTest expected output]
     ASSERT_DOUBLE_EQ(11056.734651002685, Ffk.X());
     ASSERT_DOUBLE_EQ(0, Ffk.Y());
     ASSERT_DOUBLE_EQ(0, Ffk.Z());
     ASSERT_DOUBLE_EQ(0, Ffk.K());
     ASSERT_DOUBLE_EQ(3910.495427875187, Ffk.M());
     ASSERT_DOUBLE_EQ(432.07086885338083, Ffk.N());
-    //! [FroudeKrylovForceModelTest expected output]
 }
 
 TEST_F(FroudeKrylovForceModelTest, validate_formula_against_sos_stab)

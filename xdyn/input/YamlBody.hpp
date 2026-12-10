@@ -1,5 +1,5 @@
-/** \addtogroup Body
- *  \brief Input data for body initialization
+/**
+ *  Input data for body initialization
  @{ */
 #pragma once
 
@@ -68,7 +68,7 @@ struct YamlBlockedDOF {
     std::vector<YamlCSVDOF> from_csv;
 };
 
-/** \brief One state's filter: an empty `type_of_filter` leaves the state as it is */
+/** One state's filter: an empty `type_of_filter` leaves the state as it is */
 struct YamlStateFilter {
     std::string type_of_filter;
     double duration_in_seconds{};

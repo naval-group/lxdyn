@@ -8,7 +8,6 @@ KinematicTreeTest::KinematicTreeTest() : a(ssc::random_data_generator::DataGener
 
 TEST_F(KinematicTreeTest, example)
 {
-    //! [KinematicTreeTest example]
     KinematicTree t;
     t.add("a", "b");
     t.add("a", "c");
@@ -18,8 +17,6 @@ TEST_F(KinematicTreeTest, example)
     t.add("d", "g");
     t.add("d", "h");
     t.add("d", "i");
-    //! [KinematicTreeTest example]
-    //! [KinematicTreeTest expected output]
     const std::vector<std::pair<std::string, std::string>> path_from_c_to_d = t.get_path("c", "d");
     ASSERT_EQ(3, path_from_c_to_d.size());
     ASSERT_EQ("c", path_from_c_to_d.at(0).first);
@@ -40,7 +37,6 @@ TEST_F(KinematicTreeTest, example)
     ASSERT_EQ("d", path_from_e_to_h.at(3).second);
     ASSERT_EQ("d", path_from_e_to_h.at(4).first);
     ASSERT_EQ("h", path_from_e_to_h.at(4).second);
-    //! [KinematicTreeTest expected output]
 }
 
 TEST_F(KinematicTreeTest, case_with_more_than_one_solution)

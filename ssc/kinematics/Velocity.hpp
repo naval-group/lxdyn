@@ -7,11 +7,6 @@ namespace kinematics {
 using AngularVelocityVector = Point;
 using TranslationVelocityVector = Point;
 
-/**
- *  \brief
- *  \details
- *  \ingroup kinematics
- */
 class Velocity {
 public:
     Velocity(const Point& p, const AngularVelocityVector& w);

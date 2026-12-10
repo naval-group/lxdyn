@@ -9,14 +9,8 @@
 #include "xdyn/wave_models/SurfaceElevationGrid.hpp"
 
 /**
- *  \brief Interface to wave models
- *  \details It is this base class' responsibility to change the reference frame of the input point.
- *  \ingroup hydro_models
- *  \section ex1 Example
- *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest example
- *  \section ex2 Expected output
- *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest expected
- * output
+ *  Interface to wave models
+ *  It is this base class' responsibility to change the reference frame of the input point.
  */
 class SurfaceElevationInterface {
 public:
@@ -27,8 +21,8 @@ public:
 
     virtual ~SurfaceElevationInterface() = default;
 
-    /**  \brief Computes surface elevation for each point on mesh.
-     *  \details Updates the absolute surface elevation & the relative wave height.
+    /**  Computes surface elevation for each point on mesh.
+     *  Updates the absolute surface elevation & the relative wave height.
      */
     void update_surface_elevation(
         const ssc::kinematics::PointMatrixPtr&
@@ -38,29 +32,27 @@ public:
         const double t  //!< Current instant (in seconds)
     );
 
-    /**  \brief Returns the relative wave height computed by update_surface_elevation
-     *  \returns zwave - z for each point in mesh.
-     *  \snippet hydro_model/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest
-     * get_relative_wave_height_matrix_example
+    /**  Returns the relative wave height computed by update_surface_elevation
+     *  Returns: zwave - z for each point in mesh.
      */
     std::vector<double> get_relative_wave_height() const;
 
-    /**  \brief Returns the absolute wave height (z coordinate in NED frame) computed by
+    /**  Returns the absolute wave height (z coordinate in NED frame) computed by
      * update_surface_elevation
-     *  \returns zwave for each point (x,y) in mesh.
+     *  Returns: zwave for each point (x,y) in mesh.
      */
     std::vector<double> get_surface_elevation() const;
 
-    /**  \brief Returns the pair of number of points describing the surface elevation mesh
-     *  \returns pair (nx,ny)
+    /**  Returns the pair of number of points describing the surface elevation mesh
+     *  Returns: pair (nx,ny)
      */
     std::pair<std::size_t, std::size_t> get_output_mesh_size() const
     {
         return output_mesh_size;
     }
 
-    /**  \brief Computes the orbital velocity at given points.
-     *  \returns Velocity of the fluid at given points & instant, in m/s
+    /**  Computes the orbital velocity at given points.
+     *  Returns: Velocity of the fluid at given points & instant, in m/s
      */
     ssc::kinematics::PointMatrix get_and_check_orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)
@@ -71,13 +63,11 @@ public:
         const std::vector<double>& eta  //!< Wave elevations at (x,y) in the NED frame (in meters)
     ) const;
 
-    /**  \brief Computes the dynamic pressure at given points.
-     *  \details The input point matrix P can be projected into any reference
+    /**  Computes the dynamic pressure at given points.
+     *  The input point matrix P can be projected into any reference
      *           frame: this method will request a transform from a
      *           Kinematics object to express it in the NED frame.
-     *  \returns Pdyn (in Pascal)
-     *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest
-     * get_relative_wave_height_example
+     *  Returns: Pdyn (in Pascal)
      */
     std::vector<double> get_dynamic_pressure(
         const double rho,                       //!< Water density (in kg/m^3)
@@ -100,13 +90,11 @@ public:
         const double t                   //!< Current time instant (in seconds)
     ) const;
 
-    /**  \brief Computes the wave heights at the points given in the 'output' section of the YAML
+    /**  Computes the wave heights at the points given in the 'output' section of the YAML
      * file.
-     *  \returns Vector of coordinates on the free surface (in the NED frame),
+     *  Returns: Vector of coordinates on the free surface (in the NED frame),
      *           the z coordinate being the wave height (in meters), for each
      *           point in output_mesh
-     *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest
-     * method_example
      */
     ssc::kinematics::PointMatrix get_waves_on_mesh(
         const ssc::kinematics::KinematicsPtr&
@@ -114,13 +102,13 @@ public:
         const double t  //!< Current instant (in seconds)
     ) const;
 
-    /**  \brief Computes the wave heights at the points given in the 'output' section of the YAML
+    /**  Computes the wave heights at the points given in the 'output' section of the YAML
      * file.
-     *  \returns a structure containing vector \a x, vector \a y and
-     *           matrix \a z where
-     *           \li \a x gives the X-variation of the mesh
-     *           \li \a y gives the Y-variation of the mesh
-     *           \li \a z gives the associated free surface elevation in
+     *  Returns: a structure containing vector x, vector y and
+     *           matrix z where
+     *           - x gives the X-variation of the mesh
+     *           - y gives the Y-variation of the mesh
+     *           - z gives the associated free surface elevation in
      *           the NED frame.
      */
     SurfaceElevationGrid get_waves_on_mesh_as_a_grid(
@@ -129,21 +117,19 @@ public:
         const double t  //!< Current instant (in seconds)
     ) const;
 
-    /**  \brief Computes the wave heights on a mesh. Used by get_waves_on_mesh
-     *  \returns Vector of coordinates on the free surface (in the NED frame),
+    /**  Computes the wave heights on a mesh. Used by get_waves_on_mesh
+     *  Returns: Vector of coordinates on the free surface (in the NED frame),
      *           the z coordinate being the wave height (in meters), for each
      *           point in P
-     *  \snippet hydro_models/unit_tests/WaveModelInterfaceTest.cpp WaveModelInterfaceTest
-     * method_example
      */
     ssc::kinematics::PointMatrix get_points_on_free_surface(
         const double t,                              //!< Current instant (in seconds)
         const ssc::kinematics::PointMatrixPtr& Mned  //!< Output mesh in NED frame
     ) const;
 
-    /**  \brief Computes the surface elevation at given points.
-     *  \returns Surface elevations of a list of points at a given instant, in meters.
-     *  \returns zwave - z
+    /**  Computes the surface elevation at given points.
+     *  Returns: Surface elevations of a list of points at a given instant, in meters.
+     *  Returns: zwave - z
      */
     std::vector<double> get_and_check_wave_height(
         const std::vector<double>& x,  //!< x-coordinates of the points, relative to the centre of
@@ -157,22 +143,22 @@ public:
 
     virtual std::vector<FlatDiscreteDirectionalWaveSpectrum>
     get_flat_directional_spectra(const double x, const double y, const double t) const = 0;
-    /**  \brief If the wave output mesh is not defined in NED, use Kinematics to update its x-y
+    /**  If the wave output mesh is not defined in NED, use Kinematics to update its x-y
      * coordinates
      */
 
 private:
-    /**  \brief Surface elevation
-     *  \returns Surface elevations of a list of points at a given instant, in meters.
-     *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+    /**  Surface elevation
+     *  Returns: Surface elevations of a list of points at a given instant, in meters.
+     *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
      * Veritas AS, page 47
-     *  \see "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
+     *  See "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
      * 76
-     *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+     *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
      * Technology Series, page 29
-     *  \see "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
+     *  See "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
      * l'ENSTA, equation IV.20, page 125
-     *  \returns zwave - z
+     *  Returns: zwave - z
      */
     virtual std::vector<double> wave_height(
         const std::vector<double>& x,  //!< x-coordinates of the points, relative to the centre of
@@ -183,8 +169,8 @@ private:
     ) const = 0;
 
     /**
-     *  \brief Orbital velocity
-     *  \returns Velocity of the fluid at given points & instant, in m/s
+     *  Orbital velocity
+     *  Returns: Velocity of the fluid at given points & instant, in m/s
      */
     virtual ssc::kinematics::PointMatrix orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)
@@ -195,23 +181,23 @@ private:
         const std::vector<double>& eta  //!< Wave elevations at (x,y) in the NED frame (in meters)
     ) const = 0;
 
-    /**  \brief Unsteady pressure field induced by undisturbed waves. Used to compute the
+    /**  Unsteady pressure field induced by undisturbed waves. Used to compute the
      * Froude-Krylov forces.
-     *  \details Also called "subsurface pressure" (DNV), "unsteady pressure" (Faltinsen) or
+     *  Also called "subsurface pressure" (DNV), "unsteady pressure" (Faltinsen) or
      * constant pressure contour (Lloyd) The dynamic pressure is in fact one of the terms of
      * Bernoulli's equation, which can be derived from the conservation of energy for a fluid in
      * motion.
-     *           \f[\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}\f]
-     *  \returns Dynamic pressure in Pascal
-     *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+     *           $$\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}$$
+     *  Returns: Dynamic pressure in Pascal
+     *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
      * Veritas AS, page 47
-     *  \see "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
+     *  See "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
      * 76
-     *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+     *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
      * Technology Series, page 16
-     *  \see "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
+     *  See "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
      * l'ENSTA, equation VI.34, page 183
-     *  \see "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
+     *  See "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
      * Series in Marine Technology, page 68
      */
     virtual std::vector<double> dynamic_pressure(

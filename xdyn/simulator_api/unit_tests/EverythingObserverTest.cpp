@@ -33,7 +33,6 @@ std::vector<Res> get_results(const ListOfObservers& observers)
 
 TEST_F(EverythingObserverTest, example)
 {
-    //! [MapObserverTest example]
     const double dt = 1;
     const double tend = 1;
     auto sys =
@@ -43,15 +42,12 @@ TEST_F(EverythingObserverTest, example)
     ssc::solver::Scheduler scheduler(0, tend, dt);
     ssc::solver::quicksolve<ssc::solver::EulerStepper>(sys, scheduler, list_of_observers);
     const auto obs = list_of_observers.get();
-    //! [MapObserverTest example]
-    //! [MapObserverTest expected output]
     ASSERT_EQ(1, obs.size());
     const auto results = get_results(list_of_observers);
     ASSERT_EQ(2, results.size());
     ASSERT_TRUE(
         results.front().extra_observations.find("GM(cube)") !=
         results.front().extra_observations.end());
-    //! [MapObserverTest expected output]
 }
 
 TEST_F(EverythingObserverTest, GM)
@@ -66,8 +62,6 @@ TEST_F(EverythingObserverTest, GM)
     auto list_of_observers = observers();
     ssc::solver::quicksolve<ssc::solver::EulerStepper>(sys, scheduler, list_of_observers);
     const auto obs = list_of_observers.get();
-    //! [MapObserverTest example]
-    //! [MapObserverTest expected output]
     ASSERT_EQ(1, obs.size());
     const auto results = get_results(list_of_observers);
     ASSERT_EQ(2, results.size());

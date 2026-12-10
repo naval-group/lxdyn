@@ -10,10 +10,10 @@
 #include <vector>
 
 namespace xdyn {
-/** \brief Value of $XDYN_ASSETS_PATH, empty when it is unset. */
+/** Value of $XDYN_ASSETS_PATH, empty when it is unset. */
 std::string assets_root_from_environment();
 
-/** \brief --assets-path, else the environment, else the directory holding the first YAML. */
+/** --assets-path, else the environment, else the directory holding the first YAML. */
 std::string assets_root(
     const std::string& from_command_line,
     const std::string& from_environment,
@@ -21,7 +21,7 @@ std::string assets_root(
 
 void set_assets_root(const std::string& root);
 
-/** \brief Joins path to the root. Absolute paths, and everything when no root is set, are returned
+/** Joins path to the root. Absolute paths, and everything when no root is set, are returned
  * unchanged. */
 std::string resolve_asset(const std::string& path);
 }  // namespace xdyn

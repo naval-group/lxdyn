@@ -3,13 +3,8 @@
 #include "ssc/integrate/QuadPack.hpp"
 
 /**
- *  \ingroup integrate
- *  \brief Responsibility
- *  \details
- *  \section ex1 Example
- *  \snippet integrate/unit_tests/src/QuadPackTest.cpp QuadPackTest example
- *  \section ex2 Expected output
- *  \snippet integrate/unit_tests/src/QuadPackTest.cpp QuadPackTest expected output
+ *  Responsibility
+ *
  */
 namespace ssc {
 namespace integrate {

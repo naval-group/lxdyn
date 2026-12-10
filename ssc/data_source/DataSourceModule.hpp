@@ -7,18 +7,12 @@ namespace data_source {
 class DataSource;
 
 /**
- *  \brief Generic API for a module usable by the DataSource.
- *  \details The primary responsibility of any module is to compute its outputs
+ *  Generic API for a module usable by the DataSource.
+ *  The primary responsibility of any module is to compute its outputs
  *  from its inputs (which are given by DataSource). As it does not maintain its
  *  states, all of its methods are const. If you add states to a class deriving
  *  from DataSourceModule, there is no guarantee that the simulation will be
  *  repeatable.
- *  \ingroup data_source
- *  \section ex1 Example
- *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest example
- *  \section ex2 Expected output
- *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest expected
- * output
  */
 class DataSourceModule {
 public:
@@ -26,53 +20,40 @@ public:
     virtual ~DataSourceModule() = default;
 
     /**
-     *  \brief Clones the current module
-     *  \details This method is called by the DataSource when adding a
+     *  Clones the current module
+     *  This method is called by the DataSource when adding a
      *  module so we can have a container with pointers to each module.
-     *  \returns Typically, std::shared_ptr<DataSourceModule>(new DataSourceModule(*this));
-     *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
-     * enclosing_method_example
+     *  Returns: Typically, std::shared_ptr<DataSourceModule>(new DataSourceModule(*this));
      */
     virtual DataSourceModule* clone() const = 0;
     /**
-     *  \brief Clones the module & updates the referenced DataSource
-     *  \returns
-     *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
-     * enclosing_method_example
+     *  Clones the module & updates the referenced DataSource
      */
     virtual DataSourceModule* clone(DataSource* const data_source) const = 0;
 
     /**
-     *  \brief Sets all output signals of the module.
-     *  \details This method is used by the DataSource:
+     *  Sets all output signals of the module.
+     *  This method is used by the DataSource:
      *  - When adding a module (so the DataSource can build the forward/
      *  reverse-dependency chain), in which case the DataSource sets itself
      *  to "read only" mode.
      *  - When querying a value computed by that module
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
-     * enclosing_method_example
      */
     virtual void update() const = 0;
 
     /**
-     *  \brief Returns the *module* name (not the *system* name)
-     *  \details This method is only virtual so that it may be tracked by
+     *  Returns the *module* name (not the *system* name)
+     *  This method is only virtual so that it may be tracked by
      *  mocks but the default implementation should suffice in most cases.
-     *  \returns Name of the module.
-     *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
-     * enclosing_method_example
+     *  Returns: Name of the module.
      */
     virtual std::string get_name() const;
 
     /**
-     *  \brief Populates the emitting DataSource with the module's states
-     *  \details This method is systematically called when adding a module
+     *  Populates the emitting DataSource with the module's states
+     *  This method is systematically called when adding a module
      *  to a DataSource. By default it doesn't do anything (and therefore
      *  only needs to be overriden for "statefull" modules).
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
-     * enclosing_method_example
      */
     virtual void initialize() const;
 

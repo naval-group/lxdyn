@@ -275,7 +275,6 @@ TEST_F(WageningenControlledForceModelTest, Kq_should_throw_if_J_is_outside_bound
 
 TEST_F(WageningenControlledForceModelTest, KT)
 {
-    //! [WageningenControlledForceModelTest KT_example]
     const WageningenControlledForceModel w(
         WageningenControlledForceModel::parse(test_data::read("yaml/wageningen.yml")),
         "",
@@ -306,12 +305,10 @@ TEST_F(WageningenControlledForceModelTest, KT)
     EXPECT_NEAR(0.163443634, w.Kt(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.1), EPS);
     EXPECT_NEAR(0.135394546, w.Kt(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.2), EPS);
     EXPECT_NEAR(0.104372086, w.Kt(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.3), EPS);
-    //! [WageningenControlledForceModelTest KT_example]
 }
 
 TEST_F(WageningenControlledForceModelTest, KQ)
 {
-    //! [WageningenControlledForceModelTest KQ_example]
     const WageningenControlledForceModel w(
         WageningenControlledForceModel::parse(test_data::read("yaml/wageningen.yml")),
         "",
@@ -352,7 +349,6 @@ TEST_F(WageningenControlledForceModelTest, KQ)
     EXPECT_NEAR(0.143676942, 10 * w.Kq(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.1), EPS);
     EXPECT_NEAR(0.125396067, 10 * w.Kq(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.2), EPS);
     EXPECT_NEAR(0.105448718, 10 * w.Kq(Z = 3, AE_A0 = 0.4, P_D = 0.5, J = 0.3), EPS);
-    //! [WageningenControlledForceModelTest KQ_example]
 }
 
 TEST_F(WageningenControlledForceModelTest, can_calculate_advance_speed_without_rotations)

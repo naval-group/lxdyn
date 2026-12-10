@@ -6,13 +6,8 @@
 #include "xdyn/core/StateLayout.hpp"
 
 /**
- *  \brief Stores simulation results (states & instant)
- *  \details This structure will be outputted at each simulation step.
- *  \ingroup simulator
- *  \section ex1 Example
- *  \snippet simulator/unit_tests/ResTest.cpp ResTest example
- *  \section ex2 Expected output
- *  \snippet simulator/unit_tests/ResTest.cpp ResTest expected output
+ *  Stores simulation results (states & instant)
+ *  This structure will be outputted at each simulation step.
  */
 struct Res {
     Res();

@@ -8,7 +8,6 @@ IndexFinderTest::IndexFinderTest() : a(ssc::random_data_generator::DataGenerator
 
 TEST_F(IndexFinderTest, example)
 {
-    //! [IndexFinderTest example]
     std::vector<double> x;
     x.push_back(1);
     x.push_back(1.1);
@@ -49,9 +48,6 @@ TEST_F(IndexFinderTest, example)
     for (size_t i = 0; i < 1000; ++i) {
         ASSERT_THROW(index.compute(a.random<double>().greater_than(40)), IndexFinderException);
     }
-    //! [IndexFinderTest example]
-    //! [IndexFinderTest expected output]
-    //! [IndexFinderTest expected output]
 }
 
 TEST_F(IndexFinderTest, bug_detected_in_LinearInterpolationVariableStep)

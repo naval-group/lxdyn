@@ -8,14 +8,9 @@
 namespace ssc {
 namespace interpolation {
 /**
- *  \brief This class was created to
- *  \details It has the following responsibilities:
+ *  This class was created to
+ *  It has the following responsibilities:
  *  - Resp. 1 ...
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/LinearInterpolationVariableStepTest.cpp
- * LinearInterpolationVariableStepTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/LinearInterpolationVariableStepTest.cpp
  * LinearInterpolationVariableStepTest expected output
  */
 class LinearInterpolationVariableStep : public ConstantStepInterpolator {

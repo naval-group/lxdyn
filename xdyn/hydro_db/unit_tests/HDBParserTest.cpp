@@ -62,11 +62,8 @@ TEST_F(HDBParserTest, can_retrieve_radiation_damping)
 
 TEST_F(HDBParserTest, can_retrieve_initial_values)
 {
-    //! [HDBDataTest example]
     const HDBParser data = HDBParser::from_string(test_data::read("hdb/test_ship.hdb"));
-    //! [HDBDataTest example]
 
-    //! [HDBDataTest expected output]
     const auto M1 = data.get_added_mass(1);
     ASSERT_EQ(6, M1.cols());
     ASSERT_EQ(6, M1.rows());
@@ -86,7 +83,6 @@ TEST_F(HDBParserTest, can_retrieve_initial_values)
     ASSERT_DOUBLE_EQ(2.132689E+05, (double)M2(3, 3));
     ASSERT_DOUBLE_EQ(-2.994200E+02, (double)M2(3, 4));
     ASSERT_DOUBLE_EQ(-3.943479E+04, (double)M2(3, 5));
-    //! [HDBDataTest expected output]
 }
 
 TEST_F(HDBParserTest, can_retrieve_added_mass_at_Tp_0)

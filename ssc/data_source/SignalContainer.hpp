@@ -16,17 +16,12 @@ public:
 };
 
 /**
- * \ingroup data_source
- *  \brief This class was created to store signals of different types using boost::any
- *  \details It has the following responsibilities:
+ *  This class was created to store signals of different types using boost::any
+ *  It has the following responsibilities:
  *  - Store & retrieve signals by name
  *  - Convert a list of signal names (or all of its signals) to a vector of
  *    doubles (for Euler & RK integration)
  *  - Accept a visitor for serialization (eg. to an output file)
- *  \section ex1 Example
- *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest example
- *  \section ex2 Expected output
- *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest expected output
  */
 class SignalContainer {
 public:
@@ -89,28 +84,20 @@ public:
     }
 
     /**
-     *  \brief Retrieves all doubles & vector of doubles in a single vector
-     *  \details Values are returned by signal name. Vectors are stored
+     *  Retrieves all doubles & vector of doubles in a single vector
+     *  Values are returned by signal name. Vectors are stored
      *  contiguously.
-     *  \returns Vector containing all doubles in the SignalContainer.
-     *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
-     * enclosing_method_example
+     *  Returns: Vector containing all doubles in the SignalContainer.
      */
     std::list<double> to_doubles() const;
 
     /**
-     *  \brief Sets all doubles & vector of doubles from list
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
-     * enclosing_method_example
+     *  Sets all doubles & vector of doubles from list
      */
     void from_doubles(std::list<double> l);
 
     /**
-     *  \brief Removes all signals from container
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
-     * clear_example
+     *  Removes all signals from container
      */
     void clear();
 
@@ -126,14 +113,14 @@ public:
     size_t size() const;
 
     /**
-     *  \returns All the signals currently in the SignalContainer
+     *  Returns: All the signals currently in the SignalContainer
      */
     std::vector<std::string> get_all_signal_names() const;
 
 private:
     /**
-     *  \brief Calls select_list_from_type for all scalars.
-     *  \returns List of iterators taken from scalar_convertible_types
+     *  Calls select_list_from_type for all scalars.
+     *  Returns: List of iterators taken from scalar_convertible_types
      */
     template <typename T>
     std::list<ConstSignalIterator>& get_iterator_list(const T&)
@@ -142,8 +129,8 @@ private:
     }
 
     /**
-     *  \brief Calls select_list_from_type for all vectors.
-     *  \returns List of iterators taken from vector_convertible_types
+     *  Calls select_list_from_type for all vectors.
+     *  Returns: List of iterators taken from vector_convertible_types
      */
     template <typename T>
     std::list<ConstSignalIterator>& get_iterator_list(const std::vector<T>& val)

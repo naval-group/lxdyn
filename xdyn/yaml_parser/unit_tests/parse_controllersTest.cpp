@@ -10,7 +10,6 @@ parse_controllersTest::parse_controllersTest()
 
 TEST_F(parse_controllersTest, example)
 {
-    //! [parse_controllersTest example]
     std::vector<YamlController> controllers = parse_controller_yaml(
         test_data::read("yaml/controllers.yml") + test_data::read("yaml/grpc_controller.yml"));
     ASSERT_EQ(3, controllers.size());
@@ -23,5 +22,4 @@ TEST_F(parse_controllersTest, example)
 
     ASSERT_EQ("PID", controllers[1].type);
     ASSERT_EQ(0.5, controllers[1].dt);
-    //! [parse_controllersTest example]
 }

@@ -35,7 +35,6 @@ std::map<std::string, std::vector<double>> get_map(const ListOfObservers& observ
 
 TEST_F(MapObserverTest, example)
 {
-    //! [MapObserverTest example]
     const double dt = 1;
     const double tend = 1;
     auto sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
@@ -44,13 +43,10 @@ TEST_F(MapObserverTest, example)
     auto observers = observe({"x(ball)"});
     ssc::solver::quicksolve<ssc::solver::EulerStepper>(sys, scheduler, observers);
     const auto obs = observers.get();
-    //! [MapObserverTest example]
-    //! [MapObserverTest expected output]
     ASSERT_EQ(1, obs.size());
     const auto m = get_map(observers);
     ASSERT_EQ(1, m.size());
     ASSERT_TRUE(m.find("x(ball)") != m.end());
-    //! [MapObserverTest expected output]
 }
 
 TEST_F(MapObserverTest, GM)

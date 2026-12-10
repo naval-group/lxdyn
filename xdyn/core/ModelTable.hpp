@@ -19,7 +19,7 @@ struct ModelEntry {
     Factory factory;
 };
 
-/** \brief The factory registered under `name`, nullptr when no entry has that name */
+/** The factory registered under `name`, nullptr when no entry has that name */
 template <typename Factory, std::size_t N>
 Factory find_model(const std::array<ModelEntry<Factory>, N>& table, const std::string& name)
 {
@@ -42,7 +42,7 @@ std::vector<std::string> model_names(const std::array<ModelEntry<Factory>, N>& t
     return names;
 }
 
-/** \brief The entry that builds `T` from `T::parse` of its YAML, under `T::model_name()` */
+/** The entry that builds `T` from `T::parse` of its YAML, under `T::model_name()` */
 template <typename Ptr, typename T>
 ModelEntry<Ptr (*)(const std::string&)> parsed_model()
 {
@@ -51,12 +51,12 @@ ModelEntry<Ptr (*)(const std::string&)> parsed_model()
             }};
 }
 
-/** \brief Suggests the closest of `known_names` */
+/** Suggests the closest of `known_names` */
 [[noreturn]] void throw_unknown_model(
     const YamlModel& yaml,
     const std::vector<std::string>& known_names);
 
-/** \brief For names with no YAML line of their own; `kind` is e.g. "output format" */
+/** For names with no YAML line of their own; `kind` is e.g. "output format" */
 [[noreturn]] void throw_unknown_name(
     const std::string& kind,
     const std::string& name,

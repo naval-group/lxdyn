@@ -8,14 +8,8 @@
 namespace ssc {
 namespace interpolation {
 /**
- *  \ingroup interpolation
- *  \brief Responsibility
- *  \details
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/VariableStepInterpolationTest.cpp
- * VariableStepInterpolationTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/VariableStepInterpolationTest.cpp
+ *  Responsibility
+ *
  * VariableStepInterpolationTest expected output
  */
 

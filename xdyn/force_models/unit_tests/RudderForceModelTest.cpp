@@ -50,16 +50,12 @@ EnvironmentAndFrames RudderForceModelTest::get_env()
 
 TEST_F(RudderForceModelTest, angle_of_attack)
 {
-    //! [RudderForceModelTest get_alpha_example]
     RudderForceModel::RudderModel riw(
         a.random<RudderForceModel::Input>(),
         a.random<double>(),
         a.random<double>());
-    //! [RudderForceModelTest get_alpha_example]
-    //! [RudderForceModelTest get_alpha_example output]
     ASSERT_DOUBLE_EQ(-1, riw.get_angle_of_attack(1, 2));
     ASSERT_DOUBLE_EQ(1, riw.get_angle_of_attack(2, 1));
-    //! [RudderForceModelTest get_alpha_example output]
 }
 
 TEST_F(RudderForceModelTest, get_Cd)

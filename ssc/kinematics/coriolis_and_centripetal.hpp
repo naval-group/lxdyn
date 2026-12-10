@@ -12,8 +12,8 @@ namespace kinematics {
 class Point;
 
 /**
-  *  \brief Computes the Coriolis & centripetal forces.
-  *  \details These are the forces due to the fact that the equation of Newton's
+  *  Computes the Coriolis & centripetal forces.
+  *  These are the forces due to the fact that the equation of Newton's
   *  second law of motion is written in a non-Gallilean frame: hence its speed
   *  must be taken into account. The inertia matrix provided is the
   *  rigid body inertia. It should, in general, not be the added mass matrix or
@@ -26,9 +26,7 @@ class Point;
                 Thor I. Fossen, Hydrodynamic Forces And Moments equation (2.125)
                 chapter 2.4.1 page 36 C_A(\nu)
   *
-  *  \returns Coriolis wrench (force + torque)
-  *  \snippet kinematics/unit_tests/src/coriolis_and_centripetalTest.cpp
-  coriolis_and_centripetalTest coriolis_and_centripetal_example
+  *  Returns: Coriolis wrench (force + torque)
   */
 Wrench coriolis_and_centripetal(
     const Point& P,            //!< Point & frame of expression of the resulting Coriolis wrench

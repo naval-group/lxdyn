@@ -61,8 +61,6 @@ TEST_F(HydrostaticForceModelTest, example)
     const double t = a.random<double>();
     body->update_intersection_with_free_surface(env, t);
     const ssc::kinematics::Wrench Fhs = F(body->get_states(), t, env);
-    //! [HydrostaticModuleTest example]
-    //! [HydrostaticModuleTest expected output]
     const double dz = 2. / 3;
     const double dS = 4;
 
@@ -75,7 +73,7 @@ TEST_F(HydrostaticForceModelTest, example)
 }
 
 /**
- * \note Test of a fully immersed rectangle plane with points [P1,P2,P3,P4]
+ * Note: Test of a fully immersed rectangle plane with points [P1,P2,P3,P4]
  * P1 = [-2,+4,+6]
  * P2 = [-2,-4,+6]
  * P3 = [+2,+4,+4]
@@ -84,13 +82,13 @@ TEST_F(HydrostaticForceModelTest, example)
  * T1 = [P1,P2,P3]
  * T2 = [P3,P2,P4]
  *
- * The triangles have the same area: \f$8\sqrt(5)\f$
+ * The triangles have the same area: $8\sqrt(5)$
  *
  * The triangles have the same unit normal:
- * \f$[\sin(\atan(0.5)),0,\cos(\atan(0.5))]\f$
+ * $[\sin(\atan(0.5)),0,\cos(\atan(0.5))]$
  *
  * The immersed volume is 200m3, the norm of the resulting effort should be
- * \f$200*\rho*g\f$.
+ * $200*\rho*g$.
  *
  * The resulting force evaluated at the origin point O in the global frame (NED)
  * should have no component along axis Y

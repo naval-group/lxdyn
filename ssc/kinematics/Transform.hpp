@@ -10,13 +10,8 @@
 namespace ssc {
 namespace kinematics {
 /**
- *  \brief Can express positions, speeds & wrenches in a different frame of reference.
- *  \details
- *  \ingroup kinematics
- *  \section ex1 Example
- *  \snippet kinematics/unit_tests/src/TransformTest.cpp TransformTest example
- *  \section ex2 Expected output
- *  \snippet kinematics/unit_tests/src/TransformTest.cpp TransformTest expected output
+ *  Can express positions, speeds & wrenches in a different frame of reference.
+ *
  */
 class Transform {
 public:
@@ -42,11 +37,10 @@ public:
     Point get_point() const;
     RotationMatrix get_rot() const;
     /**
-     *  \brief Swaps the "to" and "from" frames
-     *  \details This quickfix is done because we need to distinguish
+     *  Swaps the "to" and "from" frames
+     *  This quickfix is done because we need to distinguish
      *  between reference frame change (same object expressed in a different
      *  frame) and transform (or mover) (different object in same reference frame)
-     *  \snippet kinematics/unit_tests/src/TransformTest.cpp TransformTest swap_example
      */
     void swap();
 

@@ -158,7 +158,6 @@ double record_sine(
 
 TEST_F(RadiationDampingForceModelTest, example)
 {
-    //! [RadiationDampingForceModelTest example]
     const auto yaml = get_yaml_data(false);
     RadiationDampingForceModel::Input input;
     input.parser = get_hdb_data(yaml);
@@ -169,8 +168,6 @@ TEST_F(RadiationDampingForceModelTest, example)
     ASSERT_EQ("radiation damping", F.model_name());
     BodyStates states(100);
     states.name = body_name;
-    //! [RadiationDampingForceModelTest example]
-    //! [RadiationDampingForceModelTest expected output]
     const double T = 10.0;
     record_sine(states, 0, T, 10, 100);
     const auto K = test_data::analytical_K;
@@ -189,7 +186,6 @@ TEST_F(RadiationDampingForceModelTest, example)
     ASSERT_SMALL_RELATIVE_ERROR(Fexpected, Frad.K(), EPS);
     ASSERT_SMALL_RELATIVE_ERROR(Fexpected, Frad.M(), EPS);
     ASSERT_SMALL_RELATIVE_ERROR(Fexpected, Frad.N(), EPS);
-    //! [RadiationDampingForceModelTest expected output]
 }
 
 TEST_F(RadiationDampingForceModelTest, results_are_zero_for_constant_velocity)

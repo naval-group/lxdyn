@@ -4,18 +4,12 @@
 
 #include "xdyn/wave_models/SurfaceElevationInterface.hpp"
 
-/** \brief Flat sea surface.
- *  \details The relative height is zwave-z, so a negative
+/** Flat sea surface.
+ *  The relative height is zwave-z, so a negative
  *           value implies the point is above the water and a
  *           positive value implies it's underneath. This convention
  *           was chosen because it should simplify the computation of the
  *           hydrostatic forces (no sign change).
- *  \addtogroup hydro_models
- *  \ingroup hydro_models
- *  \section ex1 Example
- *  \snippet hydro_models/unit_tests/DefaultWaveModelTest.cpp DefaultWaveModelTest example
- *  \section ex2 Expected output
- *  \snippet hydro_models/unit_tests/DefaultWaveModelTest.cpp DefaultWaveModelTest expected output
  */
 class DefaultSurfaceElevation : public SurfaceElevationInterface {
 public:
@@ -28,10 +22,8 @@ public:
 private:
     DefaultSurfaceElevation();  // Disabled
 
-    /**  \brief Flat sea surface model.
-     *  \returns zwave;
-     *  \snippet hydro_models/unit_tests/DefaultWaveModelTest.cpp DefaultWaveModelTest
-     * wave_height_example
+    /**  Flat sea surface model.
+     *  Returns: zwave;
      */
     std::vector<double> wave_height(
         const std::vector<double>& x,  //!< x-coordinates of the points, relative to the centre of
@@ -42,8 +34,8 @@ private:
     ) const override;
 
     /**
-     *  \brief Orbital velocity
-     *  \returns Velocity of the fluid at given points & instant, in m/s
+     *  Orbital velocity
+     *  Returns: Velocity of the fluid at given points & instant, in m/s
      */
     ssc::kinematics::PointMatrix orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)

@@ -7,7 +7,7 @@
 
 #include "xdyn/core/Sim.hpp"
 /**
- * @brief Constant step controller.
+ * Constant step controller.
  *
  */
 class Controller : public ssc::solver::DiscreteSystem {
@@ -15,7 +15,7 @@ public:
     Controller(const double date_of_first_call, const double dt, const std::string& name);
 
     /**
-     * @brief Get the list of all outputs (commands) computed by the controller.
+     * Get the list of all outputs (commands) computed by the controller.
      *
      */
     virtual std::vector<std::string> get_command_names() const = 0;
@@ -24,12 +24,12 @@ public:
 
 protected:
     /**
-     * @brief Sets a controller output value in the datasource
+     * Sets a controller output value in the datasource
      *
      * This method will be called for each controller output by the "update_discrete_states" method.
-     * @param system The continuous system in which the discrete states will be updated.
-     * @param command_name The name of the datasource command that should be updated.
-     * @param command_value The value of the datasource command that should replace the previous
+     * system: The continuous system in which the discrete states will be updated.
+     * command_name: The name of the datasource command that should be updated.
+     * command_value: The value of the datasource command that should replace the previous
      * one.
      */
     void set_discrete_state(
@@ -37,13 +37,13 @@ protected:
         const std::string& command_name,
         const double command_value);
 
-    /** \brief Gets the value of the controller setpoint input used by `compute_command` from the
+    /** Gets the value of the controller setpoint input used by `compute_command` from the
      * datasource
      */
     double get_setpoint(const ssc::solver::ContinuousSystem& sys, const std::string& setpoint_name)
         const;
 
-    /** \brief Gets the value of the system state used by the controller to compute its input
+    /** Gets the value of the system state used by the controller to compute its input
      */
     double get_system_output(
         const ssc::solver::ContinuousSystem& sys,
@@ -51,11 +51,11 @@ protected:
 
 private:
     /**
-     * @brief Updates the controller output value in the datasource
+     * Updates the controller output value in the datasource
      *
      * This method will be called by the "ssc::solver::DiscreteSystem::callback" method.
-     * @param time Current simulation time (in seconds).
-     * @param system The continuous system. Used to retrieve the continuous states.
+     * time: Current simulation time (in seconds).
+     * system: The continuous system. Used to retrieve the continuous states.
      */
     void update_discrete_states(const double time, ssc::solver::ContinuousSystem& system) override =
         0;

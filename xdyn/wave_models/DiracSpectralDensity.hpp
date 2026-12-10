@@ -3,38 +3,26 @@
 #include "xdyn/wave_models/WaveSpectralDensity.hpp"
 
 /**
- *  \brief Only one harmonic (cosine wave)
- *  \details
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
- * example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
- * expected output
+ *  Only one harmonic (cosine wave)
  */
 class DiracSpectralDensity : public WaveSpectralDensity {
 public:
     DiracSpectralDensity(
         const double
-            omega0,  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the significant wave height
+            omega0,      //!< Angular frequency ($2\pi f$) in rad/s of the significant wave height
         const double Hs  //!< Significant wave height (in meters)
     );
 
     /**
-     *  \brief Computes the amplitude of the power spectrum at a given angular frequency
-     *  \returns Amplitude of the power spectrum (in m^2 s)
-     *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
-     * get_example
+     *  Computes the amplitude of the power spectrum at a given angular frequency
+     *  Returns: Amplitude of the power spectrum (in m^2 s)
      */
-    double operator()(const double omega  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the
+    double operator()(const double omega  //!< Angular frequency ($2\pi f$) in rad/s of the
                                           //!< significant wave height
     ) const override;
 
     /**
-     *  \brief A vector containing only omega0 (in rad/s)
-     *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
-     * get_omega0_example
+     *  A vector containing only omega0 (in rad/s)
      */
     std::vector<double> get_angular_frequencies(
         const double omega_min,

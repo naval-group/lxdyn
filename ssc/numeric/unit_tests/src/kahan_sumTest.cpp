@@ -11,14 +11,10 @@ kahan_sumTest::kahan_sumTest() : a(ssc::random_data_generator::DataGenerator(542
 
 TEST_F(kahan_sumTest, example)
 {
-    //! [kahan_sumTest example]
     std::vector<int> v;
     for (int i = 1; i <= 14; ++i)
         v.push_back(i);
-    //! [kahan_sumTest example]
-    //! [kahan_sumTest expected output]
     ASSERT_EQ(105, kahan(v));
-    //! [kahan_sumTest expected output]
 }
 
 TEST_F(kahan_sumTest, example_from_wikipedia)

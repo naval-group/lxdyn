@@ -14,7 +14,6 @@ Cos2sDirectionalSpreadingTest::Cos2sDirectionalSpreadingTest()
 
 TEST_F(Cos2sDirectionalSpreadingTest, example)
 {
-    //! [Cos2sDirectionalSpreadingTest example]
     // Generated with Maple:
     // G:=(theta0,theta,s)->2^(2*s-1)/Pi*GAMMA(s+1)^2/GAMMA(2*s+1)*cos((theta-theta0)/2)^(2*s);
     // G(Pi/4, Pi/3, 3);
@@ -27,14 +26,11 @@ TEST_F(Cos2sDirectionalSpreadingTest, example)
     const Cos2sDirectionalSpreading G3(PI / 4., 5);
     const Cos2sDirectionalSpreading G4(PI / 5., 1);
     const Cos2sDirectionalSpreading G5(PI / 5., 2);
-    //! [Cos2sDirectionalSpreadingTest example]
-    //! [Cos2sDirectionalSpreadingTest expected output]
     ASSERT_DOUBLE_EQ(8 * pow(cos(PI / 24.), 6) / (5. * PI), G1(PI / 3.));
     ASSERT_DOUBLE_EQ(64 * pow(cos(PI / 24.), 8) / (35. * PI), G2(PI / 3.));
     ASSERT_DOUBLE_EQ(128 * pow(cos(PI / 24.), 10) / (63. * PI), G3(PI / 3.));
     ASSERT_DOUBLE_EQ(pow(cos(PI / 60.), 2) / (PI), G4(PI / 6.));
     ASSERT_DOUBLE_EQ(4 * pow(cos(PI / 60.), 4) / (3. * PI), G5(PI / 6.));
-    //! [Cos2sDirectionalSpreadingTest expected output]
 }
 
 TEST_F(Cos2sDirectionalSpreadingTest, should_throw_if_s_is_negative)

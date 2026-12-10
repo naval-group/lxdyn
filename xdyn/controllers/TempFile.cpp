@@ -3,9 +3,9 @@
 #include <cstdlib>
 
 /**
- * @brief Generate a temporary file and return its name
+ * Generate a temporary file and return its name
  *
- * @return Name of the generated temporary file.
+ * Returns: Name of the generated temporary file.
  */
 std::string get_temp_filename();
 std::string get_temp_filename()

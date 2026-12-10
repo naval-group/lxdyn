@@ -19,7 +19,6 @@ inline void remove_file_if_it_exists(const std::string& name)
 
 TEST_F(CSVFileReaderTest, example)
 {
-    //! [CSVFileReaderTest example]
     const std::string filename("data_for_CSVFileReaderTest");
     remove_file_if_it_exists(filename);
     std::ofstream file(filename.c_str());
@@ -30,8 +29,6 @@ TEST_F(CSVFileReaderTest, example)
     ASSERT_THROW(CSVFileReader(filename.c_str(), invalid_nb_of_columns), CSVFileReaderException);
     CSVFileReader validator(filename.c_str(), 3);
     // remove_file_if_it_exists(filename);
-    //! [CSVFileReaderTest example]
-    //! [CSVFileReaderTest expected output]
     std::vector<double> current_line;
     ASSERT_TRUE(validator.has_more_data());
     current_line = validator.get_line();
@@ -53,7 +50,6 @@ TEST_F(CSVFileReaderTest, example)
     ASSERT_EQ(9, current_line.at(2));
     ASSERT_FALSE(validator.has_more_data());
     ASSERT_THROW(validator.get_line(), CSVFileReaderException);
-    //! [CSVFileReaderTest expected output]
 }
 
 TEST_F(CSVFileReaderTest, example_without_opening_file)

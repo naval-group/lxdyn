@@ -9,7 +9,6 @@ TwoDimensionalInterpolationVariableStepTest::TwoDimensionalInterpolationVariable
 
 TEST_F(TwoDimensionalInterpolationVariableStepTest, example)
 {
-    //! [TwoDimensionalSplinesTest example]
     std::vector<std::vector<double>> M;
     std::vector<double> v;
     v.push_back(883);

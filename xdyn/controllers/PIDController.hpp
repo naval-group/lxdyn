@@ -39,20 +39,20 @@ public:
 
 private:
     /**
-     * @brief Updates the controller output value in the datasource
+     * Updates the controller output value in the datasource
      *
      * This method will be called by the "ssc::solver::DiscreteSystem::callback" method.
-     * @param time Current simulation time (in seconds).
-     * @param system The continuous system. Used to retrieve the continuous states.
+     * time: Current simulation time (in seconds).
+     * system: The continuous system. Used to retrieve the continuous states.
      */
     void update_discrete_states(const double time, ssc::solver::ContinuousSystem& system) override;
 
-    /** \brief Gets the value of the controller measured input used by `compute_command` from the
+    /** Gets the value of the controller measured input used by `compute_command` from the
      * system states
      */
     double get_measured_value(const ssc::solver::ContinuousSystem& sys) const;
 
-    /** \brief Computes the command value from the input data
+    /** Computes the command value from the input data
      */
     double compute_command(const double setpoint, const double measured_value, const double t);
 

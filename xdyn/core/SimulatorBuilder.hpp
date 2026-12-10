@@ -13,14 +13,9 @@
 class BodyBuilder;
 using MeshMap = std::map<std::string, VectorOfVectorOfPoints>;
 
-/*  \brief Builds a Sim object which can be used with quicksolve
- *  \details This class is used to configure the Sim object for simulation.
+/*  Builds a Sim object which can be used with quicksolve
+ *  This class is used to configure the Sim object for simulation.
  *           Models are built by the make_force_model and add_environment_model it is given.
- *  \ingroup simulator
- *  \section ex1 Example
- *  \snippet simulator/unit_tests/SimulatorBuilderTest.cpp SimulatorBuilderTest example
- *  \section ex2 Expected output
- *  \snippet simulator/unit_tests/SimulatorBuilderTest.cpp SimulatorBuilderTest expected output
  */
 class SimulatorBuilder {
 public:
@@ -34,18 +29,16 @@ public:
         const double t0 = 0.0,
         const ssc::data_source::DataSource& command_listener = ssc::data_source::DataSource());
 
-    /**  \brief Builds a Sim object using the supplied mesh map (one mesh per body)
-     *  \details This function is mainly used in the integration tests.
-     *  \snippet simulator/unit_tests/SimulatorBuilderTest.cpp SimulatorBuilderTest build_example
+    /**  Builds a Sim object using the supplied mesh map (one mesh per body)
+     *  This function is mainly used in the integration tests.
      */
     Sim build(
         const MeshMap& input_meshes  //!< Map containing a mesh for each body
     ) const;
 
-    /**  \brief Builds a Sim object reading the meshes from files
-     *  \details Reads the STL data from an STL file & call the version of
+    /**  Builds a Sim object reading the meshes from files
+     *  Reads the STL data from an STL file & call the version of
      *           the build method that accepts a MeshMap as input.
-     *  \snippet simulator/unit_tests/SimulatorBuilderTest.cpp SimulatorBuilderTest build_example
      */
     Sim build() const;
 
@@ -59,8 +52,8 @@ public:
     YamlSimulatorInput get_parsed_yaml() const;
     MeshMap make_mesh_map() const;
 
-    /**  \brief Create a Kinematics object with transforms from NED to each body
-     *  \returns KinematicsPtr containing the initial transforms
+    /**  Create a Kinematics object with transforms from NED to each body
+     *  Returns: KinematicsPtr containing the initial transforms
      */
     void add_initial_transforms(
         const std::vector<BodyPtr>& bodies,  //!< Bodies containing the initial coordinates

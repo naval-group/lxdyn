@@ -42,7 +42,7 @@ struct ParserState {
 };
 
 /**
- * \brief reads a vertex from a line
+ * reads a vertex from a line
  */
 EPoint read_vertex(char* line, ParserState& state)
 {
@@ -75,7 +75,7 @@ void read_normal(char* line, Eigen::Vector3d& vertices, ParserState& state)
 }
 
 /**
- * \brief reads the ASCII file from a char input stream
+ * reads the ASCII file from a char input stream
  */
 VectorOfVectorOfPoints read_ascii_stl(
     std::istream& input_stream,  //!<

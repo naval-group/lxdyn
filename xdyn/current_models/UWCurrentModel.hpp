@@ -16,7 +16,7 @@ using UWCurrentModelPtr = std::shared_ptr<UWCurrentModel>;
 class UWCurrentModel {
 public:
     virtual ~UWCurrentModel() = default;
-    /**  \param wave_height z of the free surface above the queried point, in NED (so positive down)
+    /**  wave_height: z of the free surface above the queried point, in NED (so positive down)
      */
     virtual Eigen::Vector3d get_UWCurrent(
         const Eigen::Vector3d& position,

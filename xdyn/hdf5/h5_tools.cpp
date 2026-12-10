@@ -6,7 +6,7 @@
 
 std::string H5_Tools::ensureStringStartsAndEndsWithAPattern(
     const std::string& str,   //!< String to check
-    const std::string& delim  //!< Pattern to place at the beginning and the end of the \a str
+    const std::string& delim  //!< Pattern to place at the beginning and the end of the str
 )
 {
     std::string res(str);
@@ -24,7 +24,7 @@ std::string H5_Tools::ensureStringStartsAndEndsWithAPattern(
 
 std::string H5_Tools::ensureStringStartsWithAPattern(
     const std::string& str,   //!< String to check
-    const std::string& delim  //!< Pattern to place at the beginning of the \a str
+    const std::string& delim  //!< Pattern to place at the beginning of the str
 )
 {
     std::string res(str);

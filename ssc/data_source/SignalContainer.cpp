@@ -88,10 +88,8 @@ std::vector<std::string> SignalContainer::get_all_signal_names() const
 }
 
 /**
- *  \brief Get the number of signals.
- *  \returns Number of signals in container.
- *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
- * SignalContainer::size_example
+ *  Get the number of signals.
+ *  Returns: Number of signals in container.
  */
 size_t SignalContainer::size() const
 {

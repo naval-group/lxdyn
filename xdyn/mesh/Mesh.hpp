@@ -8,8 +8,7 @@
 #include "xdyn/mesh/GeometricTypes3d.hpp"
 
 /**
- * \brief Contains a triangular mesh
- * \ingroup mesh
+ * Contains a triangular mesh
  */
 class Mesh {
     Mesh();
@@ -27,22 +26,22 @@ public:
                                     //!< facet and their running direction of each edge
     );
 
-    /** \brief Reset the dynamic data related to the mesh intersection with free surface */
+    /** Reset the dynamic data related to the mesh intersection with free surface */
     void reset_dynamic_data();
 
-    /** \brief add an edge
-     * \return the edge index
+    /** add an edge
+     * Returns: the edge index
      */
     size_t add_edge(const size_t first_vertex_index, const size_t last_vertex_index);
 
-    /** \brief add an vertex
-     * \return the vertex index
+    /** add an vertex
+     * Returns: the vertex index
      */
     size_t add_vertex(const EPoint& vertex_coords);
 
     /**
-     * \brief create a new facet dynamically
-     * \return the facet index in facets vector
+     * create a new facet dynamically
+     * Returns: the facet index in facets vector
      */
     size_t create_facet_from_edges(
         const std::vector<size_t>&
@@ -52,8 +51,8 @@ public:
     );
 
     /**
-     * \brief make an oriented edge
-     * \details an oriented edge is composed of an edge_index and a boolean indicating if the order
+     * make an oriented edge
+     * an oriented edge is composed of an edge_index and a boolean indicating if the order
      * of vertices must be reversed To avoid ctors/dtors, this is encoded in a single int, index
      * being left shifted, and direction encoded on low bit
      */
@@ -62,12 +61,12 @@ public:
     static bool get_oriented_edge_direction(size_t oriented_edge);
 
     /**
-     * \brief return the index of first vertex of an oriented edge
+     * return the index of first vertex of an oriented edge
      */
     size_t first_vertex_of_oriented_edge(size_t oriented_edge) const;
 
     /**
-     * \brief return the index of second vertex of an oriented edge
+     * return the index of second vertex of an oriented edge
      */
     size_t second_vertex_of_oriented_edge(size_t oriented_edge) const;
 

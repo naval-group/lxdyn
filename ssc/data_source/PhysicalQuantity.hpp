@@ -4,14 +4,10 @@
 #include <vector>
 
 /**
- *  \brief This class was created to store the international standard's value of a physical
+ *  This class was created to store the international standard's value of a physical
  * quantity.
- *  \details It has the following responsibility:
+ *  It has the following responsibility:
  *  - Store & retrieve the USI value of a quantity (eg. seconds for Time, meters for Length, etc.)
- *  \section ex1 Example
- *  \snippet physical_types/unit_tests/src/LengthTest.cpp LengthTest example
- *  \section ex2 Expected output
- *  \snippet physical_types/unit_tests/src/LengthTest.cpp LengthTest expected output
  */
 
 namespace ssc {

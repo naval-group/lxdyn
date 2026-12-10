@@ -52,10 +52,9 @@ WebsocketURLElements::WebsocketURLElements(const std::string& url) : port()
 }
 
 /**
- * \brief Create a YamlOutput instance from a websocket URL
- * \param url String representing the URL
- * \return YamlOutput
- * \note Use Boost Regex to parse URL
+ * Create a YamlOutput instance from a websocket URL
+ * Returns: YamlOutput
+ * Note: Use Boost Regex to parse URL
  *
  * If we want to parse more complex URL, like this one
  * "https://John:Dow@github.com:80/corporateshark/LUrlParser/?&query=ssl#q=frag";
@@ -63,9 +62,7 @@ WebsocketURLElements::WebsocketURLElements(const std::string& url) : port()
  * we may want to use something like LUrlParser
  * https://github.com/corporateshark/LUrlParser
  * http://130.66.124.6/svn/tools/ThirdParty/LUrlParser
- * \code
  *
- * \endcode
  */
 YamlOutput build_YamlOutput_from_WS_URL(const std::string& url)
 {
