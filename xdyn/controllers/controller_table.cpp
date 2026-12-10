@@ -13,12 +13,19 @@
 namespace {
 std::shared_ptr<Controller> pid(const double tstart, const YamlController& yaml, Sim&)
 {
-    return std::make_shared<PIDController>(tstart, yaml.dt, yaml.name, yaml.rest_of_the_yaml);
+    return std::make_shared<PIDController>(
+        tstart,
+        yaml.dt,
+        yaml.name,
+        PIDController::parse(yaml.rest_of_the_yaml));
 }
 
 std::shared_ptr<Controller> csv(const double tstart, const YamlController& yaml, Sim&)
 {
-    return std::make_shared<CSVController>(tstart, yaml.name, yaml.rest_of_the_yaml);
+    return std::make_shared<CSVController>(
+        tstart,
+        yaml.name,
+        CSVController::parse(yaml.rest_of_the_yaml));
 }
 
 const auto& table()

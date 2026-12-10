@@ -18,13 +18,13 @@ constexpr int NB_COEFF_KQ = 47;
  */
 class WageningenControlledForceModel : public AbstractWageningen {
 public:
-    struct Yaml : public AbstractWageningen::Yaml {
+    struct Input : public AbstractWageningen::Input {
         size_t number_of_blades{};
         double blade_area_ratio{};
     };
 
     WageningenControlledForceModel(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     double get_Kt(const std::map<std::string, double>& commands, const double J) const override;
@@ -32,7 +32,7 @@ public:
     double Kt(const size_t Z, const double AE_A0, const double P_D, const double J) const;
     double Kq(const size_t Z, const double AE_A0, const double P_D, const double J) const;
     static std::string model_name();
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
 
 private:
     WageningenControlledForceModel();

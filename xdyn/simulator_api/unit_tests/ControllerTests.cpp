@@ -29,8 +29,9 @@ TEST_F(PIDControllerTest, update_command_in_ds_example)
         tstart,
         dt,
         a.random<std::string>(),
-        pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
-            "state weights:\n    x: 1\n    y: -1\n");
+        PIDController::parse(
+            pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
+            "state weights:\n    x: 1\n    y: -1\n"));
 
     const double rpm_co = 5;
     const double x = 2 * rpm_co;
@@ -64,8 +65,9 @@ TEST_F(PIDControllerTest, can_compute_PID_commands)
         tstart,
         dt,
         a.random<std::string>(),
-        pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
-            "state weights:\n    x: 1\n    y: -1\n");
+        PIDController::parse(
+            pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
+            "state weights:\n    x: 1\n    y: -1\n"));
 
     Sim sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
 
@@ -132,8 +134,9 @@ TEST_F(PIDControllerTest, can_compute_PID_commands_several_times_at_first_time_s
         tstart,
         dt,
         a.random<std::string>(),
-        pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
-            "state weights:\n    x: 1\n    y: -1\n");
+        PIDController::parse(
+            pid_specific_yaml(Kp, Ki, Kd, "rpm_co", "propeller(rpm)") +
+            "state weights:\n    x: 1\n    y: -1\n"));
 
     Sim sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
 
@@ -176,7 +179,9 @@ TEST_F(PIDControllerTest, can_use_euler_angles_in_states)
         tstart,
         dt,
         a.random<std::string>(),
-        pid_specific_yaml(Kp, Ki, Kd, "psi", "propeller(psi_co)") + "state weights:\n    psi: 1\n");
+        PIDController::parse(
+            pid_specific_yaml(Kp, Ki, Kd, "psi", "propeller(psi_co)") +
+            "state weights:\n    psi: 1\n"));
 
     Sim sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
 
@@ -215,7 +220,7 @@ TEST_F(CSVControllerTest, can_read_data_from_csv)
         yaml,
         "shift time column to match tstart: true",
         "shift time column to match tstart: false");
-    CSVController controller(0, a.random<std::string>(), yaml);
+    CSVController controller(0, a.random<std::string>(), CSVController::parse(yaml));
     const double tstart = 0.1;
     const double dt = 0.5;
     ssc::solver::Scheduler scheduler(tstart, 2, dt);
@@ -236,7 +241,7 @@ TEST_F(CSVControllerTest, can_read_data_from_csv)
 TEST_F(CSVControllerTest, can_read_data_from_csv_with_time_shift)
 {
     const std::string yaml = test_yaml();
-    CSVController controller(0, a.random<std::string>(), yaml);
+    CSVController controller(0, a.random<std::string>(), CSVController::parse(yaml));
     const double tstart = 0.1;
     const double dt = 0.5;
     ssc::solver::Scheduler scheduler(tstart, 2, dt);

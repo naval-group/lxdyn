@@ -18,11 +18,11 @@ class Body;
  */
 class GMForceModel : public ImmersedSurfaceForceModel {
 public:
-    struct Yaml : public YamlModel {
+    struct Input : public YamlModel {
         std::string name_of_hydrostatic_force_model;
         double roll_step{0};
     };
-    GMForceModel(const Yaml& data, const std::string& body_name, const EnvironmentAndFrames& env);
+    GMForceModel(const Input& data, const std::string& body_name, const EnvironmentAndFrames& env);
     std::function<
         DF(const FacetIterator&,
            const size_t,
@@ -35,7 +35,7 @@ public:
         const EnvironmentAndFrames& env,
         const BodyStates& states,
         const double t) const override;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     Wrench get_force(
         const BodyStates& states,
         const double t,

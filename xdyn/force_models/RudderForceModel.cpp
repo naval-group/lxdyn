@@ -23,7 +23,7 @@ std::string RudderForceModel::model_name()
 }
 
 RudderForceModel::RudderModel::RudderModel(
-    const Yaml& parameters_,
+    const Input& parameters_,
     const double rho_,
     const double nu_)
     : Ar(parameters_.Ar)
@@ -188,7 +188,7 @@ RudderForceModel::InOutWake<double> RudderForceModel::RudderModel::get_Ar(
 }
 
 RudderForceModel::RudderForceModel(
-    const Yaml& input_,
+    const Input& input_,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(
@@ -312,11 +312,11 @@ Wrench RudderForceModel::get_force(
     return rudderAndPropeller_wrench_body_frame_at_P;
 }
 
-RudderForceModel::Yaml RudderForceModel::parse(const std::string& yaml)
+RudderForceModel::Input RudderForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
-    static_cast<WageningenControlledForceModel::Yaml&>(ret) =
+    Input ret;
+    static_cast<WageningenControlledForceModel::Input&>(ret) =
         WageningenControlledForceModel::parse(yaml);
 
     xdyn::yaml_parser::parse_uv(node["rudder area"], ret.Ar);

@@ -47,8 +47,8 @@ TEST(build_controllers, builds_the_pid_controllers_the_yaml_declares)
         parse_command_yaml(commands),
         sim);
     ASSERT_EQ(2, controllers.size());
-    ASSERT_EQ("propeller(rpm)", ((PIDController*)controllers.at(0).get())->yaml.command_name);
-    ASSERT_EQ("controller(psi)", ((PIDController*)controllers.at(1).get())->yaml.command_name);
+    ASSERT_EQ("propeller(rpm)", ((PIDController*)controllers.at(0).get())->input.command_name);
+    ASSERT_EQ("controller(psi)", ((PIDController*)controllers.at(1).get())->input.command_name);
     //! [build_controllers_example]
 }
 

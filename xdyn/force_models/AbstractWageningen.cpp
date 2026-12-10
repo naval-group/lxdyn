@@ -15,10 +15,10 @@
 #include "xdyn/yaml_parser/yaml_compat.h"
 #define PI M_PI
 
-AbstractWageningen::Yaml AbstractWageningen::parse(const std::string& yaml)
+AbstractWageningen::Input AbstractWageningen::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
+    Input ret;
     std::string rot;
     node["rotation"] >> rot;
     ret.rotating_clockwise = (rot == "clockwise");
@@ -77,7 +77,7 @@ double AbstractWageningen::get_wake_factor(const BodyStates&) const
 }
 
 AbstractWageningen::AbstractWageningen(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(input.name, {"rpm"}, input.position_of_propeller_frame, body_name_, env)

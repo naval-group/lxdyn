@@ -22,7 +22,7 @@ std::string ResistanceCurveForceModel::model_name()
 
 class ResistanceCurveForceModel::Impl {
 public:
-    explicit Impl(const Yaml& data)
+    explicit Impl(const Input& data)
         : S(data.Va, data.R, /*allow queries outside bounds*/ true)
         , vmin(data.Va.front())
         , vmax(data.Va.back())
@@ -48,7 +48,7 @@ private:
 };
 
 ResistanceCurveForceModel::ResistanceCurveForceModel(
-    const Yaml& data,
+    const Input& data,
     const std::string& body_name,
     const EnvironmentAndFrames& env)
     : ForceModel(model_name(), {}, body_name, env), pimpl(new Impl(data))
@@ -57,10 +57,10 @@ ResistanceCurveForceModel::ResistanceCurveForceModel(
 
 ResistanceCurveForceModel::~ResistanceCurveForceModel() = default;
 
-ResistanceCurveForceModel::Yaml ResistanceCurveForceModel::parse(const std::string& yaml)
+ResistanceCurveForceModel::Input ResistanceCurveForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
+    Input ret;
     xdyn::yaml_parser::parse_uv(node["speed"], ret.Va);
     xdyn::yaml_parser::parse_uv(node["resistance"], ret.R);
     return ret;

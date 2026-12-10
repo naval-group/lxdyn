@@ -16,8 +16,7 @@
 
 class PIDController : public Controller {
 public:
-    struct Yaml {
-        explicit Yaml(const std::string& yaml);
+    struct Input {
         /// Proportional gain
         /* PID Controller gains */
         double Kp{};
@@ -34,15 +33,16 @@ public:
         /* PID Controller output */
         std::string command_name;
     };
+    static Input parse(const std::string& yaml);
 
     PIDController(
         const double tstart,
         const double dt,
         const std::string& name,
-        const std::string& yaml);
+        const Input& input);
 
     std::vector<std::string> get_command_names() const override;
-    const Yaml yaml;  //!< Controller-specific yaml
+    const Input input;
 
 private:
     /**

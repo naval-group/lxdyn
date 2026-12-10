@@ -28,7 +28,7 @@
  */
 class MMGRudderForceModel : public ForceModel {
 public:
-    struct Yaml : MMGPropellerForceModel::Yaml {
+    struct Input : MMGPropellerForceModel::Input {
         /// Rudder projected area without considering the horn part(in m^2)
         double Ar{};
         /// Rudder span (in m)
@@ -59,7 +59,7 @@ public:
     };
 
     MMGRudderForceModel(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
 
@@ -74,11 +74,11 @@ public:
         const EnvironmentAndFrames& env,
         const std::map<std::string, double>& commands,
         const double T) const;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     static std::string model_name();
 
     struct RudderModel {
-        RudderModel(const Yaml& parameters, const double rho);
+        RudderModel(const Input& parameters, const double rho);
         virtual ~RudderModel() = default;
 
         /**  \brief Returns the rudder area

@@ -24,9 +24,9 @@ constexpr double EPS = 1E-6;
 namespace ssc {
 namespace random_data_generator {
 template <>
-MMGRudderForceModel::Yaml TypedScalarDataGenerator<MMGRudderForceModel::Yaml>::get() const
+MMGRudderForceModel::Input TypedScalarDataGenerator<MMGRudderForceModel::Input>::get() const
 {
-    MMGRudderForceModel::Yaml ret;
+    MMGRudderForceModel::Input ret;
     ret.Ar = random<double>();
     ret.b = random<double>();
     ret.xH_adim = random<double>();
@@ -135,7 +135,7 @@ TEST_F(MMGRudderForceModelTest, check_name)
     // Create environnement
     EnvironmentAndFrames env = get_env();
     // Create MMGRudderForceModel object
-    const MMGRudderForceModel rudderModel(a.random<MMGRudderForceModel::Yaml>(), "", env);
+    const MMGRudderForceModel rudderModel(a.random<MMGRudderForceModel::Input>(), "", env);
     ASSERT_EQ("MMG propeller+rudder", rudderModel.model_name());
 }
 
@@ -147,7 +147,7 @@ TEST_F(MMGRudderForceModelTest, get_angle_of_attack)
     */
 
     const MMGRudderForceModel::RudderModel rudderModel(
-        a.random<MMGRudderForceModel::Yaml>(),
+        a.random<MMGRudderForceModel::Input>(),
         a.random<double>());
     ASSERT_DOUBLE_EQ(-1, rudderModel.get_angle_of_attack(1, 2));
     ASSERT_DOUBLE_EQ(1, rudderModel.get_angle_of_attack(2, 1));
@@ -161,7 +161,7 @@ TEST_F(MMGRudderForceModelTest, get_fluid_angle)
     */
 
     const MMGRudderForceModel::RudderModel rudderModel(
-        a.random<MMGRudderForceModel::Yaml>(),
+        a.random<MMGRudderForceModel::Input>(),
         a.random<double>());
     ssc::kinematics::Point V;
     V.x() = 1;
@@ -190,7 +190,7 @@ TEST_F(MMGRudderForceModelTest, get_Fn)
     the gradient lift coefficient of the rudder force
     */
 
-    MMGRudderForceModel::Yaml parameters = a.random<MMGRudderForceModel::Yaml>();
+    MMGRudderForceModel::Input parameters = a.random<MMGRudderForceModel::Input>();
     parameters.effective_aspect_ratio = 1.827;
     const MMGRudderForceModel::RudderModel rudderModel(parameters, 1025);
     ASSERT_DOUBLE_EQ(
@@ -279,7 +279,7 @@ TEST_F(MMGRudderForceModelTest, get_vs)
     the fluid velocity at the rudder location
     */
 
-    MMGRudderForceModel::Yaml parameters = a.random<MMGRudderForceModel::Yaml>();
+    MMGRudderForceModel::Input parameters = a.random<MMGRudderForceModel::Input>();
     parameters.diameter = 1;
     parameters.b = 4;
     parameters.kappaMmg = 0.5;
@@ -368,7 +368,7 @@ TEST_F(MMGRudderForceModelTest, force_and_torque_rudder_alone_3dof)
     tensor. The test is performed in 3 dof (u,v,r but no p).
     */
 
-    MMGRudderForceModel::Yaml input =
+    MMGRudderForceModel::Input input =
         MMGRudderForceModel::parse(test_data::read("yaml/MMGRudderAndPropeller.yml"));
     // Create environnement
     EnvironmentAndFrames env = get_env();
@@ -410,7 +410,7 @@ TEST_F(MMGRudderForceModelTest, force_and_torque_rudder_alone_4dof)
     tensor. The test is performed in 4 dof (u,v,r and p).
     */
 
-    MMGRudderForceModel::Yaml input =
+    MMGRudderForceModel::Input input =
         MMGRudderForceModel::parse(test_data::read("yaml/MMGRudderAndPropeller.yml"));
     // Create environnement
     EnvironmentAndFrames env = get_env();
@@ -506,7 +506,7 @@ TEST_F(MMGRudderForceModelTest, force_and_torque_rudder_alone_with_xG_3dof)
     // at the same point
     ///////////////////////
 
-    MMGRudderForceModel::Yaml input =
+    MMGRudderForceModel::Input input =
         MMGRudderForceModel::parse(test_data::read("yaml/MMGRudderAndPropeller.yml"));
     // Create environnement
     EnvironmentAndFrames env = get_env();
@@ -582,7 +582,7 @@ TEST_F(MMGRudderForceModelTest, force_and_torque_with_propeller_pitch_3dof)
        rotated by an angle phi around its x-axis.
     */
 
-    MMGRudderForceModel::Yaml input =
+    MMGRudderForceModel::Input input =
         MMGRudderForceModel::parse(test_data::read("yaml/MMGRudderAndPropeller.yml"));
     // Create environnement
     EnvironmentAndFrames env = get_env();
@@ -625,7 +625,7 @@ TEST_F(MMGRudderForceModelTest, get_rudder_location_in_MMG_frame)
     The purpose of this test is to verify that the rudder location in MMG frame is well computed
     */
 
-    MMGRudderForceModel::Yaml input = a.random<MMGRudderForceModel::Yaml>();
+    MMGRudderForceModel::Input input = a.random<MMGRudderForceModel::Input>();
     input.position_of_the_rudder_in_the_body_frame = YamlCoordinates(1, -2, 3);
 
     /////////////////////////////////////

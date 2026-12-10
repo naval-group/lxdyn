@@ -33,11 +33,11 @@ private:
     Impl();
 };
 
-KtKqForceModel::Yaml KtKqForceModel::parse(const std::string& yaml)
+KtKqForceModel::Input KtKqForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
-    static_cast<AbstractWageningen::Yaml&>(ret) = AbstractWageningen::parse(yaml);
+    Input ret;
+    static_cast<AbstractWageningen::Input&>(ret) = AbstractWageningen::parse(yaml);
     node["J"] >> ret.J;
     node["Kt"] >> ret.Kt;
     node["Kq"] >> ret.Kq;
@@ -46,7 +46,7 @@ KtKqForceModel::Yaml KtKqForceModel::parse(const std::string& yaml)
 }
 
 KtKqForceModel::KtKqForceModel(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : AbstractWageningen(input, body_name_, env), pimpl(new Impl(input.J, input.Kt, input.Kq))

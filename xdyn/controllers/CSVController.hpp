@@ -15,8 +15,7 @@
 
 class CSVController : public Controller {
 public:
-    struct Yaml {
-        explicit Yaml(const std::string& yaml);
+    struct Input {
         /// Path to CSV file containing the commands
         std::string path;
         /// Title of the time column
@@ -30,6 +29,7 @@ public:
         /// Command name to column name mapping
         std::map<std::string, std::string> commands;
     };
+    static Input parse(const std::string& yaml);
 
     CSVController(
         const double
@@ -38,11 +38,11 @@ public:
                     //!< first line of the CSV file (or if shift_time_column is true)
         ,
         const std::string& name,
-        const std::string& yaml);
+        const Input& input);
 
     std::vector<std::string> get_command_names() const override;
 
-    const Yaml yaml;  //!< Controller-specific yaml
+    const Input input;
 
 private:
     /**

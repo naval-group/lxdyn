@@ -20,11 +20,11 @@ std::string MMGPropellerForceModel::model_name()
     return "MMG propeller";
 }
 
-MMGPropellerForceModel::Yaml MMGPropellerForceModel::parse(const std::string& yaml)
+MMGPropellerForceModel::Input MMGPropellerForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
-    static_cast<AbstractWageningen::Yaml&>(ret) = AbstractWageningen::parse(yaml);
+    Input ret;
+    static_cast<AbstractWageningen::Input&>(ret) = AbstractWageningen::parse(yaml);
     node["k0"] >> ret.k0;
     node["k1"] >> ret.k1;
     node["k2"] >> ret.k2;
@@ -37,7 +37,7 @@ MMGPropellerForceModel::Yaml MMGPropellerForceModel::parse(const std::string& ya
 }
 
 MMGPropellerForceModel::MMGPropellerForceModel(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : AbstractWageningen(input, body_name_, env)

@@ -19,17 +19,17 @@
  */
 class KtKqForceModel : public AbstractWageningen {
 public:
-    struct Yaml : public AbstractWageningen::Yaml {
+    struct Input : public AbstractWageningen::Input {
         std::vector<double> J;
         std::vector<double> Kt;
         std::vector<double> Kq;
     };
     KtKqForceModel(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     ~KtKqForceModel() override;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
 
     double get_Kt(const std::map<std::string, double>& commands, const double J) const override;
     double get_Kq(const std::map<std::string, double>& commands, const double J) const override;

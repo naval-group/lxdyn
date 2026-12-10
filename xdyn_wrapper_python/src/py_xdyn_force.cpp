@@ -146,10 +146,10 @@ void py_add_module_xdyn_force(py::module& m0)
             &BasicBuoyancyForceModel::model_name,
             "Returns model name \"basic buoyancy\"");
 
-    py::class_<ResistanceCurveForceModel::Yaml>(m, "ResistanceCurveForceModelInput")
+    py::class_<ResistanceCurveForceModel::Input>(m, "ResistanceCurveForceModelInput")
         .def(py::init<>())
-        .def_readwrite("Va", &ResistanceCurveForceModel::Yaml::Va)
-        .def_readwrite("R", &ResistanceCurveForceModel::Yaml::R);
+        .def_readwrite("Va", &ResistanceCurveForceModel::Input::Va)
+        .def_readwrite("R", &ResistanceCurveForceModel::Input::R);
 
     py::class_<ResistanceCurveForceModel, ForceModel>(
         m,
@@ -157,7 +157,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Resistance curve given by interpolation table")
         .def(
             py::init<
-                const ResistanceCurveForceModel::Yaml& /*data*/,
+                const ResistanceCurveForceModel::Input& /*data*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -439,26 +439,26 @@ void py_add_module_xdyn_force(py::module& m0)
             py::arg("commands"),
             py::call_guard<py::scoped_ostream_redirect, py::scoped_estream_redirect>());
 
-    py::class_<AbstractWageningen::Yaml>(
+    py::class_<AbstractWageningen::Input>(
         m,
         "AbstractWageningenInput",
         "Input for AbstractWageningen")
-        .def_readwrite("name", &AbstractWageningen::Yaml::name)
+        .def_readwrite("name", &AbstractWageningen::Input::name)
         .def_readwrite(
             "position_of_propeller_frame",
-            &AbstractWageningen::Yaml::position_of_propeller_frame)
-        .def_readwrite("wake_coefficient", &AbstractWageningen::Yaml::wake_coefficient)
+            &AbstractWageningen::Input::position_of_propeller_frame)
+        .def_readwrite("wake_coefficient", &AbstractWageningen::Input::wake_coefficient)
         .def_readwrite(
             "relative_rotative_efficiency",
-            &AbstractWageningen::Yaml::relative_rotative_efficiency)
+            &AbstractWageningen::Input::relative_rotative_efficiency)
         .def_readwrite(
             "thrust_deduction_factor",
-            &AbstractWageningen::Yaml::thrust_deduction_factor)
-        .def_readwrite("rotating_clockwise", &AbstractWageningen::Yaml::rotating_clockwise)
-        .def_readwrite("diameter", &AbstractWageningen::Yaml::diameter);
+            &AbstractWageningen::Input::thrust_deduction_factor)
+        .def_readwrite("rotating_clockwise", &AbstractWageningen::Input::rotating_clockwise)
+        .def_readwrite("diameter", &AbstractWageningen::Input::diameter);
 
     py::class_<AbstractWageningen, ForceModel>(m, "AbstractWageningen")
-        // .def(py::init<const AbstractWageningen::Yaml& /*input*/, const std::string&
+        // .def(py::init<const AbstractWageningen::Input& /*input*/, const std::string&
         // /*body_name*/, const EnvironmentAndFrames& /*env*/>())
         .def_static("parse", &AbstractWageningen::parse, py::arg("yaml"))
         .def("get_advance_ratio", &AbstractWageningen::get_advance_ratio)
@@ -466,13 +466,13 @@ void py_add_module_xdyn_force(py::module& m0)
         // env, const std::map<std::string,double>& commands) const;
         ;
 
-    py::class_<KtKqForceModel::Yaml, AbstractWageningen::Yaml>(
+    py::class_<KtKqForceModel::Input, AbstractWageningen::Input>(
         m,
         "KtKqForceModelInput",
         "Input for KtKqForceModel")
-        .def_readwrite("J", &KtKqForceModel::Yaml::J)
-        .def_readwrite("Kt", &KtKqForceModel::Yaml::Kt)
-        .def_readwrite("Kq", &KtKqForceModel::Yaml::Kq);
+        .def_readwrite("J", &KtKqForceModel::Input::J)
+        .def_readwrite("Kt", &KtKqForceModel::Input::Kt)
+        .def_readwrite("Kq", &KtKqForceModel::Input::Kq);
 
     py::class_<KtKqForceModel, AbstractWageningen, ForceModel>(
         m,
@@ -480,7 +480,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Kt Kq force model")
         .def(
             py::init<
-                const KtKqForceModel::Yaml& /*input*/,
+                const KtKqForceModel::Input& /*input*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -501,13 +501,15 @@ void py_add_module_xdyn_force(py::module& m0)
         .def("get_Kt", &KtKqForceModel::get_Kt)
         .def("get_Kq", &KtKqForceModel::get_Kq);
 
-    py::class_<WageningenControlledForceModel::Yaml, AbstractWageningen::Yaml>(
+    py::class_<WageningenControlledForceModel::Input, AbstractWageningen::Input>(
         m,
         "WageningenControlledForceModelInput",
         "Input for WageningenControlledForceModel")
         .def(py::init<>())
-        .def_readwrite("number_of_blades", &WageningenControlledForceModel::Yaml::number_of_blades)
-        .def_readwrite("blade_area_ratio", &WageningenControlledForceModel::Yaml::blade_area_ratio);
+        .def_readwrite("number_of_blades", &WageningenControlledForceModel::Input::number_of_blades)
+        .def_readwrite(
+            "blade_area_ratio",
+            &WageningenControlledForceModel::Input::blade_area_ratio);
 
     py::class_<WageningenControlledForceModel, AbstractWageningen, ForceModel>(
         m,
@@ -515,7 +517,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Wageningen controlled force model")
         .def(
             py::init<
-                const WageningenControlledForceModel::Yaml& /*input*/,
+                const WageningenControlledForceModel::Input& /*input*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -671,40 +673,40 @@ void py_add_module_xdyn_force(py::module& m0)
             "Correlation term between model and full scale");
 
     py::class_<
-        RudderForceModel::Yaml,
-        WageningenControlledForceModel::Yaml,
-        AbstractWageningen::Yaml>(m, "RudderForceModelInput")
+        RudderForceModel::Input,
+        WageningenControlledForceModel::Input,
+        AbstractWageningen::Input>(m, "RudderForceModelInput")
         .def(py::init<>())
-        .def(py::init<const WageningenControlledForceModel::Yaml& /*yaml*/>())
+        .def(py::init<const WageningenControlledForceModel::Input& /*yaml*/>())
         .def_readwrite(
             "Ar",
-            &RudderForceModel::Yaml::Ar)  //!< Rudder area (in m^2) (cf. "Maneuvering Technical
-                                          //!< Manual", J. Brix, Seehafen Verlag, p. 76 fig. 1.2.4)
+            &RudderForceModel::Input::Ar)  //!< Rudder area (in m^2) (cf. "Maneuvering Technical
+                                           //!< Manual", J. Brix, Seehafen Verlag, p. 76 fig. 1.2.4)
         .def_readwrite(
             "b",
-            &RudderForceModel::Yaml::b)  //!< Rudder height (in m) (cf. "Maneuvering Technical
-                                         //!< Manual", J. Brix, Seehafen Verlag, p. 76 fig. 1.2.4)
+            &RudderForceModel::Input::b)  //!< Rudder height (in m) (cf. "Maneuvering Technical
+                                          //!< Manual", J. Brix, Seehafen Verlag, p. 76 fig. 1.2.4)
         .def_readwrite(
             "effective_aspect_ratio_factor",
-            &RudderForceModel::Yaml::
+            &RudderForceModel::Input::
                 effective_aspect_ratio_factor)  //!< Non-dimensional (cf. "Maneuvering Technical
                                                 //!< Manual", J. Brix, Seehafen Verlag, p. 97 § b)
         .def_readwrite(
             "lift_coeff",
-            &RudderForceModel::Yaml::lift_coeff)  //!< Non-dimensional: lift is multiplied by it
-                                                  //!< (for tuning)
+            &RudderForceModel::Input::lift_coeff)  //!< Non-dimensional: lift is multiplied by it
+                                                   //!< (for tuning)
         .def_readwrite(
             "drag_coeff",
-            &RudderForceModel::Yaml::drag_coeff)  //!< Non-dimensional: drag is multiplied by it
-                                                  //!< (for tuning)
+            &RudderForceModel::Input::drag_coeff)  //!< Non-dimensional: drag is multiplied by it
+                                                   //!< (for tuning)
         .def_readwrite(
             "position_of_the_rudder_frame_in_the_body_frame",
-            &RudderForceModel::Yaml::position_of_the_rudder_frame_in_the_body_frame);
+            &RudderForceModel::Input::position_of_the_rudder_frame_in_the_body_frame);
 
     py::class_<RudderForceModel, ForceModel>(m, "RudderForceModel", "Rudder force model")
         .def(
             py::init<
-                const RudderForceModel::Yaml& /*input*/,
+                const RudderForceModel::Input& /*input*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -744,7 +746,7 @@ void py_add_module_xdyn_force(py::module& m0)
     py::class_<RudderForceModel::RudderModel>(m, "RudderModel")
         .def(
             py::init<
-                const RudderForceModel::Yaml& /*parameters*/,
+                const RudderForceModel::Input& /*parameters*/,
                 const double /*rho*/,
                 const double /*nu*/>(),
             py::arg("parameters"),
@@ -989,13 +991,13 @@ void py_add_module_xdyn_force(py::module& m0)
             py::arg("yaml"),
             py::arg("parse_hdb") = true);
 
-    py::class_<SimpleHeadingKeepingController::Yaml>(
+    py::class_<SimpleHeadingKeepingController::Input>(
         m,
         "SimpleHeadingKeepingControllerInput",
         "Input for SimpleHeadingKeepingController")
-        .def_readwrite("name", &SimpleHeadingKeepingController::Yaml::name)
-        .def_readwrite("ksi", &SimpleHeadingKeepingController::Yaml::ksi)
-        .def_readwrite("Tp", &SimpleHeadingKeepingController::Yaml::Tp);
+        .def_readwrite("name", &SimpleHeadingKeepingController::Input::name)
+        .def_readwrite("ksi", &SimpleHeadingKeepingController::Input::ksi)
+        .def_readwrite("Tp", &SimpleHeadingKeepingController::Input::Tp);
 
     py::class_<SimpleHeadingKeepingController, ForceModel>(
         m,
@@ -1003,7 +1005,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Simple heading keeping controller")
         .def(
             py::init<
-                const SimpleHeadingKeepingController::Yaml& /*input*/,
+                const SimpleHeadingKeepingController::Input& /*input*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -1016,17 +1018,17 @@ void py_add_module_xdyn_force(py::module& m0)
         .def("get_force", &SimpleHeadingKeepingController::get_force)
         .def_static("parse", &SimpleHeadingKeepingController::parse, py::arg("yaml"));
 
-    py::class_<SimpleStationKeepingController::Yaml>(
+    py::class_<SimpleStationKeepingController::Input>(
         m,
         "SimpleStationKeepingControllerInput",
         "Input for SimpleStationKeepingController")
-        .def_readwrite("name", &SimpleStationKeepingController::Yaml::name)
-        .def_readwrite("ksi_x", &SimpleStationKeepingController::Yaml::ksi_x)
-        .def_readwrite("T_x", &SimpleStationKeepingController::Yaml::T_x)
-        .def_readwrite("ksi_y", &SimpleStationKeepingController::Yaml::ksi_y)
-        .def_readwrite("T_y", &SimpleStationKeepingController::Yaml::T_y)
-        .def_readwrite("ksi_psi", &SimpleStationKeepingController::Yaml::ksi_psi)
-        .def_readwrite("T_psi", &SimpleStationKeepingController::Yaml::T_psi);
+        .def_readwrite("name", &SimpleStationKeepingController::Input::name)
+        .def_readwrite("ksi_x", &SimpleStationKeepingController::Input::ksi_x)
+        .def_readwrite("T_x", &SimpleStationKeepingController::Input::T_x)
+        .def_readwrite("ksi_y", &SimpleStationKeepingController::Input::ksi_y)
+        .def_readwrite("T_y", &SimpleStationKeepingController::Input::T_y)
+        .def_readwrite("ksi_psi", &SimpleStationKeepingController::Input::ksi_psi)
+        .def_readwrite("T_psi", &SimpleStationKeepingController::Input::T_psi);
 
     py::class_<SimpleStationKeepingController, ForceModel>(
         m,
@@ -1034,7 +1036,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Simple station keeping controller")
         .def(
             py::init<
-                const SimpleStationKeepingController::Yaml& /*input*/,
+                const SimpleStationKeepingController::Input& /*input*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),
@@ -1251,15 +1253,15 @@ void py_add_module_xdyn_force(py::module& m0)
             &ExactHydrostaticForceModel::model_name,
             "Returns model name \"non-linear hydrostatic (exact)\"");
 
-    py::class_<ManeuveringForceModel::Yaml>(
+    py::class_<ManeuveringForceModel::Input>(
         m,
         "ManeuveringForceModelInput",
         "Input for ManeuveringForceModel")
         .def(py::init<>())
-        .def_readwrite("name", &ManeuveringForceModel::Yaml::name)
-        .def_readwrite("frame_of_reference", &ManeuveringForceModel::Yaml::frame_of_reference)
-        .def_readwrite("commands", &ManeuveringForceModel::Yaml::commands)
-        .def_readwrite("var2expr", &ManeuveringForceModel::Yaml::var2expr);
+        .def_readwrite("name", &ManeuveringForceModel::Input::name)
+        .def_readwrite("frame_of_reference", &ManeuveringForceModel::Input::frame_of_reference)
+        .def_readwrite("commands", &ManeuveringForceModel::Input::commands)
+        .def_readwrite("var2expr", &ManeuveringForceModel::Input::var2expr);
 
     py::class_<ManeuveringForceModel, ForceModel>(
         m,
@@ -1267,7 +1269,7 @@ void py_add_module_xdyn_force(py::module& m0)
         "Maneuvering force model")
         .def(
             py::init<
-                const ManeuveringForceModel::Yaml& /*data*/,
+                const ManeuveringForceModel::Input& /*data*/,
                 const std::string& /*body_name*/,
                 const EnvironmentAndFrames& /*env*/>(),
             py::arg("input_data"),

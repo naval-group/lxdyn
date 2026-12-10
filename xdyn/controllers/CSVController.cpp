@@ -10,21 +10,22 @@
 #include "xdyn/exceptions/InvalidInputException.hpp"
 #include "xdyn/yaml_parser/yaml_compat.h"
 
-CSVController::Yaml::Yaml(const std::string& yaml)
+CSVController::Input CSVController::parse(const std::string& yaml)
 {
+    Input input;
     YAML::Node node = YAML::Load(yaml);
-    node["path"] >> path;
-    node["time column name"] >> time_column;
+    node["path"] >> input.path;
+    node["time column name"] >> input.time_column;
     std::string sep;
     node["separator"] >> sep;
     if (sep != "comma" && sep != "semicolon") {
         THROW(
             __PRETTY_FUNCTION__,
             InvalidInputException,
-            "Invalid separator: got '" << separator
+            "Invalid separator: got '" << input.separator
                                        << "' but only 'comma' and 'semicolon' are allowed.");
     }
-    separator = sep == "comma" ? ',' : ';';
+    input.separator = sep == "comma" ? ',' : ';';
     std::string shift;
     node["shift time column to match tstart"] >> shift;
     if (shift != "true" && shift != "false") {
@@ -34,18 +35,19 @@ CSVController::Yaml::Yaml(const std::string& yaml)
             "Invalid value for 'shift time column to match tstart': got '"
                 << shift << "' but only 'true' and 'false' are allowed.");
     }
-    shift_time_column = shift == "true";
-    node["commands"] >> commands;
+    input.shift_time_column = shift == "true";
+    node["commands"] >> input.commands;
+    return input;
 }
 
-CSVYaml toCSVYaml(const CSVController::Yaml& yaml);
-CSVYaml toCSVYaml(const CSVController::Yaml& yaml)
+CSVYaml toCSVYaml(const CSVController::Input& input);
+CSVYaml toCSVYaml(const CSVController::Input& input)
 {
     CSVYaml ret;
-    ret.commands = yaml.commands;
-    ret.path = yaml.path;
-    ret.separator = yaml.separator;
-    ret.time_column = yaml.time_column;
+    ret.commands = input.commands;
+    ret.path = input.path;
+    ret.separator = input.separator;
+    ret.time_column = input.time_column;
     return ret;
 }
 
@@ -56,19 +58,19 @@ CSVController::CSVController(
                 //!< line of the CSV file (or if shift_time_column is true)
     ,
     const std::string& name_,
-    const std::string& yaml_)
+    const Input& input_)
     : Controller(tstart, 0, name_)
-    , yaml(yaml_)
-    , csv(toCSVYaml(yaml))
+    , input(input_)
+    , csv(toCSVYaml(input))
     , tstart(-std::numeric_limits<double>::max())
 {
 }
 
 std::vector<std::string> CSVController::get_command_names() const
 {
-    std::vector<std::string> ret(yaml.commands.size());
+    std::vector<std::string> ret(input.commands.size());
     size_t i = 0;
-    for (const auto& kv : yaml.commands) {
+    for (const auto& kv : input.commands) {
         ret[i++] = kv.first;
     }
     return ret;
@@ -85,7 +87,7 @@ void CSVController::initialize_tstart_on_first_call(const double t)
 
 double CSVController::shift_time_if_necessary(const double time) const
 {
-    if (yaml.shift_time_column) {
+    if (input.shift_time_column) {
         // Shift each time instant so simulation's tstart matches the date of the first line of the
         // CSV file
         return time - tstart + csv.get_initial_date();
@@ -113,5 +115,5 @@ double CSVController::get_date_of_next_update(const double current_time) const
         return current_time;
     // If there are more values, we just return the date of the next line.
     const double tnext = csv.get_next_date();
-    return yaml.shift_time_column ? tnext - csv.get_initial_date() + tstart : tnext;
+    return input.shift_time_column ? tnext - csv.get_initial_date() + tstart : tnext;
 }

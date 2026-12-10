@@ -23,9 +23,9 @@ constexpr double EPS = 1E-6;
 namespace ssc {
 namespace random_data_generator {
 template <>
-RudderForceModel::Yaml TypedScalarDataGenerator<RudderForceModel::Yaml>::get() const
+RudderForceModel::Input TypedScalarDataGenerator<RudderForceModel::Input>::get() const
 {
-    RudderForceModel::Yaml ret;
+    RudderForceModel::Input ret;
     ret.Ar = random<double>().between(0, 1e5);
     ret.b = random<double>();
     ret.blade_area_ratio = random<double>();
@@ -58,7 +58,7 @@ TEST_F(RudderForceModelTest, angle_of_attack)
 {
     //! [RudderForceModelTest get_alpha_example]
     RudderForceModel::RudderModel riw(
-        a.random<RudderForceModel::Yaml>(),
+        a.random<RudderForceModel::Input>(),
         a.random<double>(),
         a.random<double>());
     //! [RudderForceModelTest get_alpha_example]
@@ -70,7 +70,7 @@ TEST_F(RudderForceModelTest, angle_of_attack)
 
 TEST_F(RudderForceModelTest, get_Cd)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.Ar = 3;
     parameters.b = 4;
     parameters.effective_aspect_ratio_factor = 0.5;
@@ -83,7 +83,7 @@ TEST_F(RudderForceModelTest, get_Cd)
 
 TEST_F(RudderForceModelTest, get_Cl)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.Ar = 3;
     parameters.b = 4;
     parameters.effective_aspect_ratio_factor = 0.5;
@@ -94,7 +94,7 @@ TEST_F(RudderForceModelTest, get_Cl)
 
 TEST_F(RudderForceModelTest, get_lift)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.Ar = 10;
     parameters.lift_coeff = 2;
     RudderForceModel::RudderModel riw(parameters, 1024, a.random<double>());
@@ -108,7 +108,7 @@ TEST_F(RudderForceModelTest, get_lift)
 
 TEST_F(RudderForceModelTest, get_drag)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.Ar = 10;
     parameters.drag_coeff = 2;
     RudderForceModel::RudderModel riw(parameters, 1024, a.random<double>());
@@ -122,7 +122,7 @@ TEST_F(RudderForceModelTest, get_drag)
 TEST_F(RudderForceModelTest, get_force)
 {
     RudderForceModel::RudderModel riw(
-        a.random<RudderForceModel::Yaml>(),
+        a.random<RudderForceModel::Input>(),
         a.random<double>(),
         a.random<double>());
     const double drag = 10;
@@ -139,7 +139,7 @@ TEST_F(RudderForceModelTest, get_force)
 
 TEST_F(RudderForceModelTest, get_wrench)
 {
-    RudderForceModel::Yaml parameters;
+    RudderForceModel::Input parameters;
     parameters.Ar = 10;
     parameters.drag_coeff = 2;
     parameters.lift_coeff = 5;
@@ -160,7 +160,7 @@ TEST_F(RudderForceModelTest, get_wrench)
 
 TEST_F(RudderForceModelTest, get_Ar)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     RudderForceModel::RudderModel riw(parameters, a.random<double>(), a.random<double>());
     const double CTh = a.random<double>().between(-1, 1000);
     const auto ar = riw.get_Ar(CTh);
@@ -170,7 +170,7 @@ TEST_F(RudderForceModelTest, get_Ar)
 
 TEST_F(RudderForceModelTest, get_Ar2)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.Ar = 10;
     parameters.b = 4;
     parameters.position_of_propeller_frame.coordinates.x = 0;
@@ -189,7 +189,7 @@ TEST_F(RudderForceModelTest, get_Ar2)
 
 TEST_F(RudderForceModelTest, get_Vs)
 {
-    RudderForceModel::Yaml parameters = a.random<RudderForceModel::Yaml>();
+    RudderForceModel::Input parameters = a.random<RudderForceModel::Input>();
     parameters.diameter = 3.6;
     RudderForceModel::RudderModel riw(parameters, 1024, a.random<double>());
     const auto vs = riw.get_vs(1.5, 12, 6);
@@ -200,7 +200,7 @@ TEST_F(RudderForceModelTest, get_Vs)
 TEST_F(RudderForceModelTest, get_fluid_angle)
 {
     const RudderForceModel::RudderModel riw(
-        a.random<RudderForceModel::Yaml>(),
+        a.random<RudderForceModel::Input>(),
         a.random<double>(),
         a.random<double>());
     RudderForceModel::InOutWake<ssc::kinematics::Point> V;

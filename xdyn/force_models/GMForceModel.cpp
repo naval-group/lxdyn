@@ -45,7 +45,7 @@ std::string GMForceModel::model_name()
 }
 
 GMForceModel::GMForceModel(
-    const Yaml& data,
+    const Input& data,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ImmersedSurfaceForceModel(model_name(), body_name_, env)
@@ -69,10 +69,10 @@ double GMForceModel::get_GM() const
     return GM;
 }
 
-GMForceModel::Yaml GMForceModel::parse(const std::string& yaml)
+GMForceModel::Input GMForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
+    Input ret;
     node["name of hydrostatic force model"] >> ret.name_of_hydrostatic_force_model;
     xdyn::yaml_parser::parse_uv(node["roll step"], ret.roll_step);
     return ret;

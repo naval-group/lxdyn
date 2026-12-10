@@ -13,7 +13,7 @@
 
 class RudderForceModel : public ForceModel {
 public:
-    struct Yaml : WageningenControlledForceModel::Yaml {
+    struct Input : WageningenControlledForceModel::Input {
         /// Rudder area (in m^2) (cf. "Maneuvering Technical Manual", J. Brix, Seehafen Verlag, p.
         /// 76 fig. 1.2.4)
         double Ar{};
@@ -32,7 +32,7 @@ public:
     };
 
     RudderForceModel(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     Wrench get_force(
@@ -46,7 +46,7 @@ public:
         const EnvironmentAndFrames& env,
         const std::map<std::string, double>& commands,
         const double T) const;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     static std::string model_name();
 
     template <typename T>
@@ -57,7 +57,7 @@ public:
     };
 
     struct RudderModel {
-        RudderModel(const Yaml& parameters, const double rho, const double nu);
+        RudderModel(const Input& parameters, const double rho, const double nu);
         virtual ~RudderModel() = default;
 
         /**  \brief Calculates the rudder area (in or outside wake)

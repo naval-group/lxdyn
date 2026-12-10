@@ -11,16 +11,16 @@
 
 class SimpleHeadingKeepingController : public ForceModel {
 public:
-    struct Yaml {
+    struct Input {
         std::string name;
         double ksi{0};
         double Tp{0};
     };
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     static std::string model_name();
 
     SimpleHeadingKeepingController(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     Wrench get_force(
