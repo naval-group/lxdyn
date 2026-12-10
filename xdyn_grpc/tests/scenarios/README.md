@@ -4,8 +4,8 @@ their own wave, force and controller models and have xdyn call them over gRPC.
 Each scenario starts at least two processes — one running xdyn, one running the
 user-implemented model — and a test client that checks what came back. Run them with:
 
-    mise run grpc:test                                                     # all of them
-    uv run --project xdyn_grpc sh xdyn_grpc/tests/scenarios/waves/run.sh   # one, from the repository root
+    mise run grpc:test                                      # xdyngrpc's unit tests and every scenario
+    cd xdyn_grpc && uv run pytest tests/scenarios/waves     # one, once `mise run zig:build` has built xdyn
 
 | Scenario           | What it exercises                                              |
 |--------------------|----------------------------------------------------------------|
@@ -19,13 +19,14 @@ user-implemented model — and a test client that checks what came back. Run the
 
 ## How a scenario runs
 
-Each scenario is a shell script that starts xdyn and its Python peers on localhost, waits
-for their ports and runs a client against them, with `tools/scenario.sh` as the harness. The
-models it serves are in `xdyn_grpc/examples/`, or in `xdyngrpc` itself.
+Each test starts xdyn and its Python peers on localhost, waits for their ports and runs a
+client against them, in a fresh copy of the inputs; `conftest.py` holds the fixtures. The
+models it serves are in `xdyn_grpc/examples/`, or in `xdyngrpc` itself. When a test fails,
+its report ends with the last lines of each server's log.
 
 - **Ports are hardcoded in `xdyngrpc`** (50051 for waves, 9002 for forces and
   controllers). Where a Python model and xdyn's own server both wanted 9002, it is xdyn
-  that moves to 9003 — see `wave+force/run.sh` and `force/run.sh`.
+  that moves to 9003 — see `wave+force/` and `force/`.
 - **The demo inputs come from `test_data/tutorials/`**: every tutorial YAML, mesh, HDB
   and PRECAL-R file the scenarios need. Some YAMLs name their peers by hostname, so the
   harness rewrites those to localhost.

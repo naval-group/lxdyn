@@ -1,8 +1,11 @@
-"""Integration tests for gRPC wave models."""
+"""A Python force model that asks xdyn for the linearized wave spectrum, so the wave information
+makes a full round trip: the client, xdyn, model.py, xdyn, the client."""
 
 import logging
 import math
-import os
+import sys
+
+import pytest
 
 from xdyngrpc.cosimulation import CosimulationEuler
 
@@ -17,7 +20,14 @@ logging.basicConfig(
 LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
 
-XDYN_SERVER_URL = os.environ.get("xdyn_server_url", "localhost:9002")
+XDYN_SERVER_URL = "localhost:9003"
+
+
+@pytest.fixture(autouse=True)
+def servers(serve, xdyn, examples):
+    serve("force_model", sys.executable, examples / "wave+force/model.py", port=9002)
+    # xdyngrpc binds force models to 9002, so xdyn's cosimulation server takes 9003.
+    serve("xdyn", *xdyn, "serve-cs", "xdyn.yml", "--dt", "0.1", "-g", "-p", "9003", port=9003)
 
 
 def test_should_get_phases():
@@ -46,10 +56,3 @@ def test_should_get_phases():
         assert phase0 > 0
         assert phase0 < math.pi * 2
 
-
-def main():
-    test_should_get_phases()
-
-
-if __name__ == "__main__":
-    main()
