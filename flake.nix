@@ -10,8 +10,8 @@
     src-boost      = { url = "tarball+https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"; flake = false; };
     src-yaml-cpp   = { url = "github:jbeder/yaml-cpp/yaml-cpp-0.9.0"; flake = false; };
     src-googletest = { url = "github:google/googletest/v1.18.0";      flake = false; };
-    src-hdf5       = { url = "github:HDFGroup/hdf5/2.2.0";            flake = false; };
-    src-grpc       = { url = "git+https://github.com/grpc/grpc?ref=refs/tags/v1.85.1&submodules=1"; flake = false; };
+    src-hdf5       = { url = "github:HDFGroup/hdf5/2.3.0";            flake = false; };
+    src-grpc       = { url = "git+https://github.com/grpc/grpc?ref=refs/tags/v1.86.0&submodules=1"; flake = false; };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
@@ -44,7 +44,7 @@
       # Built here to build the closures, to be packed, and for `.#built`; xdyn builds with the fetched asset.
       hostTools = pkgs.stdenvNoCC.mkDerivation {
         pname = "lxdyn-deps-host-tools";
-        version = "1.85.1";
+        version = "1.86.0";
         src = depsRecipes;
         nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
         dontFixup = true;
@@ -63,7 +63,7 @@
       mkClosure = { triple, host ? null, steps ? null }:
         pkgs.stdenvNoCC.mkDerivation {
           pname = "libcxx-deps-${triple}";
-          version = "1.85.1-2.2.0";   # grpc-hdf5
+          version = "1.86.0-2.3.0";   # grpc-hdf5
           src = depsRecipes;
           nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
           # Fixup's binutils strip silently skips foreign-target archives.

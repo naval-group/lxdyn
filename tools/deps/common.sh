@@ -96,7 +96,7 @@ done
 PATH=$HERE/bin:$PATH
 
 # gRPC find_program()s a HOST protoc and grpc_cpp_plugin for its own build-time codegen, and
-# they must come from the same v1.85.1 tree so the gencode matches the libprotobuf it is compiled
+# they must come from the same v1.86.0 tree so the gencode matches the libprotobuf it is compiled
 # against -- a system protoc fails the version assertion the generated sources carry.
 #
 # Keyed on CMAKE_SYSTEM rather than on the flavor name: a host protoc is wanted exactly when CMake
