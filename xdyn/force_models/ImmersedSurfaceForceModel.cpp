@@ -5,7 +5,7 @@
  *      Author: cady
  */
 
-#include "xdyn/core/ImmersedSurfaceForceModel.hpp"
+#include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"
 
 ImmersedSurfaceForceModel::ImmersedSurfaceForceModel(
     const std::string& name_,

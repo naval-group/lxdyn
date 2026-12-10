@@ -12,7 +12,7 @@
 #include "ssc/kinematics.hpp"
 
 #include "xdyn/core/BodyStates.hpp"
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class FlettnerRotorForceModel : public ForceModel {
 public:

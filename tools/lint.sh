@@ -14,7 +14,7 @@ echo "Repo passed no-tabs check."
 # Each module, then what its code may include from xdyn/: a module, or one header as module/Header.hpp; an unlisted module may include any.
 # core/ builds a simulation from what it is handed, so it names the model interfaces only.
 include_rules='
-core           exceptions input mesh wind_models/WindModel.hpp current_models/UWCurrentModel.hpp wave_models/SurfaceElevationInterface.hpp wave_models/SurfaceElevationGrid.hpp wave_models/DiscreteDirectionalWaveSpectrum.hpp
+core           exceptions input mesh force_models/ForceModel.hpp wind_models/WindModel.hpp current_models/UWCurrentModel.hpp wave_models/SurfaceElevationInterface.hpp wave_models/SurfaceElevationGrid.hpp wave_models/DiscreteDirectionalWaveSpectrum.hpp
 input
 yaml_parser    exceptions input
 force_models   core exceptions hydro_db input mesh yaml_parser

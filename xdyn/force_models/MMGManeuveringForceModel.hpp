@@ -1,6 +1,6 @@
 #pragma once
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/input/YamlCoordinates.hpp"
 
 /** \details This class was created to define the maneuvering model used in the MMG model

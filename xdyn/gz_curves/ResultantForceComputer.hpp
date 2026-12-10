@@ -9,7 +9,7 @@
 
 #include "xdyn/core/Body.hpp"
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/gz_curves/GZTypes.hpp"
 
 class Sim;

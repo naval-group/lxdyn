@@ -11,7 +11,7 @@
 
 #include "ssc/macros.hpp"
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/input/YamlRadiationDamping.hpp"
 
 class HydroDBParser;

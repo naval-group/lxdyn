@@ -15,7 +15,7 @@
 #include "ssc/data_source.hpp"
 #include "ssc/macros.hpp"
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/force_models/ManeuveringInternal.hpp"
 #include "xdyn/input/YamlPosition.hpp"
 

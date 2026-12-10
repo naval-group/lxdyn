@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 /** \details This class was created to define a standard propeller model in xdyn
  *  \addtogroup module

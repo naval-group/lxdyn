@@ -9,7 +9,7 @@
 #include <vector>
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/input/YamlModel.hpp"
 
 class Controller;

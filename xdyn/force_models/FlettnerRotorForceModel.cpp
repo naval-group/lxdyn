@@ -10,8 +10,8 @@
 #include "ssc/kinematics.hpp"
 
 #include "xdyn/core/BodyStates.hpp"
-#include "xdyn/core/ForceModel.hpp"
 #include "xdyn/exceptions/Diagnostic.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/yaml_parser/input_parsers.hpp"
 #include "xdyn/yaml_parser/parse_unit_value.hpp"
 #include "xdyn/yaml_parser/yaml_compat.h"

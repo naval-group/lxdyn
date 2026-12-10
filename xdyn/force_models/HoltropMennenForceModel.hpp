@@ -4,7 +4,7 @@
 #include <optional>
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class HoltropMennenForceModel : public ForceModel {
 public:
