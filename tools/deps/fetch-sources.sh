@@ -23,24 +23,3 @@ clone https://github.com/HDFGroup/hdf5 2.2.0 hdf5
 
 [ -d "$SRC/boost_1_92_0" ] || \
   curl -fsSL https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2 | tar xj -C "$SRC"
-
-# b2 is bootstrapped here rather than in build-boost.sh: the source tree is shared, so
-# bootstrapping per flavor would have the flavors race. b2 is a host tool -- it reads Jamfiles
-# and spawns compilers, and nothing it links ever reaches the closure.
-#
-# Built by zig, and deliberately NOT through bootstrap.sh: that script clears CXX before
-# probing the host for a compiler and passes nothing through, so no variable can steer it.
-# The engine's own build.sh takes --cxx. Without this the closure build silently needs a host
-# C++ compiler nobody declared -- the devShell has none at all, so b2 was being built
-# by whatever /usr/bin happened to offer, and the build simply failed on a machine with none.
-#
-# musl, so b2 comes out statically linked and runs on any Linux of this architecture. It
-# outlives the shell that made it: $SRC is shared across flavors and can be shared between
-# clones, so a b2 tied to one machine's glibc would be a trap.
-[ -x "$SRC/boost_1_92_0/b2" ] || (
-  cd "$SRC/boost_1_92_0/tools/build/src/engine"
-  # Through `sh`, not ./build.sh: its shebang is `#!/usr/bin/env sh`, and a build sandbox
-  # has no /usr/bin/env -- the failure is "not found" for a script that plainly exists.
-  sh ./build.sh clang --cxx="zig c++ -target $(uname -m)-linux-musl" > /dev/null
-  cp b2 "$SRC/boost_1_92_0/b2"
-)

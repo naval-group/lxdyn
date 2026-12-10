@@ -21,19 +21,18 @@ mri() {  # $1 = archive to write, $2... = archives to absorb
   } | zig ar -M
 }
 
-# *.lib as well as *.a: under target-os=windows b2 names its static archives .lib, in the same
-# ar format. *.dll.a is excluded because the bundled zlib builds a DLL unconditionally, and
-# merging its import library would bind every executable to a DLL at runtime.
+# *.dll.a is excluded because the bundled zlib builds a DLL unconditionally, and merging its
+# import library would bind every executable to a DLL at runtime.
 # *_main is excluded on both sides: it defines a main() that collides with every executable's
 # own, and which flavors install one differs.
-core=$(ls "$LIB"/*.a "$LIB"/*.lib 2>/dev/null \
-       | grep -vE 'libg(test|mock)(_main)?\.(a|lib)$' \
+core=$(ls "$LIB"/*.a \
+       | grep -vE 'libg(test|mock)(_main)?\.a$' \
        | grep -v '\.dll\.a$')
 
 mri "$DEPS/libxdyndeps_core.a" $core
 mri "$DEPS/libxdyndeps_test.a" "$LIB/libgtest.a" "$LIB/libgmock.a"
 
-# Captured, then tested, for the same reason as build-boost.sh's check.
+# Captured, then tested, for the same reason as build-grpc.sh's check.
 members=$(zig ar t "$DEPS/libxdyndeps_core.a")
 case $members in
   *gtest* | *gmock*) echo "merge: gtest leaked into the core archive" >&2; exit 1 ;;
