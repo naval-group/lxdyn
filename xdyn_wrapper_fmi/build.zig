@@ -7,9 +7,8 @@ pub fn add(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
     const step = b.step("fmu", "Build the FMI 2.0 library an .fmu carries");
     const os = ctx.target.result.os.tag;
 
-    // Stripped, since it travels inside every .fmu. Not on Windows: debug info goes to a .pdb
-    // anyway, and stripping makes lld-link reject the closure's path_traits.obj.
-    const m = ctx.module(.{ .pic = true, .strip = !ctx.debug and !ctx.isWindows() });
+    // Stripped, since it travels inside every .fmu.
+    const m = ctx.module(.{ .pic = true, .strip = !ctx.debug });
     m.addSystemIncludePath(b.path("external/fmi2"));
     m.addCSourceFiles(.{
         .root = b.path("xdyn_wrapper_fmi/src"),
