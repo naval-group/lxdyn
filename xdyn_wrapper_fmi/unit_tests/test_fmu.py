@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import threading
+import zipfile
 from ctypes import POINTER, c_double
 from pathlib import Path
 
@@ -110,6 +111,12 @@ def run(fmu, steps, rpm=RPM, h=0.5, environment=None):
 
 def test_fmpy_finds_nothing_wrong(fmu):
     assert validate_fmu(str(fmu)) == []
+
+
+def test_the_fmu_carries_the_license_and_notices(fmu):
+    with zipfile.ZipFile(fmu) as z:
+        for name in ("LICENSE.md", "NOTICE.md"):
+            assert z.read(f"documentation/licenses/{name}") == (REPO / name).read_bytes()
 
 
 def test_variables_come_from_the_model(fmu):

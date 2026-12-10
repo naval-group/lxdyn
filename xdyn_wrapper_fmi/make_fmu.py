@@ -9,6 +9,9 @@ The YAML files are concatenated into resources/model.yml, as xdyn reads several 
 its command line. resources/ is the asset root the FMU builds the model against: each --asset
 is copied there from --assets-root under the relative path the YAML names it by.
 
+documentation/licenses/ holds lxdyn's LICENSE.md and NOTICE.md, found beside this script or one
+folder up, as in the release zip and in the repository.
+
 modelDescription.xml comes from the library itself (xdyn_fmu_model_description), so the
 variables are those xdyn finds in the model. --library must therefore run here; --binary adds
 the libraries of other platforms beside it.
@@ -24,6 +27,17 @@ import zipfile
 from pathlib import Path
 
 EXTENSIONS = {"linux64": "so", "win64": "dll"}
+HERE = Path(__file__).resolve().parent
+
+
+def notices():
+    found = []
+    for name in ("LICENSE.md", "NOTICE.md"):
+        path = next((d / name for d in (HERE, HERE.parent) if (d / name).is_file()), None)
+        if path is None:
+            sys.exit(f"make_fmu: no {name} in {HERE} or its parent")
+        found.append(path)
+    return found
 
 
 def host_platform():
@@ -86,6 +100,10 @@ def main():
         for asset in args.asset:
             (resources / asset).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(args.assets_root / asset, resources / asset)
+        licenses = root / "documentation" / "licenses"
+        licenses.mkdir(parents=True)
+        for path in notices():
+            shutil.copy(path, licenses / path.name)
         (resources / "parameters.txt").write_text(f"dt {args.dt!r}\nsolver {args.solver}\n")
         (root / "modelDescription.xml").write_text(
             model_description(

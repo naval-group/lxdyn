@@ -2,7 +2,7 @@
 """Packs a built extension module into the lxdyn wheel, with the metadata from pyproject.toml.
 
     make_wheel.py xdyn.cpython-314-x86_64-linux-gnu.so --version 26.11 --out dist/
-                  --pyproject pyproject.toml --readme README.md --license LICENSE.md
+                  --pyproject pyproject.toml --readme README.md --license LICENSE.md --license NOTICE.md
                   [--platform manylinux_2_28_x86_64]
 
 zig builds the module, so there is nothing for a build backend to do: this writes the zip,
@@ -28,7 +28,7 @@ def interpreter_tag(module: Path) -> str:
     return f"cp{m[1]}"
 
 
-def metadata(project: dict, version: str, readme: str, license_name: str) -> str:
+def metadata(project: dict, version: str, readme: str, license_names: list[str]) -> str:
     lines = [
         "Metadata-Version: 2.4",
         f"Name: {project['name']}",
@@ -36,7 +36,7 @@ def metadata(project: dict, version: str, readme: str, license_name: str) -> str
         f"Summary: {project['description']}",
         *(f"Author-email: {a['name']} <{a['email']}>" for a in project["authors"]),
         f"License-Expression: {project['license']}",
-        f"License-File: {license_name}",
+        *(f"License-File: {n}" for n in license_names),
         *(f"Classifier: {c}" for c in project["classifiers"]),
         f"Requires-Python: {project['requires-python']}",
         *(f"Requires-Dist: {d}" for d in project["dependencies"]),
@@ -58,7 +58,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pyproject", type=Path, required=True)
     parser.add_argument("--readme", type=Path, required=True)
-    parser.add_argument("--license", type=Path, required=True)
+    parser.add_argument("--license", type=Path, action="append", required=True)
     parser.add_argument("--platform", default="manylinux_2_28_x86_64")
     args = parser.parse_args()
 
@@ -67,18 +67,17 @@ def main():
     python = interpreter_tag(args.module)
     tag = f"{python}-{python}-{args.platform}"
     dist_info = f"{name}-{args.version}.dist-info"
-    license_name = args.license.name
 
     files = {
         args.module.name: args.module.read_bytes(),
         f"{dist_info}/METADATA": metadata(
-            project, args.version, args.readme.read_text(), license_name
+            project, args.version, args.readme.read_text(), [f.name for f in args.license]
         ).encode(),
         f"{dist_info}/WHEEL": (
             "Wheel-Version: 1.0\nGenerator: lxdyn make_wheel.py\n"
             f"Root-Is-Purelib: false\nTag: {tag}\n"
         ).encode(),
-        f"{dist_info}/licenses/{license_name}": args.license.read_bytes(),
+        **{f"{dist_info}/licenses/{f.name}": f.read_bytes() for f in args.license},
     }
     record = [record_line(n, d) for n, d in files.items()] + [f"{dist_info}/RECORD,,"]
     files[f"{dist_info}/RECORD"] = ("\n".join(record) + "\n").encode()

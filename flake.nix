@@ -222,7 +222,7 @@
       };
       # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
       binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
-      # What a release attaches per target, for users without Nix or a container: xdyn and its license.
+      # What a release attaches per target, for users without Nix or a container: xdyn, its license and notices.
       mkBinaryArchive = triple:
         let
           name = binaryName triple;
@@ -231,6 +231,7 @@
           mkdir -p $out ${name}
           cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
           cp ${./LICENSE.md} ${name}/LICENSE.md
+          cp ${./NOTICE.md} ${name}/NOTICE.md
         '' + (if windows then ''
           # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
           ${pkgs.python3}/bin/python3 -c '
@@ -292,8 +293,10 @@
         created = commitDate;
         includeStorePaths = false;
         extraCommands = ''
-          mkdir -p usr/bin data
+          mkdir -p usr/bin usr/share/doc/lxdyn data
           cp ${xdyn-deploy}/bin/* usr/bin/
+          cp ${./LICENSE.md} usr/share/doc/lxdyn/LICENSE.md
+          cp ${./NOTICE.md} usr/share/doc/lxdyn/NOTICE.md
         '';
         config = {
           Entrypoint = [ "/usr/bin/xdyn" ];
@@ -334,20 +337,23 @@
         meta.description = "xdyn as an FMI 2.0 library, ${platform}";
       };
 
-      # The library plus xdyn-make-fmu, which packs a model with it: `xdyn-make-fmu ship.yml -o ship.fmu`.
       # An explicit gnu target takes zig's newest glibc, not build.zig's native 2.28 floor.
-      xdyn-fmu = (mkFmu {
-        pname = "xdyn-fmu"; triple = "x86_64-linux-gnu"; platform = "linux64";
+      xdyn-fmu-linux64 = mkFmu {
+        pname = "xdyn-fmu-linux64"; triple = "x86_64-linux-gnu"; platform = "linux64";
         target = "x86_64-linux-gnu.2.28";
-      })
-        .overrideAttrs (old: {
-          nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.makeWrapper ];
-          postInstall = ''
-            install -Dm644 -t $out/share/xdyn-fmu xdyn_wrapper_fmi/make_fmu.py
-            makeWrapper ${pkgs.python3}/bin/python3 $out/bin/xdyn-make-fmu \
-              --add-flags "$out/share/xdyn-fmu/make_fmu.py --library $out/lib/xdyn_fmu.so"
-          '';
-        });
+      };
+
+      # The library plus xdyn-make-fmu, which packs a model with it: `xdyn-make-fmu ship.yml -o ship.fmu`.
+      # Apart from the library, so a packer or notice edit re-copies files rather than recompiling it.
+      xdyn-fmu = pkgs.runCommandLocal "xdyn-fmu-${version}" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
+        mkdir -p $out
+        ln -s ${xdyn-fmu-linux64}/lib $out/lib
+        install -Dm644 ${./xdyn_wrapper_fmi/make_fmu.py} $out/share/xdyn-fmu/make_fmu.py
+        install -Dm644 ${./LICENSE.md} $out/share/xdyn-fmu/LICENSE.md
+        install -Dm644 ${./NOTICE.md} $out/share/xdyn-fmu/NOTICE.md
+        makeWrapper ${pkgs.python3}/bin/python3 $out/bin/xdyn-make-fmu \
+          --add-flags "$out/share/xdyn-fmu/make_fmu.py --library $out/lib/xdyn_fmu.so"
+      '';
 
       xdyn-fmu-win64 = mkFmu { pname = "xdyn-fmu-win64"; triple = "x86_64-windows-gnu"; platform = "win64"; };
 
@@ -357,7 +363,7 @@
         mkdir -p $dir/linux64 $dir/win64 $out
         cp ${xdyn-fmu}/lib/xdyn_fmu.so $dir/linux64/
         cp ${xdyn-fmu-win64}/lib/xdyn_fmu.dll $dir/win64/
-        cp ${xdyn-fmu}/share/xdyn-fmu/make_fmu.py $dir/
+        cp ${xdyn-fmu}/share/xdyn-fmu/{make_fmu.py,LICENSE.md,NOTICE.md} $dir/
         # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
         ${pkgs.python3}/bin/python3 -c '
         import pathlib, sys, zipfile
@@ -391,6 +397,7 @@
           runHook preInstall
           # Under its own name: a store path's basename carries the hash.
           cp ${./LICENSE.md} LICENSE.md
+          cp ${./NOTICE.md} NOTICE.md
           for so in $TMPDIR/prefix/python/*.so; do
             llvm-strip --strip-debug $so
             ${scrubStore "$so"}
@@ -401,7 +408,7 @@
             ! llvm-readelf -d $so | grep -qiE 'rpath|runpath' || { echo "$so carries an RPATH" >&2; exit 1; }
             ${pkgs.python3.interpreter} xdyn_wrapper_python/make_wheel.py $so --version ${release} --out $out \
               --pyproject xdyn_wrapper_python/pyproject.toml \
-              --readme ${./xdyn_wrapper_python/README.md} --license LICENSE.md
+              --readme ${./xdyn_wrapper_python/README.md} --license LICENSE.md --license NOTICE.md
           done
           [ "$(ls $out/*.whl | wc -l)" = ${toString (builtins.length wheelPythons)} ]
           runHook postInstall
@@ -472,6 +479,7 @@
           ${pkgs.python3}/bin/python3 -m zipfile -l ship.fmu > ship.list
           grep -q modelDescription.xml ship.list
           grep -q binaries/linux64/xdyn_fmu.so ship.list
+          grep -q documentation/licenses/NOTICE.md ship.list
           touch $out
         '';
         lint = pkgs.runCommandLocal "xdyn-lint" { src = xdynTestSource; nativeBuildInputs = [ pkgs.zig clangPinned ]; } ''
