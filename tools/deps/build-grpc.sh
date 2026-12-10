@@ -38,7 +38,8 @@ cmake_build "$SRC/grpc" grpc \
   -DgRPC_BUILD_GRPC_RUBY_PLUGIN=OFF \
   $GRPC_EXTRA
 
-# Captured, then tested, for the same reason as build-boost.sh's check.
+# Asserted positively: a negative grep passes when llvm-nm cannot run. Captured, then tested:
+# `llvm-nm | grep -q` breaks the pipe wherever SIGPIPE is ignored, as in the Nix sandbox.
 syms=$(llvm-nm "$DEPS/install/lib/libgrpc++.a")
 case $syms in
   *St3__1*) ;;
