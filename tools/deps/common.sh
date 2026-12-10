@@ -19,22 +19,18 @@ FLAVOR=${FLAVOR:-x86_64-linux-gnu}
 case $FLAVOR in
   x86_64-linux-gnu)
     ZIG_TARGET=x86_64-linux-gnu.2.28
-    B2_ARGS="architecture=x86 address-model=64"
     CMAKE_SYSTEM=Linux CMAKE_PROCESSOR=x86_64
     ;;
   x86_64-linux-musl)
     ZIG_TARGET=x86_64-linux-musl
-    B2_ARGS="architecture=x86 address-model=64"
     CMAKE_SYSTEM=Linux CMAKE_PROCESSOR=x86_64
     ;;
   aarch64-linux-musl)
     ZIG_TARGET=aarch64-linux-musl
-    B2_ARGS="architecture=arm address-model=64"
     CMAKE_SYSTEM=Linux CMAKE_PROCESSOR=aarch64
     ;;
   x86_64-windows-gnu)
     ZIG_TARGET=x86_64-windows-gnu
-    B2_ARGS="target-os=windows threadapi=win32 architecture=x86 address-model=64"
     CMAKE_SYSTEM=Windows CMAKE_PROCESSOR=AMD64
     # The pure-C boringssl: its Windows assembly is NASM, untried with zig's linker, and the
     # fallback costs nothing for xdyn's localhost gRPC.
@@ -75,11 +71,6 @@ export DEPS_NOWARN="-Wno-deprecated-declarations -Wno-cast-qual -Wno-c11-extensi
   -Wno-incompatible-pointer-types-discards-qualifiers -Wno-enum-enum-conversion
   -Wno-uninitialized-const-pointer ${NOWARN_TARGET-}"
 
-# b2 keys its object directories off the toolset name, so each flavor needs its own -- but the
-# triple's dashes cannot go in one: b2 splits `toolset=name-version` on the first dash. Strip
-# them. (The `zig` prefix is separate and also load-bearing; see build-boost.sh.)
-B2_TAG=$(echo "$FLAVOR" | tr -d -- '-')
-
 # Sources are shared by every flavor; only the install tree and the merged archives are per-flavor.
 # Keeping build trees out of $DEPS leaves it holding exactly what gets published.
 SRC=${XDYN_DEPS_SRC:-$REPO/libcxx-src}
@@ -88,15 +79,11 @@ BUILD=$SRC/build/$FLAVOR
 mkdir -p "$SRC" "$BUILD" "$DEPS/install/lib" "$DEPS/install/include"
 
 # Checked here rather than three components in, when cmake is missing and the error is a
-# shell's. `nix develop` alone carries neither cmake nor ninja: both went with the CMake lane
-# and nothing in `zig build` wants them. They live in the
-# .#deps shell, together with the emulators b2's cross configure probes need.
+# shell's. `nix develop` alone carries neither cmake nor ninja: nothing in `zig build` wants
+# them. They live in the .#deps shell.
 #
-# llvm-nm is in the list because build-boost.sh and build-grpc.sh assert on its output, and it
-# was undeclared for as long as these recipes have existed -- every shell that ever ran them
-# happened to carry it. In a sandbox that did not, the omission surfaced five steps in, on the
-# fourth build, and only because gRPC's assertion is written so that it fails when it cannot
-# run. Boost's was not, and passed. A tool an assertion depends on belongs in this list.
+# llvm-nm is in the list because build-grpc.sh asserts on its output: a tool an assertion
+# depends on belongs here, or the assertion fails five steps in.
 for tool in cmake ninja zig llvm-nm; do
   command -v "$tool" > /dev/null 2>&1 || {
     echo "tools/deps needs '$tool', which this shell does not provide." >&2
@@ -105,7 +92,7 @@ for tool in cmake ninja zig llvm-nm; do
   }
 done
 
-# cmake and b2 both exec these by name.
+# For a sub-build that execs a wrapper by name rather than by the path CMake was given.
 PATH=$HERE/bin:$PATH
 
 # gRPC find_program()s a HOST protoc and grpc_cpp_plugin for its own build-time codegen, and
@@ -157,9 +144,8 @@ fi
 # HDF5 1.14, yaml-cpp and gRPC's bundled zlib still declare.
 #
 # CMAKE_INSTALL_LIBDIR: an explicit -target leaves CMAKE_LIBRARY_ARCHITECTURE empty, and
-# GNUInstallDirs then falls back to lib64 on any 64-bit target. b2 installs to lib regardless,
-# so leaving this unset splits the closure across two directories and merge-deps.sh silently
-# merges Boost alone.
+# GNUInstallDirs then falls back to lib64 on any 64-bit target, where merge-deps.sh finds
+# nothing.
 #
 # -Wno-author: the deprecation notices CMake addresses to protobuf's and re2's own authors.
 # -Wno-unused-cli: the same flags go to every project and flavor, and not each one reads

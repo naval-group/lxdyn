@@ -29,10 +29,9 @@
       sandboxPrelude = ''
         export HOME=$TMPDIR/home
         export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
-        export WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all
-        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME $WINEPREFIX
+        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
 
-        # Copied, since the recipes build inside $SRC. u+w keeps the exec bit b2's bootstrap needs.
+        # Copied writable, since the recipes build inside $SRC.
         export XDYN_DEPS_SRC=$TMPDIR/src
         mkdir -p $XDYN_DEPS_SRC
         cp -r ${inputs.src-yaml-cpp}   $XDYN_DEPS_SRC/yaml-cpp
@@ -63,12 +62,12 @@
         meta.description = "protoc and grpc_cpp_plugin for the build machine, static";
       };
 
-      mkClosure = { triple, host ? null, emulators ? [ ], steps ? null }:
+      mkClosure = { triple, host ? null, steps ? null }:
         pkgs.stdenvNoCC.mkDerivation {
           pname = "libcxx-deps-${triple}";
           version = "1.85.1-1.92.0-2.2.0";   # grpc-boost-hdf5
           src = depsRecipes;
-          nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ] ++ emulators;
+          nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
           # Fixup's binutils strip silently skips foreign-target archives.
           dontFixup = true;
           buildPhase = ''
@@ -87,7 +86,7 @@
       closures = {
         host-tools = hostTools;
 
-        # Sandbox smoke test: boost is the b2 step, gRPC (the hours) is left out.
+        # Sandbox smoke test: gRPC (the hours) is left out.
         probe = mkClosure {
           triple = "x86_64-linux-gnu";
           host = hostTools;
@@ -96,17 +95,8 @@
 
         libcxx-deps-x86_64-linux-gnu = mkClosure { triple = "x86_64-linux-gnu"; host = hostTools; };
         libcxx-deps-x86_64-linux-musl = mkClosure { triple = "x86_64-linux-musl"; host = hostTools; };
-        # b2 runs its configure probes, so foreign targets need their emulator.
-        libcxx-deps-aarch64-linux-musl = mkClosure {
-          triple = "aarch64-linux-musl";
-          host = hostTools;
-          emulators = [ pkgs.qemu ];
-        };
-        libcxx-deps-x86_64-windows-gnu = mkClosure {
-          triple = "x86_64-windows-gnu";
-          host = hostTools;
-          emulators = [ pkgs.wine64 ];
-        };
+        libcxx-deps-aarch64-linux-musl = mkClosure { triple = "aarch64-linux-musl"; host = hostTools; };
+        libcxx-deps-x86_64-windows-gnu = mkClosure { triple = "x86_64-windows-gnu"; host = hostTools; };
       };
 
       # The published closures, by the tag and hashes in assets.sha256.
@@ -602,7 +592,7 @@
         # cmake, ninja and nasm exist only to build a closure on the host, so no closure is set.
         # gRPC turns BoringSSL's assembly off under Ninja when it finds no nasm, on every target,
         # though only Windows' is NASM syntax.
-        deps = (withRunners toolsShell).overrideAttrs (old: {
+        deps = toolsShell.overrideAttrs (old: {
           # curl: fetch-sources.sh downloads Boost. .bin, so none of curl's headers or libraries reach the shell.
           nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.cmake pkgs.ninja pkgs.nasm pkgs.curl.bin ];
           shellHook = old.shellHook + ''

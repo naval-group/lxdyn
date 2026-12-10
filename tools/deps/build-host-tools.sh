@@ -8,10 +8,10 @@
 # as its interpreter, a sandbox root has no /lib64, and it dies before main -- which is true of
 # the native flavor too, so this is not a cross-only concern.
 #
-# Static musl answers both. The target follows `uname -m` rather than naming x86_64, the same way
-# fetch-sources.sh bootstraps b2: these are host tools and the host is whatever is running. Built
-# from the same grpc tree every flavor compiles against, so the gencode matches the libprotobuf
-# it will be compiled against -- which is the reason a system protoc cannot be used here.
+# Static musl answers both. The target follows `uname -m` rather than naming x86_64: these are
+# host tools and the host is whatever is running. Built from the same grpc tree every flavor
+# compiles against, so the gencode matches the libprotobuf it will be compiled against -- which
+# is the reason a system protoc cannot be used here.
 set -e
 _here=$(cd "$(dirname "$0")" && pwd)
 XDYN_DEPS_HOST=${XDYN_DEPS_HOST:-$(cd "$_here/../.." && pwd)/host-tools}
