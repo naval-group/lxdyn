@@ -35,7 +35,7 @@ pub fn addStubs(b: *std.Build) Stubs {
 pub fn addSources(ctx: *const root.Ctx, m: *std.Build.Module, names: []const []const u8) void {
     const b = ctx.b;
     // No -Werror: protoc's output is not ours to keep clean.
-    const flags = ctx.withDebug(&.{ "-std=gnu++17", "-fPIC" });
+    const flags = ctx.withDebug(&.{ "-std=gnu++23", "-fPIC" });
     for (names) |name| {
         m.addCSourceFile(.{ .file = ctx.codegen.proto_messages.path(b, b.fmt("{s}.pb.cc", .{name})), .flags = flags });
         m.addCSourceFile(.{ .file = ctx.codegen.proto_services.path(b, b.fmt("{s}.grpc.pb.cc", .{name})), .flags = flags });

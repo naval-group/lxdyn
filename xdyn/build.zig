@@ -28,7 +28,7 @@ pub const warning_flags = [_][]const u8{
 
 // The hand-written C++ flag set, shared by every component.
 pub fn cppFlags(ctx: *const root.Ctx) []const []const u8 {
-    return root.concat(ctx.b, ctx.withDebug(&.{ "-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-fPIC" }), &warning_flags);
+    return root.concat(ctx.b, ctx.withDebug(&.{ "-std=gnu++23", "-Wall", "-Wextra", "-Werror", "-fPIC" }), &warning_flags);
 }
 
 pub fn addSources(ctx: *const root.Ctx, lib: *std.Build.Module) void {
