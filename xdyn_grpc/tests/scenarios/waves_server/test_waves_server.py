@@ -1,12 +1,21 @@
-import os
+"""xdyn's own C++ Airy wave server, called by the Python client: the one scenario where xdyn is
+the gRPC server and Python the client."""
+
 import unittest
 
 import grpc
 import numpy as np
+import pytest
 
 from xdyngrpc.waves.client import LOGGER, Waves
 
-WAVES_SERVER_URL = os.environ.get("waves_server_url", "localhost:50051")
+WAVES_SERVER_URL = "localhost:50051"
+
+
+@pytest.fixture(autouse=True)
+def waves_server(serve, xdyn):
+    serve("waves_server", *xdyn, "serve-waves", "-p", "50051", port=50051)
+
 
 DATA_NO_ENV = """
 rotations convention: [psi, theta', phi'']
@@ -233,6 +242,3 @@ class AiryWaveGrpcServerTest(unittest.TestCase):
             for key in ("a", "k", "omega", "psi", "phase"):
                 assert key in spectrum
 
-
-if __name__ == "__main__":
-    unittest.main()

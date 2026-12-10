@@ -47,7 +47,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 ## Traps
 
 - **`zig build` installs into `zig-out/`, which nothing reads.** Use `mise run zig:build` (`--prefix build/<triple>`).
-- **`zig build test` installs nothing.** The integration lanes depend on `zig:build` for that reason: without it every scenario exits 127.
+- **`zig build test` installs nothing.** The integration lanes depend on `zig:build` for that reason: without it every CLI and scenario test fails on a missing xdyn.
 - **Debug builds use `-Ddebug` (`mise run zig:debug`), never `-Doptimize=Debug`.** `mise run gdb` and `.gdbinit` expect the former.
 - **Never check a cross target with `zig build test -Dtarget=...`.** On a host with `binfmt_misc` handlers it passes without qemu or wine. Use `mise run cross` in `nix develop .#cross`.
 - **Every lane runs uv with `UV_LOCKED=1`, so a stale lock fails it.** After editing a `pyproject.toml`, run `UV_LOCKED=0 uv lock --project <folder>`: `uv lock` refuses to rewrite the lock wherever mise's environment sets the variable.

@@ -1,11 +1,11 @@
-"""Integration tests for gRPC model exchange."""
+"""xdyn as a gRPC model-exchange server: state derivatives rather than integration."""
 # pylint: disable=C0111, invalid-name, old-style-class
 
 import logging
-import os
 import unittest
 
 import grpc
+import pytest
 
 from xdyngrpc.modelexchange import ModelExchangeEuler, ModelExchangeRequestEuler
 
@@ -24,10 +24,15 @@ LOGGER.setLevel(logging.INFO)
 EPS = 1e-6
 
 
+@pytest.fixture(autouse=True)
+def xdyn_server(serve, xdyn):
+    serve("xdyn", *xdyn, "serve-me", "tutorial_01_falling_ball.yml", "--grpc", "-p", "9002", port=9002)
+
+
 class Tests(unittest.TestCase):
     """All unit tests."""
 
-    xdyn = ModelExchangeEuler(os.environ.get("xdyn_server_url", "localhost:9002"))
+    xdyn = ModelExchangeEuler("localhost:9002")
     d_dt = {}
     initial_state: dict[str, float] = {}
 
@@ -95,6 +100,3 @@ class Tests(unittest.TestCase):
         request.states.q[:] = [0]
         self.xdyn.xdyn_stub.dx_dt_euler_321(request)  # This should succeed
 
-
-if __name__ == "__main__":
-    unittest.main()

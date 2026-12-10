@@ -65,7 +65,7 @@ description = "Run xdyn as a black box: the CLI scenarios and the JSON cosimulat
 depends = ["zig:build"]
 run = """
 uv run --quiet --script integration_tests/cli/test_cli.py
-sh integration_tests/json_cosim/run.sh
+uv run --quiet --script integration_tests/json_cosim/test_json_cosim.py
 """
 
 [tasks."grpc:stubs"]
@@ -85,14 +85,9 @@ done
 '''
 
 [tasks."grpc:test"]
-description = "Run xdyngrpc's unit tests, then its scenarios against xdyn"
+description = "Run xdyngrpc's unit tests and its scenarios against xdyn"
 depends = ["zig:build", "grpc:stubs"]
-run = '''
-uv run --directory xdyn_grpc pytest -q
-for s in xdyn_grpc/tests/scenarios/*/run.sh; do
-    uv run --project xdyn_grpc sh "$s" || exit 1
-done
-'''
+run = "uv run --directory xdyn_grpc pytest -q"
 
 [tasks."deploy:image"]
 description = "Build the lxdyn deploy image with Nix and load it into podman or docker"

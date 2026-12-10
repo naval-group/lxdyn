@@ -1,11 +1,12 @@
-"""Integration tests for gRPC model exchange."""
+"""xdyn as a gRPC model-exchange server, on a model with a GM (metacentric height) output."""
 # pylint: disable=C0111, invalid-name, old-style-class
 
 import copy
 import logging
 import math
-import os
 import unittest
+
+import pytest
 
 from xdyngrpc.modelexchange import ModelExchangeEuler
 
@@ -23,10 +24,15 @@ LOGGER.setLevel(logging.INFO)
 EPS = 1e-6
 
 
+@pytest.fixture(autouse=True)
+def xdyn_server(serve, xdyn):
+    serve("xdyn", *xdyn, "serve-me", "tutorial_15_gm.yml", "--grpc", "-p", "9002", port=9002)
+
+
 class Tests(unittest.TestCase):
     """All unit tests."""
 
-    xdyn = ModelExchangeEuler(os.environ.get("xdyn_server_url", "localhost:9002"))
+    xdyn = ModelExchangeEuler("localhost:9002")
     def setUp(self):
         self.initial_state: dict[str, float] = {
             "t": 2,
@@ -62,6 +68,3 @@ class Tests(unittest.TestCase):
             self.d_dt(state1)["extra_observations"]["GM(TestShip)"] != gm_t0
         ), "GM should have changed."
 
-
-if __name__ == "__main__":
-    unittest.main()

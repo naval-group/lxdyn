@@ -1,17 +1,33 @@
 # /// script
 # requires-python = "==3.14.*"
-# dependencies = ["websocket-client"]
+# dependencies = ["pytest", "websocket-client"]
 #
 # [tool.uv]
 # python-preference = "only-managed"
 # ///
-"""Integration tests for JSON + websocket cosimulation."""
+"""The websocket + JSON cosimulation API: the conversation of xdyn_grpc/tests/scenarios/cosim, over
+the other transport.
+
+    uv run --script integration_tests/json_cosim/test_json_cosim.py [-k time_vector]
+
+$XDYN is the command under test, `mise run zig:build`'s xdyn by default. It may carry a
+runner: XDYN="qemu-aarch64 path/to/xdyn".
+"""
 
 import json
 import logging
 import os
+import shlex
+import shutil
+import socket
+import subprocess
+import sys
+import time
 import unittest
+from collections.abc import Iterator
+from pathlib import Path
 
+import pytest
 import websocket
 
 SERVICE_NAME = "xdyn-client"
@@ -24,12 +40,51 @@ logging.basicConfig(
 LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
 
+REPO = Path(__file__).resolve().parents[2]
+
+
+def default_xdyn() -> str:
+    build = subprocess.run(["sh", REPO / "tools/build-dir.sh"], capture_output=True, text=True, check=True)
+    return f"{build.stdout}/bin/xdyn"
+
+
+XDYN = shlex.split(os.environ.get("XDYN") or default_xdyn())
+
+
+def accepts(port: int) -> bool:
+    with socket.socket() as s:
+        s.settimeout(1)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+@pytest.fixture(autouse=True)
+def xdyn_server(tmp_path: Path) -> Iterator[None]:
+    # xdyn binds with SO_REUSEPORT, so a leftover server would answer in place of this one.
+    assert not accepts(9002), "port 9002 is already in use, by a server an earlier run left?"
+    shutil.copytree(REPO / "test_data/tutorials", tmp_path, dirs_exist_ok=True)
+    log = tmp_path / "xdyn.log"
+    with log.open("wb") as out:
+        server = subprocess.Popen(
+            [*XDYN, "serve-cs", "tutorial_01_falling_ball.yml", "--dt", "0.1", "-p", "9002"],
+            cwd=tmp_path, stdout=out, stderr=subprocess.STDOUT,
+        )
+    try:
+        deadline = time.monotonic() + 20
+        while not accepts(9002):
+            assert server.poll() is None and time.monotonic() < deadline, f"xdyn is not listening on 9002:\n{log.read_text()}"
+            time.sleep(0.05)
+        yield
+    finally:
+        # xdyn ignores SIGTERM.
+        server.kill()
+        server.wait()
+
 
 class Cosim:
     """Launch cosimulation steps. Wrapper arround json+ws."""
 
     def __init__(self):
-        self.xdyn_server_url = os.environ.get('xdyn_server_url', 'ws://localhost:9002')
+        self.xdyn_server_url = 'ws://localhost:9002'
 
     def step(self, state, Dt, requested_output):
         """Run a cosimulation step."""
@@ -135,4 +190,6 @@ class Tests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    basetemp = REPO / "build/scratch/integration-tests/json_cosim"
+    basetemp.parent.mkdir(parents=True, exist_ok=True)
+    sys.exit(pytest.main([__file__, "-p", "no:cacheprovider", f"--basetemp={basetemp}", *sys.argv[1:]]))

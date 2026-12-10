@@ -1,19 +1,24 @@
-"""Integration tests for gRPC cosimulation."""
+"""xdyn as a gRPC cosimulation server, driven by the Python client, with no model server."""
 
-import os
 import unittest
 
 import grpc
+import pytest
 
 from xdyngrpc.cosimulation import CosimulationEuler, CosimulationRequestEuler
 
 EPS = 1E-6
 
 
+@pytest.fixture(autouse=True)
+def xdyn_server(serve, xdyn):
+    serve("xdyn", *xdyn, "serve-cs", "tutorial_01_falling_ball.yml", "--grpc", "--dt", "0.1", "-p", "9002", port=9002)
+
+
 class Tests(unittest.TestCase):
     """All unit tests."""
 
-    cosim = CosimulationEuler(os.environ.get('xdyn_server_url', 'localhost:9002'))
+    cosim = CosimulationEuler("localhost:9002")
     res = {}
 
     def setUp(self):
@@ -109,6 +114,3 @@ class Tests(unittest.TestCase):
         request.states.q[:] = [0]
         self.cosim.xdyn_stub.step_euler_321(request)  # This should succeed
 
-
-if __name__ == '__main__':
-    unittest.main()
