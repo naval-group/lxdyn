@@ -4,6 +4,9 @@ install
 /zig-out/
 
 /demos/
+/test_data/tutorials/*.csv
+/test_data/tutorials/*.h5
+/test_data/tutorials/*.json
 /compile_commands.json
 
 *.o
