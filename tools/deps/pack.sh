@@ -116,8 +116,12 @@ chmod -R u+w "$STAGE"
 if [ "$STRIP" != 0 ]; then
     staged=$STAGE/${MEASURED#"$DEPS"/}
     before=$(stat -c %s "$staged")
+    # On COFF, llvm-strip leaves .llvm_addrsig naming symbols it renumbered, and lld-link then
+    # rejects the archive in every link without debug info, the stripped FMU's included.
+    strip_args=--strip-debug
+    case $FLAVOR in *windows*) strip_args="$strip_args --remove-section=.llvm_addrsig" ;; esac
     # Anything failing is a real failure and is allowed to stop the pack: no `|| true`.
-    find "$STAGE" -type f \( -name '*.a' -o -perm -u+x \) -exec llvm-strip --strip-debug {} +
+    find "$STAGE" -type f \( -name '*.a' -o -perm -u+x \) -exec llvm-strip $strip_args {} +
     after=$(stat -c %s "$staged")
     # Trust the size, not the exit status. Every archive here is >80% debug info; anything
     # above half its original size means the stripper walked over it without doing anything.
