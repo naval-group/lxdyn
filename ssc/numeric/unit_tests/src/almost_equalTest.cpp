@@ -44,6 +44,26 @@ TEST_F(almost_equalTest, example)
     }
 }
 
+TEST_F(almost_equalTest, nan_equals_nothing_and_both_zeros_are_equal)
+{
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    ASSERT_FALSE(almost_equal(nan, nan));
+    ASSERT_FALSE(almost_equal(0.0, nan));
+    ASSERT_TRUE(almost_equal(0.0, -0.0));
+    ASSERT_TRUE(almost_equal(-0.0, one_ULP_more(0.0)));
+    ASSERT_TRUE(almost_equal(1.0F, std::nextafter(1.0F, 2.0F)));
+    ASSERT_FALSE(almost_equal(1.0F, 1.0F + 5 * std::numeric_limits<float>::epsilon()));
+}
+
+TEST_F(almost_equalTest, within_ulps_counts_representable_values_across_zero)
+{
+    double x = -2 * std::numeric_limits<double>::denorm_min();
+    for (size_t i = 0; i < 32; ++i)
+        x = one_ULP_more(x);
+    ASSERT_TRUE(within_ulps(-2 * std::numeric_limits<double>::denorm_min(), x, 32));
+    ASSERT_FALSE(within_ulps(-2 * std::numeric_limits<double>::denorm_min(), one_ULP_more(x), 32));
+}
+
 double almost_equalTest::one_ULP_less(const double x) const
 {
     return nextafter(x, -std::numeric_limits<double>::max());
