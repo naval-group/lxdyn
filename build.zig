@@ -167,7 +167,7 @@ fn pinnedDir(b: *std.Build, name: []const u8, env: []const u8, what: []const u8,
 pub const Upstream = struct { lib: *std.Build.Step.Compile, includes: []const []const u8 };
 
 // The standard xdyn compiles at, which a C++ library and its users share.
-const upstream_flags = [_][]const u8{"-std=gnu++17"};
+const upstream_flags = [_][]const u8{"-std=gnu++23"};
 
 fn upstreamModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode) *std.Build.Module {
     // PIC, since the Python module and the FMU are shared libraries.

@@ -37,7 +37,7 @@ fn flags(ctx: *const root.Ctx) Flags {
         // SSC's 11 misleading-indentation sites are all in .cpp files, so suppressing them here stays out of xdyn's headers.
         .cpp = root.concat(b, ctx.cpp_flags, &.{"-Wno-misleading-indentation"}),
         .c = root.concat(b, ctx.withDebug(&.{ "-std=gnu11", "-Wall", "-Wextra", "-Werror", "-fPIC" }), &xdyn.warning_flags),
-        .ws = ctx.withDebug(&([_][]const u8{ "-std=gnu++17", "-Wall", "-Wextra", "-Werror", "-fPIC" } ++ websocketpp_defines ++
+        .ws = ctx.withDebug(&([_][]const u8{ "-std=gnu++23", "-Wall", "-Wextra", "-Werror", "-fPIC" } ++ websocketpp_defines ++
             [_][]const u8{ "-isystem", "external/websocketpp" })),
     };
 }
