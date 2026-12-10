@@ -208,15 +208,6 @@ PYTHONPATH="$SO_DIR" uv run --project xdyn_wrapper_python --group doc sphinx-bui
 echo "OK -> $OUT/html/index.html"
 '''
 
-[tasks."doc:cpp"]
-description = "Build the C++ API reference with Doxygen -> build/doc/doxygen/html/"
-run = '''
-set -e
-mkdir -p build/doc/doxygen
-doxygen tools/doxygen/Doxyfile
-echo "OK -> $PWD/build/doc/doxygen/html/index.html"
-'''
-
 [tasks."python:lint"]
 description = "Check every Python project with ruff and ty"
 run = '''

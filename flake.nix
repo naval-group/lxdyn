@@ -143,7 +143,6 @@
         filter = path: _type:
           let rel = pkgs.lib.removePrefix "${self}/" path; in
           !(pkgs.lib.hasPrefix ".github" rel)
-          && !(pkgs.lib.hasPrefix "tools/doxygen" rel)
           && !(pkgs.lib.hasSuffix ".md" rel);
       };
       # What ships is built from a tree without the tests, so it cannot come to depend on them.
@@ -525,7 +524,6 @@
             pkgs.git            # the release tasks read the tag with git describe
             pkgs.uv             # owns the interpreters: a nixpkgs python leaks PYTHONPATH
             pkgs.gdb
-            pkgs.doxygen
             pkgs.llvm           # llvm-nm/llvm-strip read every target, unlike binutils
             pkgs.zstd
             clangPinned         # clang-tidy, clang-format and clangd, at zig's clang version
