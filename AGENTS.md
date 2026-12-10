@@ -3,7 +3,7 @@
 ## Rules
 
 - No AI-generated prose in issues or pull requests. A human explains the problem and the fix; generated code is fine if a human can defend it.
-- Never add `pkgs.boost`, `pkgs.grpc`, `pkgs.hdf5` or `pkgs.binutils` to the devShell. They are libstdc++ builds, and mixing them with libc++ causes link failures far from the cause. The C++ libraries come only from the closures, which reach `zig build` by path.
+- Never add `pkgs.boost`, `pkgs.grpc`, `pkgs.hdf5` or `pkgs.binutils` to the devShell. They are libstdc++ builds, and mixing them with libc++ causes link failures far from the cause. The C++ libraries come only from the closures and the trees the flake pins, which reach `zig build` by path.
 - `ssc/`, `proto/` and `xdyn_grpc/` are lxdyn's own code: fix defects there directly. `external/` is vendored third-party code: list any edit in that tree's `PROVENANCE.md`.
 - Comments explain why, never what. No dates or changelog notes in comments.
 

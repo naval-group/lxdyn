@@ -86,7 +86,7 @@ const Db = struct {
 
     fn addSource(db: *Db, common: []const []const u8, file: LazyPath, flags: []const []const u8, language: ?std.Build.Module.CSourceLanguage) void {
         const b = db.ctx.b;
-        // A generated source is protoc's.
+        // A generated source is protoc's; one outside the tree is an upstream library's.
         const sub_path = switch (file) {
             .src_path => |src| src.sub_path,
             else => return,

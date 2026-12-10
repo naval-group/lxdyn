@@ -73,18 +73,17 @@ pub fn addExecutable(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) voi
     b.installArtifact(exe);
 }
 
-// run_all_tests, with gtest and gmock from the closure: `zig build test`.
+// run_all_tests: `zig build test`.
 // Returns the `test` step, which SSC's suite joins.
 pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Build.Step {
     const b = ctx.b;
-    const m = ctx.module(.{});
+    const m = ctx.module(.{ .tests = true });
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
     // Absolute, so a test finds its fixtures wherever the suite is started from; XDYN_TEST_DATA_DIR
     // in the environment overrides it where the suite runs on another machine.
     const test_data = b.fmt("-DXDYN_TEST_DATA_DIR=\"{s}\"", .{root.fromRoot(b, "test_data")});
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = unitTestSources(b), .flags = root.concat(b, ctx.cpp_flags, &.{test_data}) });
     m.linkLibrary(libxdyn);
-    m.addObjectFile(.{ .cwd_relative = b.fmt("{s}/libxdyndeps_test.a", .{ctx.deps_root}) });
     ctx.linkDeps(m);
 
     const exe = b.addExecutable(.{ .name = "run_all_tests", .root_module = m });

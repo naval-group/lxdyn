@@ -7,19 +7,19 @@
 #
 # What goes in is what a consumer reads, and nothing else. A closure is what gets linked:
 #
-#   libxdyndeps_core.a, libxdyndeps_test.a   what build.zig links
-#   install/include                          what build.zig compiles against
+#   libxdyndeps_core.a   what build.zig links
+#   install/include      what build.zig compiles against
 #
 # The host tools are what runs during the build: the static protoc and grpc_cpp_plugin from
 # build-host-tools.sh, built from the same gRPC tree as the closures, so their gencode matches
 # every closure's libprotobuf. One asset per build machine, whatever the target.
 #
 # install/lib is deliberately absent: merge-deps.sh has already folded those thirty-odd
-# archives into the two above, and they are most of the 11 GB build tree. install/bin is too:
+# archives into the one above, and they are most of the 11 GB build tree. install/bin is too:
 # a closure's own protoc is dynamic, and the host tools replace it.
 #
 # Debug info is stripped. The asset feeds every `nix develop` and CI, neither
-# of which steps into boost, and it is a ~9x difference on every download. XDYN_PACK_STRIP=0
+# of which steps into a dependency, and it is a ~9x difference on every download. XDYN_PACK_STRIP=0
 # keeps it, for anyone who does want to debug into the closure.
 set -e
 FLAVOR=${1:-x86_64-linux-gnu}
@@ -104,7 +104,7 @@ if [ "$FLAVOR" = host-tools ]; then
     cp "$DEPS/install/bin/protoc" "$DEPS/install/bin/grpc_cpp_plugin" "$STAGE/install/bin/"
 else
     mkdir -p "$STAGE/install"
-    cp "$DEPS/libxdyndeps_core.a" "$DEPS/libxdyndeps_test.a" "$STAGE/"
+    cp "$DEPS/libxdyndeps_core.a" "$STAGE/"
     cp -a "$DEPS/install/include" "$STAGE/install/"
 fi
 

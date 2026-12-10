@@ -91,7 +91,7 @@ fn headersIn(b: *std.Build, dir: []const u8) []const []const u8 {
 pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile, test_step: *std.Build.Step) void {
     const b = ctx.b;
     const f = flags(ctx);
-    const m = ctx.module(.{});
+    const m = ctx.module(.{ .tests = true });
     m.addSystemIncludePath(b.path("external/websocketpp"));
     for (tested) |name| {
         const src = b.pathJoin(&.{ "ssc", name, "unit_tests", "src" });
@@ -101,7 +101,6 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile, test_ste
     }
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
     m.linkLibrary(libxdyn);
-    m.addObjectFile(.{ .cwd_relative = b.fmt("{s}/libxdyndeps_test.a", .{ctx.deps_root}) });
     ctx.linkDeps(m);
 
     const exe = b.addExecutable(.{ .name = "run_ssc_tests", .root_module = m });
