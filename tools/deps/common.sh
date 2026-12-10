@@ -141,7 +141,7 @@ else
 fi
 
 # CMAKE_POLICY_VERSION_MINIMUM: CMake 4 refuses the pre-3.5 cmake_minimum_required that
-# HDF5 1.14, yaml-cpp and gRPC's bundled zlib still declare.
+# HDF5 1.14 and gRPC's bundled zlib still declare.
 #
 # CMAKE_INSTALL_LIBDIR: an explicit -target leaves CMAKE_LIBRARY_ARCHITECTURE empty, and
 # GNUInstallDirs then falls back to lib64 on any 64-bit target, where merge-deps.sh finds

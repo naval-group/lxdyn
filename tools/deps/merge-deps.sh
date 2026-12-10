@@ -1,7 +1,5 @@
 #!/bin/sh
-# Merge the closure into two archives:
-#   libxdyndeps_core.a  everything except gtest/gmock -- linked by every target
-#   libxdyndeps_test.a  gtest and gmock -- linked by the test runner only
+# Merge the closure into one archive, libxdyndeps_core.a, which every target links.
 # The abseil/gRPC graph is circular and lld resolves on demand inside a single archive. Getting
 # thirty separate .a files into a working order is the alternative.
 set -e
@@ -10,31 +8,15 @@ FLAVOR=${1:-x86_64-linux-gnu}
 
 LIB=$DEPS/install/lib
 
-mri() {  # $1 = archive to write, $2... = archives to absorb
-  out=$1
-  shift
-  rm -f "$out"
-  { echo "create $out"
-    for a in "$@"; do echo "addlib $a"; done
-    echo save
-    echo end
-  } | zig ar -M
-}
-
 # *.dll.a is excluded because the bundled zlib builds a DLL unconditionally, and merging its
 # import library would bind every executable to a DLL at runtime.
-# *_main is excluded on both sides: it defines a main() that collides with every executable's
-# own, and which flavors install one differs.
-core=$(ls "$LIB"/*.a \
-       | grep -vE 'libg(test|mock)(_main)?\.a$' \
-       | grep -v '\.dll\.a$')
+core=$(ls "$LIB"/*.a | grep -v '\.dll\.a$')
 
-mri "$DEPS/libxdyndeps_core.a" $core
-mri "$DEPS/libxdyndeps_test.a" "$LIB/libgtest.a" "$LIB/libgmock.a"
+rm -f "$DEPS/libxdyndeps_core.a"
+{ echo "create $DEPS/libxdyndeps_core.a"
+  for a in $core; do echo "addlib $a"; done
+  echo save
+  echo end
+} | zig ar -M
 
-# Captured, then tested, for the same reason as build-grpc.sh's check.
-members=$(zig ar t "$DEPS/libxdyndeps_core.a")
-case $members in
-  *gtest* | *gmock*) echo "merge: gtest leaked into the core archive" >&2; exit 1 ;;
-esac
-echo "$FLAVOR core: $(printf '%s\n' "$members" | wc -l) members"
+echo "$FLAVOR core: $(zig ar t "$DEPS/libxdyndeps_core.a" | wc -l) members"
