@@ -1,10 +1,3 @@
-/*
- * KinematicTreeTest.cpp
- *
- * \date 23 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/KinematicTreeTest.hpp"
 
 #include "ssc/kinematics/KinematicTree.hpp"

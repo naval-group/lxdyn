@@ -1,10 +1,3 @@
-/*
- * RudderForceModel.cpp
- *
- *  Created on: Jan 29, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/RudderForceModel.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * SplineVariableStep.hpp
- *
- * \date 9 sept. 2013, 10:47:42
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
@@ -20,7 +13,7 @@ public:
     using Exception::Exception;
 };
 
-/** \author cec
+/**
  *  \ingroup interpolation
  *  \brief Performs a cubic spline interpolation for non-equidistant abscissae
  *  \section ex1 Example

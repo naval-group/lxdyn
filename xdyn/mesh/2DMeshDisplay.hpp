@@ -1,10 +1,3 @@
-/*
- * 2DMeshDisplay.hpp
- *
- *  Created on: Mar 4, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/mesh/ClosingFacetComputer.hpp"

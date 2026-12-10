@@ -1,10 +1,3 @@
-/*
- * ClenshawCurtis.hpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/integrate/QuadPack.hpp"

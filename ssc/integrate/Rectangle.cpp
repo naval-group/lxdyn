@@ -1,10 +1,3 @@
-/*
- * Rectangle.cpp
- *
- * \date Nov 28, 2014
- * \author cec
- */
-
 #include "ssc/integrate/Rectangle.hpp"
 
 #include <cmath>

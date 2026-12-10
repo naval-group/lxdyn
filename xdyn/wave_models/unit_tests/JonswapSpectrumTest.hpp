@@ -1,10 +1,3 @@
-/*
- * JonswapSpectrumTest.hpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

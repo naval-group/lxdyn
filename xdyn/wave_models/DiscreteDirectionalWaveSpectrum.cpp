@@ -1,10 +1,3 @@
-/*
- * DiscreteDirectionalWaveSpectrum.cpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/DiscreteDirectionalWaveSpectrum.hpp"
 
 #include <cmath>

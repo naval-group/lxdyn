@@ -1,10 +1,3 @@
-/*
- * JonswapSpectrumTest.cpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/JonswapSpectrumTest.hpp"
 
 #include <cmath>

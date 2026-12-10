@@ -1,9 +1,3 @@
-/*
- * check_input_yaml.cpp
- *
- *  Created on: May 23, 2014
- *      Author: cady
- */
 #include "xdyn/yaml_parser/check_input_yaml.hpp"
 
 #include <algorithm>

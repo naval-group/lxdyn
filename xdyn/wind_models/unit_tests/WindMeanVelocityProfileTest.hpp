@@ -1,10 +1,3 @@
-/*
- * WindMeanVelocityProfileTest.hpp
- *
- *  Created on: 7 déc. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

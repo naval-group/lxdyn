@@ -1,10 +1,3 @@
-/*
- * DataSource.cpp
- *
- * \date 13 mars 2013, 15:31:43
- * \author cec
- */
-
 #include "ssc/data_source/DataSource.hpp"
 
 #include <iostream>
@@ -209,8 +202,7 @@ void ssc::data_source::DataSource::update_dependencies()
     }
 }
 
-/** \author cec
- *  \date 21 août 2013, 16:34:06
+/**
  *  \brief Registers a derivative: the corresponding variable is added to the
  *  list of states. The order in which this list is sorted corresponds to the
  *  order in which successive calls to define_derivative were made.
@@ -244,8 +236,7 @@ void ssc::data_source::DataSource::define_derivative(
     state_names.push_back(std::make_pair(state_name, derivative_name));
 }
 
-/** \author cec
- *  \date 21 août 2013, 16:42:17
+/**
  *  \brief Computes the derivatives of all state variables in the DataSource
  *  \returns A vector of doubles containing all the values of the state variables
  *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest get_derivatives_example
@@ -267,8 +258,7 @@ void ssc::data_source::DataSource::get_derivatives(
     }
 }
 
-/** \author cec
- *  \date 21 août 2013, 16:50:03
+/**
  *  \brief Sets the values of the state variables.
  *  \returns Nothing.
  *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest set_derivatives_example
@@ -287,8 +277,7 @@ void ssc::data_source::DataSource::set_states(const std::vector<double>& v)
     }
 }
 
-/** \author cec
- *  \date 22 août 2013, 09:53:53
+/**
  *  \brief Get the names of all the states in the DataSource
  *  \returns A vector of state names, sorted in the same order as set_states &
  * get_state_derivatives.
@@ -304,8 +293,7 @@ std::vector<std::string> ssc::data_source::DataSource::get_state_names() const
     return ret;
 }
 
-/** \author cec
- *  \date 25 mars 2014, 18:24
+/**
  *  \brief Get the current value of all states
  *  \returns A vector of state state values, sorted in the same order as set_states &
  * get_state_derivatives.
@@ -320,8 +308,7 @@ std::vector<double> ssc::data_source::DataSource::get_states()
     return ret;
 }
 
-/** \author cec
- *  \date 22 août 2013, 12:23:32
+/**
  *  \returns All the signals currently in the DataSource
  *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
  * DataSource::get_all_signal_names_example

@@ -1,10 +1,3 @@
-/*
- * FromGRPC.hpp
- *
- *  Created on: Jun 26, 2019
- *      Author: cady
- */
-
 #pragma once
 
 #include <grpcpp/grpcpp.h>

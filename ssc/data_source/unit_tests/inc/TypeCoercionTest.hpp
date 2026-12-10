@@ -1,10 +1,3 @@
-/*
- * TypeCoercionTest.hpp
- *
- * \date 17 juin 2013, 14:54:02
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

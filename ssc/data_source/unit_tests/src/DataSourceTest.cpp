@@ -1,10 +1,3 @@
-/*
- * DataSourceTest.cpp
- *
- * \date 13 mars 2013, 15:19:45
- * \author cec
- */
-
 #include "ssc/data_source/unit_tests/inc/DataSourceTest.hpp"
 
 #include <memory>

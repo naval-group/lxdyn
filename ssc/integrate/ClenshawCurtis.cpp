@@ -1,10 +1,3 @@
-/*
- * IntegrateOscillatory.cpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #include "ssc/integrate/ClenshawCurtis.hpp"
 
 #include "ssc/integrate/quadrature.h"

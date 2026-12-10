@@ -1,10 +1,3 @@
-/*
- * LinearHydrostaticForceModel.cpp
- *
- *  Created on: Aug 12, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/LinearHydrostaticForceModel.hpp"
 
 #include "ssc/exception_handling.hpp"

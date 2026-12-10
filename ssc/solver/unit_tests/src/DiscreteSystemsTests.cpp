@@ -1,10 +1,3 @@
-/*
- * ODEintTests.cpp
- *
- * \date February 23 2021
- *      Author: CEC
- */
-
 #include "ssc/solver/unit_tests/inc/DiscreteSystemsTests.hpp"
 
 #include <boost/numeric/odeint/stepper/euler.hpp>

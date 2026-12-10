@@ -1,9 +1,3 @@
-/*
- * update_kinematics.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
 #include "xdyn/core/update_kinematics.hpp"
 
 #include "ssc/kinematics.hpp"

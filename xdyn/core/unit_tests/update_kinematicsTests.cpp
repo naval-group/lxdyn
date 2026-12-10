@@ -1,10 +1,3 @@
-/*
- * update_kinematicsTests.cpp
- *
- *  Created on: Jun 19, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/unit_tests/update_kinematicsTests.hpp"
 
 #include "ssc/kinematics.hpp"

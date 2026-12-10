@@ -1,10 +1,3 @@
-/*
- * BodyBuilderTest.cpp
- *
- *  Created on: Jun 18, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/unit_tests/BodyBuilderTest.hpp"
 
 #include "xdyn/core/BodyBuilder.hpp"

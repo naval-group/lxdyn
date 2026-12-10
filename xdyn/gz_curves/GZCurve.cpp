@@ -1,10 +1,3 @@
-/*
- * GZCurve.cpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/GZCurve.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * RadiationDampingForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: jacquenot
- */
-
 #include "xdyn/force_models/RadiationDampingForceModel.hpp"
 
 #include <array>

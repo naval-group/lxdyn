@@ -1,10 +1,3 @@
-/*
- * LinearHydrostaticForceModelTest.hpp
- *
- *  Created on: Aug 12, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

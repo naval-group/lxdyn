@@ -1,10 +1,3 @@
-/*
- * ResistanceCurveForceModel.hpp
- *
- *  Created on: Oct 24, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/macros.hpp"

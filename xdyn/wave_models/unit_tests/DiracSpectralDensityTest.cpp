@@ -1,10 +1,3 @@
-/*
- * DiracSpectralDensityTest.cpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/DiracSpectralDensityTest.hpp"
 
 #include "xdyn/exceptions/InvalidInputException.hpp"

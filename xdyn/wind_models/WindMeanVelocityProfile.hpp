@@ -1,10 +1,3 @@
-/*
- * WindMeanVelocityProfile.hpp
- *
- *  Created on: 7 janv. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include <memory>

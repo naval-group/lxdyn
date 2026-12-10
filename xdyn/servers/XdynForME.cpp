@@ -1,10 +1,3 @@
-/*
- * XdynForME.cpp
- *
- *  Created on: Nov 13, 2018
- *      Author: cady
- */
-
 #include "xdyn/servers/XdynForME.hpp"
 
 #include <tuple>

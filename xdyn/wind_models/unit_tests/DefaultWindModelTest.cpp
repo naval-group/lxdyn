@@ -1,10 +1,3 @@
-/*
- * DefaultWindModelTest.cpp
- *
- *  Created on: 23 nov. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/wind_models/unit_tests/DefaultWindModelTest.hpp"
 
 #include <Eigen/Dense>

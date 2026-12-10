@@ -1,10 +1,3 @@
-/*
- * input_parsers.cpp
- *
- *  Created on: Oct 3, 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/input_parsers.hpp"
 
 #include <sstream>

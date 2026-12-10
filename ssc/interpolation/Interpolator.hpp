@@ -1,17 +1,10 @@
-/*
- * Interpolator.hpp
- *
- * \date 9 sept. 2013, 11:11:02
- * \author cec
- */
-
 #pragma once
 
 #include <cstddef>
 
 namespace ssc {
 namespace interpolation {
-/** \author cec
+/**
  *  \ingroup interpolation
  *  \brief Responsibility
  *  \details

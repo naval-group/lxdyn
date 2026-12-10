@@ -1,10 +1,3 @@
-/*
- * ResistanceCurveForceModelTest.hpp
- *
- *  Created on: Oct 24, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

@@ -1,10 +1,3 @@
-/*
- * SimulatorYamlParser.cpp
- *
- *  Created on: 15 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/SimulatorYamlParser.hpp"
 
 #include "xdyn/exceptions/InvalidInputException.hpp"

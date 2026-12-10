@@ -1,10 +1,3 @@
-/*
- * GrpcControllerInterfaceTest.cpp
- *
- *  Created on: Apr 20, 2021
- *      Author: cady
- */
-
 #include "xdyn/grpc/unit_tests/GrpcControllerInterfaceTest.hpp"
 
 #include "xdyn/core/unit_tests/test_data.hpp"

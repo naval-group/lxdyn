@@ -1,10 +1,3 @@
-/*
- * WaveModel.cpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/WaveModel.hpp"
 
 #include <cmath>

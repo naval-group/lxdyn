@@ -1,10 +1,3 @@
-/*
- * SimpleTrackKeepingControllerTest.hpp
- *
- *  Created on: Jan 15, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

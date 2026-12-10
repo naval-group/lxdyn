@@ -1,10 +1,3 @@
-/*
- * Observer.cpp
- *
- *  Created on: Jan 12, 2015
- *      Author: cady
- */
-
 #include "xdyn/core/Observer.hpp"
 
 #include <algorithm>

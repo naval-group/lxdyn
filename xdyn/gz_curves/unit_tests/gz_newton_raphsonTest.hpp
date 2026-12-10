@@ -1,10 +1,3 @@
-/*
- * gz_newton_raphsonTest.hpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

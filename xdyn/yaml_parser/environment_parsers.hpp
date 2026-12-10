@@ -1,10 +1,3 @@
-/*
- * environment_parsers.hpp
- *
- *  Created on: May 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <optional>

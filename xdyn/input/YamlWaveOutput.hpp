@@ -1,10 +1,3 @@
-/*
- * YamlWaveOutput.hpp
- *
- *  Created on: May 27, 2019
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

@@ -1,9 +1,3 @@
-/*
- * BlockedDOF.hpp
- *
- *  Created on: Aug 19, 2015
- *      Author: cady
- */
 /** \addtogroup Body
  *  \brief The logic to deal with forced DoFs
  *  \details It is this class' responsibility to force DoFs of a body. This includes:

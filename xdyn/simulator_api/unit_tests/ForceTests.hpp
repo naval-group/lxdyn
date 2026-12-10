@@ -1,10 +1,3 @@
-/*
- * ForceTests.hpp
- *
- *  Created on: Feb 16, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

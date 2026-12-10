@@ -1,10 +1,3 @@
-/*
- * StatesFilter.hpp
- *
- *  Created on: Sep 08, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

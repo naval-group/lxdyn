@@ -1,10 +1,3 @@
-/*
- * random_kinematics.cpp
- *
- *  Created on: 23 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/core/unit_tests/random_kinematics.hpp"
 
 #include <cmath>

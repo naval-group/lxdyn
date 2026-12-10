@@ -1,16 +1,8 @@
-/*
- * PiersonMoskowitzSpectrum.hpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/JonswapSpectrum.hpp"
 
-/** \author cady
- *  \date Jul 30, 2014, 12:46:03 PM
+/**
  *  \brief
  *  \details
  *  \ingroup wave_models
@@ -26,8 +18,7 @@
  */
 class PiersonMoskowitzSpectrum : public JonswapSpectrum {
 public:
-    /**  \author cady
-     *  \date Jul 30, 2014, 10:04:59 AM
+    /**
      *  \brief PiersonMoskowitzSpectrum only constructor
      *  \details Default constructor was disabled by making it private & providing no implementation
      */

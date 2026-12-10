@@ -1,10 +1,3 @@
-/*
- * RudderForceModelTest.hpp
- *
- *  Created on: Feb 2, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

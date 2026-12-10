@@ -1,10 +1,3 @@
-/*
- * parse_time_series.cpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/parse_time_series.hpp"
 
 #include "xdyn/exceptions/InvalidInputException.hpp"

@@ -1,9 +1,3 @@
-/*
- * ForceModelTest.cpp
- *
- *  Created on: May 11, 2015
- *      Author: cady
- */
 #include "xdyn/force_models/unit_tests/ForceModelTest.hpp"
 
 #include <memory>

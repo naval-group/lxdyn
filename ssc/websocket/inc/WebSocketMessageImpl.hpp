@@ -1,10 +1,3 @@
-/*
- * WebSocketMessageImpl.hpp
- *
- * \date May 5, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <websocketpp/config/asio_no_tls.hpp>

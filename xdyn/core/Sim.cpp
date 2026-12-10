@@ -1,10 +1,3 @@
-/*
- * Sim.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/Sim.hpp"
 
 #include "ssc/kinematics.hpp"

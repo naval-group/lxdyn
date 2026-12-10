@@ -1,10 +1,3 @@
-/*
- * AbstractStates.hpp
- *
- *  Created on: Nov 13, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #define OP(x, op, y) (x op y)

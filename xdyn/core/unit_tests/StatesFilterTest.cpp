@@ -1,9 +1,3 @@
-/*
- * StatesFilterTest.cpp
- *
- *  Created on: Sep 08, 2021
- *      Author: cady
- */
 #include "xdyn/core/unit_tests/StatesFilterTest.hpp"
 
 #include <cmath>

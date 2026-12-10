@@ -1,10 +1,3 @@
-/*
- * generate_body_for_tests.hpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

@@ -1,10 +1,3 @@
-/*
- * GZTypes.hpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <Eigen/Dense>

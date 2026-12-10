@@ -1,10 +1,3 @@
-/*
- * DiffractionInterpolatorTest.cpp
- *
- *  Created on: Dec 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/unit_tests/DiffractionInterpolatorTest.hpp"
 
 #include <cmath>

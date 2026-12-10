@@ -1,10 +1,3 @@
-/*
- * WaveSpectrum.hpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <cstdlib>

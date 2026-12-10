@@ -1,10 +1,3 @@
-/*
- * KtKqForceModelTest.cpp
- *
- *  Created on: Jun 27, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/KtKqForceModelTest.hpp"
 
 #include <gmock/gmock.h>

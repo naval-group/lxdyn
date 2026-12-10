@@ -1,10 +1,3 @@
-/*
- * ClenshawCurtisTest.hpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

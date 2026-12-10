@@ -1,10 +1,3 @@
-/*
- * XdynForME.hpp
- *
- *  Created on: Nov 13, 2018
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

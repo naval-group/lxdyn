@@ -1,10 +1,3 @@
-/*
- * TestMeshes.cpp
- *
- *  Created on: Mar 4, 2015
- *      Author: cady
- */
-
 #include "xdyn/mesh/unit_tests/TestMeshes.hpp"
 
 TestMesh case_0()

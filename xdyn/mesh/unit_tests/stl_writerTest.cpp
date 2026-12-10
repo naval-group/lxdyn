@@ -1,10 +1,3 @@
-/*
- * stl_writerTest.cpp
- *
- *  Created on: Aug 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/mesh/unit_tests/stl_writerTest.hpp"
 
 #include <base91x/base91.hpp>

@@ -1,10 +1,3 @@
-/*
- * GrpcController.hpp
- *
- *  Created on: Apr, 19 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/controllers/Controller.hpp"

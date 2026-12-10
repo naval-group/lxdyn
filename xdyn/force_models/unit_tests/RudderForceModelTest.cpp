@@ -1,9 +1,3 @@
-/*
- * RudderForceModelTest.cpp
- *
- *  Created on: Feb 2, 2015
- *      Author: cady
- */
 #include "xdyn/force_models/unit_tests/RudderForceModelTest.hpp"
 
 #include <cmath>

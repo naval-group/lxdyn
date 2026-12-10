@@ -1,10 +1,3 @@
-/*
- * GRPCForceModelTest.cpp
- *
- *  Created on: Jun 17, 2019
- *      Author: cady
- */
-
 #include "xdyn/grpc/unit_tests/GRPCForceModelTest.hpp"
 
 #include "xdyn/core/unit_tests/test_data.hpp"

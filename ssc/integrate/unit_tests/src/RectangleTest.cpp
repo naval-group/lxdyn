@@ -1,10 +1,3 @@
-/*
- * RectangleTest.cpp
- *
- * \date Nov 28, 2014
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/RectangleTest.hpp"
 
 #include "ssc/integrate/Rectangle.hpp"

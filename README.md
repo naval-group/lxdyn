@@ -96,4 +96,6 @@ xdyn was developed through self-funded and collaborative projects, including the
 
 (c) 2015-2022 [SIREHNA](https://www.sirehna.com/) & [Naval Group](https://www.naval-group.com/en/) for all subsequent versions.
 
+(c) 2023-present [Naval Group](https://www.naval-group.com/en/) for lxdyn, xdyn's continuation by a new team. [NOTICE.md](NOTICE.md) has the notices and the contributors.
+
 Eclipse Public License 2.0, see [LICENSE.md](LICENSE.md).

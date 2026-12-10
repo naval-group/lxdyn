@@ -1,10 +1,3 @@
-/*
- * Filon.hpp
- *
- * \date Dec 10, 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/integrate/QuadPack.hpp"

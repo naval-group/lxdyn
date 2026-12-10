@@ -1,10 +1,3 @@
-/*
- * Velocity.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/kinematics/Point.hpp"
@@ -14,7 +7,7 @@ namespace kinematics {
 using AngularVelocityVector = Point;
 using TranslationVelocityVector = Point;
 
-/** \author cec
+/**
  *  \brief
  *  \details
  *  \ingroup kinematics

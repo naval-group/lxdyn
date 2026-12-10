@@ -1,10 +1,3 @@
-/*
- * LinearInterpolationVariableStep.hpp
- *
- * \date 10 avr. 2013, 12:54:12
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
@@ -14,7 +7,7 @@
 
 namespace ssc {
 namespace interpolation {
-/** \author cec
+/**
  *  \brief This class was created to
  *  \details It has the following responsibilities:
  *  - Resp. 1 ...

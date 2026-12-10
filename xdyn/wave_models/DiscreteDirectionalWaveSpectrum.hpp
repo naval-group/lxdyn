@@ -1,17 +1,9 @@
-/*
- * DiscreteDirectionalWaveSpectrum.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <functional>
 #include <vector>
 
-/** \author cady
- *  \date Jul 31, 2014, 1:08:15 PM
+/**
  *  \brief Used by 'discretize'
  *  \ingroup wave_models
  *  \section ex1 Example

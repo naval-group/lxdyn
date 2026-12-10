@@ -1,10 +1,3 @@
-/*
- * transform_double_equal.hpp
- *
- * \date Apr 28, 2014
- * \author cec
- */
-
 #pragma once
 
 namespace ssc {

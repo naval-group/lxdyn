@@ -1,10 +1,3 @@
-/*
- * SimServerInputs.cpp
- *
- *  Created on: Nov 15, 2018
- *      Author: cady
- */
-
 #include "xdyn/servers/SimServerInputs.hpp"
 
 #include "xdyn/input/YamlSimServerInputs.hpp"

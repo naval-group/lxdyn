@@ -1,10 +1,3 @@
-/*
- * KinematicsTree.cpp
- *
- * \date 23 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/KinematicTree.hpp"
 
 #include <algorithm>

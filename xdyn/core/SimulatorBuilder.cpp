@@ -1,10 +1,3 @@
-/*
- * SimulatorBuilder.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/SimulatorBuilder.hpp"
 
 #include <memory>

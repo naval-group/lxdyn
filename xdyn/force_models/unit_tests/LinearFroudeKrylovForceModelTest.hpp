@@ -1,10 +1,3 @@
-/*
- * LinearFroudeKrylovForceModelTest.hpp
- *
- *  Created on: July 16, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

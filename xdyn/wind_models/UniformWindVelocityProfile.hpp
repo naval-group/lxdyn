@@ -1,10 +1,3 @@
-/*
- * UniformWindVelocityProfile.hpp
- *
- *  Created on: 4 déc. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include <string>

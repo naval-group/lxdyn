@@ -1,10 +1,3 @@
-/*
- * pairwise_sumTest.cpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #include "ssc/numeric/unit_tests/inc/pairwise_sumTest.hpp"
 
 #include "ssc/numeric/pairwise_sum.hpp"

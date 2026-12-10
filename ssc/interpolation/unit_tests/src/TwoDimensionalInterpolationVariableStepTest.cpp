@@ -1,10 +1,3 @@
-/*
- * TwoDimensionalInterpolationVariableStepTest.cpp
- *
- * \date Dec 17, 2014
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/TwoDimensionalInterpolationVariableStepTest.hpp"
 
 #include "ssc/interpolation/TwoDimensionalInterpolationVariableStep.hpp"

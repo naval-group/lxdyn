@@ -1,10 +1,3 @@
-/*
- * HydrostaticForceModelTest.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/HydrostaticForceModelTest.hpp"
 
 #include <memory>

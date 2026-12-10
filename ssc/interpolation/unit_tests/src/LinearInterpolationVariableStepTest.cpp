@@ -1,10 +1,3 @@
-/*
- * LinearInterpolationVariableStepTest.cpp
- *
- * \date 10 avr. 2013, 12:52:58
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/LinearInterpolationVariableStepTest.hpp"
 
 #include "ssc/interpolation/IndexFinder.hpp"

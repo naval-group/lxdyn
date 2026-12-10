@@ -1,10 +1,3 @@
-/*
- * StatesFilterTest.hpp
- *
- *  Created on: Sep 8, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

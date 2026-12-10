@@ -1,10 +1,3 @@
-/*
- * listenersTest.cpp
- *
- *  Created on: Oct 21, 2014
- *      Author: cady
- */
-
 #include "xdyn/controllers/unit_tests/listenersTest.hpp"
 
 #include "xdyn/controllers/listeners.hpp"

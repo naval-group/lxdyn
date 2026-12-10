@@ -1,9 +1,3 @@
-/*
- * HDBParser.cpp
- *
- *  Created on: Nov 13, 2014
- *      Author: cady
- */
 #include "xdyn/hydro_db/HDBParser.hpp"
 
 #include <cmath>

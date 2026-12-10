@@ -1,10 +1,3 @@
-/*
- * TextFileReader.hpp
- *
- * \date 21 mars 2012, 15:13:03
- * \author cec
- */
-
 #pragma once
 
 #include <string>
@@ -12,7 +5,7 @@
 
 namespace ssc {
 namespace text_file_reader {
-/** \author cec
+/**
  *  \brief This class was created to separate file reading from YAML parsing.
  *  \details It has the following responsibilities:
  *  - Attempt to read all the supplied text files & report any errors

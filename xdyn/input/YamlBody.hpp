@@ -1,9 +1,3 @@
-/*
- * YamlBody.hpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
 /** \addtogroup Body
  *  \brief Input data for body initialization
  @{ */

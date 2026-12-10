@@ -1,10 +1,3 @@
-/*
- * FastHydrostaticForceModel.hpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"

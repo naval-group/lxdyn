@@ -1,10 +1,3 @@
-/*
- * History.cpp
- *
- *  Created on: Nov 26, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/History.hpp"
 
 #include <cmath>

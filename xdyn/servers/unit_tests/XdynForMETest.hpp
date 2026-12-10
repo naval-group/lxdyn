@@ -1,10 +1,3 @@
-/*
- * XdynForMETest.hpp
- *
- *  Created on: Nov 15, 2018
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

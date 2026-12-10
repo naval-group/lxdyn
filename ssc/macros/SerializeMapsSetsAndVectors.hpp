@@ -1,10 +1,3 @@
-/*
- * SerializeMapsSetsAndVectors.hpp
- *
- * \date Mar 4, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <map>

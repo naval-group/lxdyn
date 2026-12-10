@@ -1,10 +1,3 @@
-/*
- * YamlWaveModelInput.hpp
- *
- *  Created on: Aug 7, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

@@ -1,9 +1,3 @@
-/*
- * hdb_test.cpp
- *
- *  Created on: Dec 14, 2014
- *      Author: cady
- */
 #include "xdyn/hydro_db/unit_tests/hdb_test.hpp"
 
 #include <cmath>

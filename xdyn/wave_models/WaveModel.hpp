@@ -1,10 +1,3 @@
-/*
- * WaveModel.hpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>
@@ -14,8 +7,7 @@
 
 #include "xdyn/wave_models/DiscreteDirectionalWaveSpectrum.hpp"
 
-/** \author cady
- *  \date Aug 1, 2014, 3:15:04 PM
+/**
  *  \brief Interface to wave models.
  *  \details Should at least provide elevation.
  *  \ingroup wave_models
@@ -89,8 +81,7 @@ private:
     WaveModel();  // Disabled
     void check_sizes() const;
 
-    /**  \author cady
-     *  \date Aug 1, 2014, 3:24:45 PM
+    /**
      *  \brief Surface elevation
      *  \returns Elevations of a list of points at a given instant, in meters.
      *  \snippet wave_models/unit_tests/WaveModelTest.cpp WaveModelTest method_example
@@ -101,8 +92,7 @@ private:
         const double t                 //!< Current time instant (in seconds)
     ) const = 0;
 
-    /**  \author cady
-     *  \date Feb 3, 2015, 10:06:45 AM
+    /**
      *  \brief Orbital velocity
      *  \returns Velocities of the fluid at given points & instant, in m/s
      */

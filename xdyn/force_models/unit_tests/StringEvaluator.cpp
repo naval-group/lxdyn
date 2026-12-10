@@ -1,10 +1,3 @@
-/*
- * StringEvaluator.cpp
- *
- *  Created on: Jan 26, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/StringEvaluator.hpp"
 
 StringEvaluator::StringEvaluator(std::stringstream& os_) : os(os_) {}

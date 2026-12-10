@@ -1,9 +1,3 @@
-/*
- * AbstractWageningen.cpp
- *
- *  Created on: Jun 28, 2015
- *      Author: cady
- */
 #include "xdyn/force_models/AbstractWageningen.hpp"
 
 #include <cmath>

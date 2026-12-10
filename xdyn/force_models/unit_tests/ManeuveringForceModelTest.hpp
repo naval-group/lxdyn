@@ -1,10 +1,3 @@
-/*
- * ManeuveringForceModelTest.hpp
- *
- *  Created on: Jan 19, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

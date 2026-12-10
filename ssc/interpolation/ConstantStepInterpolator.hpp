@@ -1,10 +1,3 @@
-/*
- * Interpolator.hpp
- *
- * \date 12 juin 2013, 15:26:55
- * \author cec
- */
-
 #pragma once
 
 #include <cstddef>
@@ -14,7 +7,7 @@
 
 namespace ssc {
 namespace interpolation {
-/** \author cec
+/**
  *  \ingroup interpolation
  *  \brief Generic interface to interpolation classes
  *  \details

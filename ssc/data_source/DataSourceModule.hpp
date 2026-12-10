@@ -1,10 +1,3 @@
-/*
- * Model.hpp
- *
- * \date 15 mars 2013, 11:21:25
- * \author cec
- */
-
 #pragma once
 
 #include <string>
@@ -13,7 +6,7 @@ namespace ssc {
 namespace data_source {
 class DataSource;
 
-/** \author cec
+/**
  *  \brief Generic API for a module usable by the DataSource.
  *  \details The primary responsibility of any module is to compute its outputs
  *  from its inputs (which are given by DataSource). As it does not maintain its
@@ -32,8 +25,7 @@ public:
     DataSourceModule(DataSource* const data_source, const std::string& module_name);
     virtual ~DataSourceModule() = default;
 
-    /** \author cec
-     *  \date 17 juin 2013, 10:20:19
+    /**
      *  \brief Clones the current module
      *  \details This method is called by the DataSource when adding a
      *  module so we can have a container with pointers to each module.
@@ -42,8 +34,7 @@ public:
      * enclosing_method_example
      */
     virtual DataSourceModule* clone() const = 0;
-    /** \author cec
-     *  \date 22 aug 2013, 14:18:54
+    /**
      *  \brief Clones the module & updates the referenced DataSource
      *  \returns
      *  \snippet data_source/unit_tests/src/DataSourceModuleTest.cpp DataSourceModuleTest
@@ -51,8 +42,7 @@ public:
      */
     virtual DataSourceModule* clone(DataSource* const data_source) const = 0;
 
-    /** \author cec
-     *  \date 17 juin 2013, 09:41:57
+    /**
      *  \brief Sets all output signals of the module.
      *  \details This method is used by the DataSource:
      *  - When adding a module (so the DataSource can build the forward/
@@ -65,8 +55,7 @@ public:
      */
     virtual void update() const = 0;
 
-    /** \author cec
-     *  \date 17 juin 2013, 09:55:46
+    /**
      *  \brief Returns the *module* name (not the *system* name)
      *  \details This method is only virtual so that it may be tracked by
      *  mocks but the default implementation should suffice in most cases.
@@ -76,8 +65,7 @@ public:
      */
     virtual std::string get_name() const;
 
-    /** \author cec
-     *  \date 17 juin 2013, 10:07:45
+    /**
      *  \brief Populates the emitting DataSource with the module's states
      *  \details This method is systematically called when adding a module
      *  to a DataSource. By default it doesn't do anything (and therefore

@@ -1,10 +1,3 @@
-/*
- * SignalContainer.hpp
- *
- * \date 18 mars 2013, 17:52:42
- * \author cec
- */
-
 #pragma once
 
 #include <map>
@@ -22,7 +15,7 @@ public:
     using Exception::Exception;
 };
 
-/** \author cec
+/**
  * \ingroup data_source
  *  \brief This class was created to store signals of different types using boost::any
  *  \details It has the following responsibilities:
@@ -95,8 +88,7 @@ public:
         return ret;
     }
 
-    /** \author cec
-     *  \date 17 juin 2013, 12:23:08
+    /**
      *  \brief Retrieves all doubles & vector of doubles in a single vector
      *  \details Values are returned by signal name. Vectors are stored
      *  contiguously.
@@ -106,8 +98,7 @@ public:
      */
     std::list<double> to_doubles() const;
 
-    /** \author cec
-     *  \date 18 juin 2013, 14:24:46
+    /**
      *  \brief Sets all doubles & vector of doubles from list
      *  \returns Nothing
      *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
@@ -115,8 +106,7 @@ public:
      */
     void from_doubles(std::list<double> l);
 
-    /** \author cec
-     *  \date 26 juin 2013, 12:10:22
+    /**
      *  \brief Removes all signals from container
      *  \returns Nothing
      *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest
@@ -135,15 +125,13 @@ public:
 
     size_t size() const;
 
-    /** \author cec
-     *  \date 22 août 2013, 12:23:32
+    /**
      *  \returns All the signals currently in the SignalContainer
      */
     std::vector<std::string> get_all_signal_names() const;
 
 private:
-    /** \author cec
-     *  \date 18 juin 2013, 10:33:02
+    /**
      *  \brief Calls select_list_from_type for all scalars.
      *  \returns List of iterators taken from scalar_convertible_types
      */
@@ -153,8 +141,7 @@ private:
         return select_list_from_type<T>(scalar_convertible_types);
     }
 
-    /** \author cec
-     *  \date 18 juin 2013, 10:33:02
+    /**
      *  \brief Calls select_list_from_type for all vectors.
      *  \returns List of iterators taken from vector_convertible_types
      */

@@ -1,10 +1,3 @@
-/*
- * PrecalParserHelper.hpp
- *
- *  Created on: May 03, 2021
- *      Author: cady
- */
-
 #pragma once
 #include <map>
 #include <string>

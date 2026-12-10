@@ -1,10 +1,3 @@
-/*
- * WindMeanVelocityProfile.cpp
- *
- *  Created on: 7 janv. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/wind_models/WindMeanVelocityProfile.hpp"
 
 #include <Eigen/Dense>

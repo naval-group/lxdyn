@@ -1,10 +1,3 @@
-/*
- * KtKqForceModel.hpp
- *
- *  Created on: Jun 27, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/AbstractWageningen.hpp"

@@ -1,10 +1,3 @@
-/*
- * TransformTest.cpp
- *
- * \date 8 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/TransformTest.hpp"
 
 #include "ssc/kinematics/KinematicsException.hpp"

@@ -1,10 +1,3 @@
-/*
- * DampingForceModel.cpp
- *
- *  Created on: Oct 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/DampingForceModel.hpp"
 
 #include <Eigen/Dense>

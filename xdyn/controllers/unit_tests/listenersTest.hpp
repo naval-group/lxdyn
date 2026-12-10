@@ -1,10 +1,3 @@
-/*
- * listenersTest.hpp
- *
- *  Created on: Oct 21, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

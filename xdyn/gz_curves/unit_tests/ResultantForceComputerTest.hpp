@@ -1,10 +1,3 @@
-/*
- * ResultantForceComputerTest.hpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

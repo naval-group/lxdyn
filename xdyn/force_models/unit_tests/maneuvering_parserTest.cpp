@@ -1,10 +1,3 @@
-/*
- * maneuvering_compilerTest.cpp
- *
- *  Created on: Jan 22, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/maneuvering_parserTest.hpp"
 
 #include "xdyn/force_models/maneuvering_grammar.hpp"

@@ -1,10 +1,3 @@
-/*
- * PiecewiseConstantVariableStep.hpp
- *
- * \date 11 avr. 2013, 08:44:51
- * \author cec
- */
-
 #pragma once
 
 #include <vector>
@@ -31,7 +24,7 @@ inline double pc_f<double>(const typename std::vector<double>& y_, const size_t 
     return y_[idx];
 }
 
-/** \author cec
+/**
  *  \brief This class was created to
  *  \details It has the following responsibilities:
  *  - Resp. 1 ...

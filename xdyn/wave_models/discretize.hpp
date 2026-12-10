@@ -1,10 +1,3 @@
-/*
- * discretize.hpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/input/YamlRadiationDamping.hpp"
@@ -38,8 +31,7 @@ FlatDiscreteDirectionalWaveSpectrum filter(
                                      //!< Removes all rays, 1 -> Keeps all rays
 );
 
-/**  \author cady
- *  \date Aug 1, 2014, 5:04:24 PM
+/**
  *  \brief Discretize a wave spectrum
  *  \details Infinite depth hypothesis (for the wave number)
  *  \section ex1 Example
@@ -62,8 +54,7 @@ DiscreteDirectionalWaveSpectrum discretize(
     const std::vector<double>& sizes = {}  //!< Repetition sizes in metres, largest first
 );
 
-/**  \author cady
- *  \date Aug 1, 2014, 5:04:24 PM
+/**
  *  \brief Discretize a wave spectrum
  *  \details Finite depth hypothesis (for the wave number)
  *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest discretize_example
@@ -84,8 +75,7 @@ DiscreteDirectionalWaveSpectrum discretize(
     const std::vector<double>& sizes = {}  //!< Repetition sizes in metres, largest first
 );
 
-/**  \author cady
- *  \date Nov 23, 2020
+/**
  *  \brief Calculates consecutive intervals where a function has constant area.
  * \param `xs` Vector of strictly increasing abscissae
  * \param `ys` Positive values of the function at each `xs`.
@@ -107,8 +97,6 @@ std::vector<double> equal_area_abscissae(
 );
 
 /**
- * \author cady
- * \date Nov 24, 2020
  * \brief Calculates the cumulative integral using trapezoidal quadrature.
  * \param xs Vector of strictly increasing abscissae.
  * \param ys Positive values of the function at each `xs`.
@@ -117,8 +105,6 @@ std::vector<double> equal_area_abscissae(
 std::vector<double> area_curve(const std::vector<double>& xs, const std::vector<double>& ys);
 
 /**
- * \author cady
- * \date Nov 24, 2020
  * \brief Finds the abscissa at which the area curve has a given value.
  * \details This is not a simple linear interpolation because integrating half
  * of an interval does not necessarily give half the area.

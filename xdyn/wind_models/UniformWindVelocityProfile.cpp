@@ -1,10 +1,3 @@
-/*
- * UniformWindVelocityProfile.cpp
- *
- *  Created on: 4 déc. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/wind_models/UniformWindVelocityProfile.hpp"
 
 UniformWindVelocityProfile::UniformWindVelocityProfile(const Input& input)

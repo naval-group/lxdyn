@@ -1,10 +1,3 @@
-/*
- * rotation_matrix_builders_Test.cpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/rotation_matrix_builders_Test.hpp"
 
 #include <cmath>

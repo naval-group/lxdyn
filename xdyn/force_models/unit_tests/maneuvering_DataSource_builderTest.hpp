@@ -1,10 +1,3 @@
-/*
- * ManeuveringDataSourceBuilderTest.hpp
- *
- *  Created on: Jan 27, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

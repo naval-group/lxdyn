@@ -1,10 +1,3 @@
-/*
- * CsvObserver.cpp
- *
- *  Created on: Jan 12, 2015
- *      Author: cady
- */
-
 #include "xdyn/observers/CsvObserver.hpp"
 
 #include <fstream>

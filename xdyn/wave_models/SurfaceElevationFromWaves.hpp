@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationFromWaves.hpp
- *
- *  Created on: Aug 7, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>
@@ -68,8 +61,7 @@ private:
         const double t                 //!< Current instant (in seconds)
     ) const override;
 
-    /**  \author cady
-     *  \date Feb 3, 2015, 10:06:45 AM
+    /**
      *  \brief Orbital velocity
      *  \returns Velocity of the fluid at given points & instant, in m/s
      */

@@ -1,10 +1,3 @@
-/*
- * gz_newton_raphson.cpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/gz_newton_raphson.hpp"
 
 #include "xdyn/exceptions/InternalErrorException.hpp"

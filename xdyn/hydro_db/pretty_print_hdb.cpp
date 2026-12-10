@@ -1,10 +1,3 @@
-/*
- * pretty_print_hdb.cpp
- *
- *  Created on: Nov 13, 2014
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/pretty_print_hdb.hpp"
 
 #include <ostream>

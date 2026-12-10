@@ -1,10 +1,3 @@
-/*
- * maneuvering_compiler.cpp
- *
- *  Created on: Jan 22, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/maneuvering_compiler.hpp"
 
 #include "xdyn/force_models/ManeuveringInternal.hpp"

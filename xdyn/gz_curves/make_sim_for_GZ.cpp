@@ -1,10 +1,3 @@
-/*
- * make_sim_for_GZ.cpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/make_sim_for_GZ.hpp"
 
 #include "xdyn/mesh/stl_reader.hpp"

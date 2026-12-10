@@ -1,9 +1,3 @@
-/*
- * WaveSpectralDensity.cpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
 #include "xdyn/wave_models/WaveSpectralDensity.hpp"
 
 #include <cmath>

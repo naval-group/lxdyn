@@ -1,10 +1,3 @@
-/*
- * QuadraticDampingForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: jacquenot
- */
-
 #include "xdyn/force_models/QuadraticDampingForceModel.hpp"
 
 #include <Eigen/Dense>

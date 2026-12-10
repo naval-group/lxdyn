@@ -1,10 +1,3 @@
-/*
- * parse_time_series.hpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <yaml-cpp/yaml.h>

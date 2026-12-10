@@ -1,10 +1,3 @@
-/*
- * SplineVariableStepTest.hpp
- *
- * \date 9 sept. 2013, 10:47:23
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

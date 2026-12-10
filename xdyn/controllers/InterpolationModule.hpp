@@ -1,10 +1,3 @@
-/*
- * InterpolationModule.hpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/data_source.hpp"

@@ -1,10 +1,3 @@
-/*
- * Res.cpp
- *
- *  Created on: Jul 1, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/Res.hpp"
 
 Res::Res() : t(0) {}

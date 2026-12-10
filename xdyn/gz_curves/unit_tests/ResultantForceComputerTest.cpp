@@ -1,10 +1,3 @@
-/*
- * ResultantForceComputerTest.cpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/unit_tests/ResultantForceComputerTest.hpp"
 
 #include <cmath>

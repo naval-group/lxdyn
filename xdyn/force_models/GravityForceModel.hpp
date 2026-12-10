@@ -1,10 +1,3 @@
-/*
- * GravityForceModel.hpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/kinematics.hpp"

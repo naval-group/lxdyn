@@ -1,10 +1,3 @@
-/*
- * XdynForMETest.cpp
- *
- *  Created on: Nov 15, 2018
- *      Author: cady
- */
-
 #include "xdyn/servers/unit_tests/XdynForMETest.hpp"
 
 #include "ssc/macros.hpp"

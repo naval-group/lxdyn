@@ -1,10 +1,3 @@
-/*
- * QuadPack.cpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #include "ssc/integrate/QuadPack.hpp"
 
 #include <iostream>

@@ -1,10 +1,3 @@
-/*
- * File:   test_macros.hpp
- * Author: leroux
- *
- * Created on August 22, 2011, 3:44 PM
- */
-
 #pragma once
 #include <iostream>
 

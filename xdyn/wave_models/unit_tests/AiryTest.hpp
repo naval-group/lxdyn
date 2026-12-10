@@ -1,10 +1,3 @@
-/*
- * AiryTest.hpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

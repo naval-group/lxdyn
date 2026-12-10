@@ -1,10 +1,3 @@
-/*
- * HDBParserForTests.cpp
- *
- *  Created on: Dec 2, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/HDBParserForTests.hpp"
 
 HDBParserForTests::HDBParserForTests(

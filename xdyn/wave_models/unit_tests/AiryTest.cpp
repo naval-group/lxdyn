@@ -1,10 +1,3 @@
-/*
- * AiryTest.cpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/AiryTest.hpp"
 
 #include <algorithm>

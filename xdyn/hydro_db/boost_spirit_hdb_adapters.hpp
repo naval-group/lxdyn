@@ -1,10 +1,3 @@
-/*
- * boost_spirit_hdb_adapters.hpp
- *
- *  Created on: Nov 7, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/hydro_db/boost_spirit_includes.hpp"

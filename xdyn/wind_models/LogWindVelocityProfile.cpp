@@ -1,9 +1,3 @@
-/*
- * LogWindVelocityProfile.cpp
- *
- *  Created on: 11 déc. 2020
- *      Author: mcharlou2016
- */
 #include "xdyn/wind_models/LogWindVelocityProfile.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * LogWindVelocityProfile.hpp
- *
- *  Created on: 11 déc. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include "xdyn/wind_models/WindMeanVelocityProfile.hpp"

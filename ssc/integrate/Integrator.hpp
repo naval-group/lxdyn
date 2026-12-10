@@ -1,15 +1,8 @@
-/*
- * Integrator.hpp
- *
- * \date 5 juin 2013, 16:07:13
- * \author cec
- */
-
 #pragma once
 #include <functional>
 
 using Function = std::function<double(const double&)>;
-/** \author cec
+/**
  *  \ingroup MODULE_NAME
  *  \brief Responsibility
  *  \details

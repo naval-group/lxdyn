@@ -1,10 +1,3 @@
-/*
- * FroudeKrylovModelTest.cpp
- *
- *  Created on: Oct 3, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/FroudeKrylovForceModelTest.hpp"
 
 #include <cmath>

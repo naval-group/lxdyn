@@ -1,10 +1,3 @@
-/*
- * yaml2eigen.cpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/yaml2eigen.hpp"
 
 #include "ssc/exception_handling.hpp"

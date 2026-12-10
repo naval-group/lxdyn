@@ -1,10 +1,3 @@
-/*
- * kahan_sumTest.cpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #include "ssc/numeric/unit_tests/inc/kahan_sumTest.hpp"
 
 #include <functional>

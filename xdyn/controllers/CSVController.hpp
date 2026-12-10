@@ -1,10 +1,3 @@
-/*
- * CSVController.hpp
- *
- *  Created on: Mar, 16 2022
- *      Author: cady
- */
-
 #pragma once
 
 #include <map>

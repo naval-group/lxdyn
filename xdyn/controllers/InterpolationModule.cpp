@@ -1,10 +1,3 @@
-/*
- * InterpolationModule.cpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/controllers/InterpolationModule.hpp"
 
 InterpolationModule::InterpolationModule(

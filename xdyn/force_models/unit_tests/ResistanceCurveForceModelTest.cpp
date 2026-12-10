@@ -1,10 +1,3 @@
-/*
- * ResistanceCurveForceModelTest.cpp
- *
- *  Created on: Oct 24, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/ResistanceCurveForceModelTest.hpp"
 
 #include "xdyn/core/Body.hpp"

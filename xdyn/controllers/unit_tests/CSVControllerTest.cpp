@@ -1,10 +1,3 @@
-/*
- * CSVControllerTest.cpp
- *
- *  Created on: Mar 16, 2022
- *      Author: cady
- */
-
 #include "xdyn/controllers/unit_tests/CSVControllerTest.hpp"
 
 #include <cmath>

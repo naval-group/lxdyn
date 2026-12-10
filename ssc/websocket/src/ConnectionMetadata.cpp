@@ -1,10 +1,3 @@
-/*
- * connection_metadata.cpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #include "ssc/websocket/inc/ConnectionMetadata.hpp"
 
 #include <utility>

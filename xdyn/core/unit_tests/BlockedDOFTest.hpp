@@ -1,10 +1,3 @@
-/*
- * BlockedDOFTest.hpp
- *
- *  Created on: Aug 19, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

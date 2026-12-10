@@ -1,10 +1,3 @@
-/*
- * ManeuveringInternal.cpp
- *
- *  Created on: Jan 21, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/ManeuveringInternal.hpp"
 
 using namespace maneuvering;

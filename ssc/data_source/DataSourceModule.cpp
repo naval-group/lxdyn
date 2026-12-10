@@ -1,10 +1,3 @@
-/*
- * DataSourceModule.cpp
- *
- * \date 15 mars 2013, 14:15:08
- * \author cec
- */
-
 #include "ssc/data_source/DataSourceModule.hpp"
 
 using namespace ssc::data_source;

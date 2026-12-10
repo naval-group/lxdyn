@@ -1,10 +1,3 @@
-/*
- * ObserverTests.hpp
- *
- *  Created on: May 6, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

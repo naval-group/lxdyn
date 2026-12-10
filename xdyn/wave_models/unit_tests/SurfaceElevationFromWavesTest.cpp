@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationFromWavesTest.cpp
- *
- *  Created on: Aug 7, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/SurfaceElevationFromWavesTest.hpp"
 
 #include <cmath>

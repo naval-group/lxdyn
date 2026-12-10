@@ -1,10 +1,3 @@
-/*
- * DataSourceException.hpp
- *
- * \date 17 juin 2013, 11:13:11
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/exception_handling/Exception.hpp"

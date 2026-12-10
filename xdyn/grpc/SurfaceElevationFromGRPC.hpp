@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationFromGRPC.hpp
- *
- *  Created on: May 27, 2019
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/SurfaceElevationInterface.hpp"
@@ -92,8 +85,7 @@ public:
      * Series in Marine Technology, page 75
      *  \see "The dynamic of marine craft", 2004, Lewandoski, page 148
      */
-    /**  \author cady
-     *  \date Feb 3, 2015, 10:06:45 AM
+    /**
      *  \brief Orbital velocity
      *  \returns Velocity of the fluid at a given point & instant, in m/s
      */
@@ -105,8 +97,7 @@ public:
         const double t,   //!< z-position in the NED frame (in meters)
         const double eta  //!< Wave elevation at (x,y) in the NED frame (in meters)
     ) const;
-    /**  \author cady
-     *  \date Feb 3, 2015, 10:06:45 AM
+    /**
      *  \brief Orbital velocity
      *  \returns Velocity of the fluid at given points & instant, in m/s
      */

@@ -1,9 +1,3 @@
-/*
- * KtKqForceModel.cpp
- *
- *  Created on: Jun 27, 2015
- *      Author: cady
- */
 #include "xdyn/force_models/KtKqForceModel.hpp"
 
 #include "ssc/interpolation.hpp"

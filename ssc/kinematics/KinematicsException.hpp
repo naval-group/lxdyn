@@ -1,10 +1,3 @@
-/*
- * KinematicsException.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/exception_handling/Exception.hpp"

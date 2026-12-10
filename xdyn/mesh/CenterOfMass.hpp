@@ -1,10 +1,3 @@
-/*
- * CenterOfMass.hpp
- *
- *  Created on: Oct 14, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/mesh/GeometricTypes3d.hpp"

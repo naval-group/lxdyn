@@ -1,10 +1,3 @@
-/*
- * env_for_tests.cpp
- *
- *  Created on: Feb 3, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/env_for_tests.hpp"
 
 #include <memory>

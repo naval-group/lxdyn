@@ -1,10 +1,3 @@
-/*
- * Wrench.hpp
- *
- * \date 24 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/kinematics/Point.hpp"
@@ -13,8 +6,7 @@ namespace ssc {
 namespace kinematics {
 class Transform;
 using Vector6d = Eigen::Matrix<double, 6, 1>;
-/** \author cec
- *  \date 24 avr. 2014, 12:35:30
+/**
  *  \brief Stores a force & a torque, projected in a given reference frame.
  *  \ingroup kinematics
  *  \section ex1 Example
@@ -32,14 +24,12 @@ public:
 
     void swap(Wrench& other) noexcept;
 
-    /**  \author cec
-     *  \date Apr 28, 2014, 3:40:27 PM
+    /**
      *  \returns The Point at which the Wrench is expressed
      */
     Point get_point() const;
 
-    /**  \author cec
-     *  \date Apr 28, 2014, 3:40:27 PM
+    /**
      *  \returns The reference frame in which the Wrench coordinates are expressed
      */
     std::string get_frame() const;
@@ -98,8 +88,7 @@ public:
     Wrench operator+(const Wrench& rhs) const;
     Wrench operator-(const Wrench& rhs) const;
 
-    /**  \author cec
-     *  \date Apr 25, 2014, 9:34:06 AM
+    /**
      *  \brief Transports the wrench to a new point in the same frame.
      *  \details Only translation, no rotation involved.
      *  \returns Wrench at new point.
@@ -110,8 +99,7 @@ public:
         const Point& Q  //!< New point of application
     ) const;
 
-    /**  \author cec
-     *  \date Apr 25, 2014, 9:34:06 AM
+    /**
      *  \brief Expresses the wrench in a new frame, without changing the point of application
      *  \details Only rotation, no translation involved.
      *  \returns Wrench at same point, but expressed in a new frame.
@@ -122,8 +110,7 @@ public:
         const kinematics::Transform& T  //!< Transform from current frame to new frame
     ) const;
 
-    /**  \author cec
-     *  \date Apr 25, 2014, 11:01:49 AM
+    /**
      *  \brief Expresses the wrench in a new frame, using the new origin as point of application
      *  \details Rotation + translation. Please note that the order is not important, as
      *  RT + AB x RF = RT + RF x BA = R (T + F x BA) = R (T + AB x F)
@@ -134,16 +121,14 @@ public:
         const kinematics::Transform& T  //!< Transform from current frame to new frame
     ) const;
 
-    /**  \author cec
-     *  \date Jun 4, 2014, 9:20:37 PM
+    /**
      *  \brief Converts to an Eigen::Vector6d
      *  \details Order is: [X,Y,Z,K,M,N]
      *  \snippet kinematics/unit_tests/src/WrenchTest.cpp WrenchTest to_vector_example
      */
     Eigen::Matrix<double, 6, 1> to_vector() const;
 
-    /**  \author cec
-     *  \date Jun 5, 2014, 12:29:21 PM
+    /**
      *  \brief Multiply all components by a scalar
      *  \snippet kinematics/unit_tests/src/WrenchTest.cpp WrenchTest operator*_example
      */

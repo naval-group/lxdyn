@@ -1,18 +1,10 @@
-/*
- * UnsafeWrench.hpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/kinematics/Wrench.hpp"
 
 namespace ssc {
 namespace kinematics {
-/** \author cec
- *  \date May 19, 2014, 2:18:28 PM
+/**
  *  \brief Just like a Wrench, except reference frames aren't checked (faster).
  *  \ingroup kinematics
  *  \section ex1 Example

@@ -1,10 +1,3 @@
-/*
- * Simpson.cpp
- *
- * \date 23 avr. 2013, 15:39:50
- * \author cec
- */
-
 #include "ssc/integrate/Simpson.hpp"
 
 #include <cmath>

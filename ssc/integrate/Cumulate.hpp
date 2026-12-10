@@ -1,15 +1,8 @@
-/*
- * Cumulate.hpp
- *
- * \date 8 oct. 2013, 08:22:31
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/pimpl_idiom/generic_pimpl.hpp"
 
-/** \author cec
+/**
  *  \ingroup integrate
  *  \brief Calculates the integral of function defined by (x,y) pairs.
  *  \details This class calculates the sum (integral) of a variable

@@ -1,10 +1,3 @@
-/*
- * HDBParserTest.cpp
- *
- *  Created on: Nov 13, 2014
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/unit_tests/HDBParserTest.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * Integrator.cpp
- *
- * \date 5 juin 2013, 16:07:13
- * \author cec
- */
-
 #include "ssc/integrate/Integrator.hpp"
 
 #include "ssc/integrate/IntegratorException.hpp"

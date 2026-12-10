@@ -1,10 +1,3 @@
-/*
- * SimpsonTest.cpp
- *
- * \date 23 avr. 2013, 15:38:05
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/SimpsonTest.hpp"
 
 #include "ssc/integrate/Simpson.hpp"

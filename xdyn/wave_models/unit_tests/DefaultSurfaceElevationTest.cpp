@@ -1,10 +1,3 @@
-/*
- * HydrostaticForceTest.cpp
- *
- *  Created on: 31 mars 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/DefaultSurfaceElevationTest.hpp"
 
 #include <memory>

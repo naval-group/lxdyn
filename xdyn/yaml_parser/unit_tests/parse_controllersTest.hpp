@@ -1,10 +1,3 @@
-/*
- * parse_controllersTest.hpp
- *
- *  Created on: Fev 10, 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

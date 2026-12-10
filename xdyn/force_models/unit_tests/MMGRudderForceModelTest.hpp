@@ -1,10 +1,3 @@
-/*
- * MMGRudderForceModelTest.hpp
- *
- *  Created on: Oct 11, 2024
- *      Author: fbickert
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

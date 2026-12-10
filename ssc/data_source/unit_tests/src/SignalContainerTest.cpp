@@ -1,10 +1,3 @@
-/*
- * SignalContainerTest.cpp
- *
- * \date 18 mars 2013, 18:00:08
- * \author cec
- */
-
 #include "ssc/data_source/unit_tests/inc/SignalContainerTest.hpp"
 
 #include "ssc/data_source/SignalContainer.hpp"

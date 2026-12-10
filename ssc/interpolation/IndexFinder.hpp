@@ -1,10 +1,3 @@
-/*
- * IndexFinder.hpp
- *
- * \date 10 sept. 2013, 10:03:21
- * \author cec
- */
-
 #pragma once
 
 #include <vector>
@@ -18,7 +11,7 @@ public:
     using Exception::Exception;
 };
 
-/** \author cec
+/**
  *  \ingroup MODULE_NAME
  *  \brief Responsibility
  *  \details

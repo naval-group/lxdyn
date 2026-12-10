@@ -1,10 +1,3 @@
-/*
- * GravityForceModel.cpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/GravityForceModel.hpp"
 
 #include "xdyn/core/Body.hpp"

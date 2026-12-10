@@ -1,9 +1,3 @@
-/*
- * LinearDampingForceModelTest.cpp
- *
- *  Created on: Oct 17, 2014
- *      Author: cady
- */
 #include "xdyn/force_models/unit_tests/LinearDampingForceModelTest.hpp"
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

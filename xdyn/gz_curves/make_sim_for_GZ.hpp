@@ -1,10 +1,3 @@
-/*
- * make_sim_for_GZ.hpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Sim.hpp"

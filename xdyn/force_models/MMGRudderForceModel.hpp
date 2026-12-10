@@ -1,10 +1,3 @@
-/*
- * MMGRudderForceModel.hpp
- *
- *  Created on: Oct 7, 2024
- *      Author: fbickert
- */
-
 #pragma once
 
 #include "xdyn/force_models/MMGPropellerForceModel.hpp"

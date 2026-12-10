@@ -1,10 +1,3 @@
-/*
- * QuadPackTest.cpp
- *
- * \date 5 juil. 2013, 13:32:10
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/GaussKronrodTest.hpp"
 
 #include "ssc/integrate/GaussKronrod.hpp"

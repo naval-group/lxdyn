@@ -1,10 +1,3 @@
-/*
- * parse_time_seriesTest.cpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/unit_tests/parse_time_seriesTest.hpp"
 
 #include "xdyn/core/unit_tests/test_data.hpp"

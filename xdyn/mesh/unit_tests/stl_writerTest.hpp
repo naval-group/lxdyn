@@ -1,10 +1,3 @@
-/*
- * stl_writerTest.hpp
- *
- *  Created on: Aug 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

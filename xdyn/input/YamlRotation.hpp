@@ -1,10 +1,3 @@
-/*
- * YamlRotation.hpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

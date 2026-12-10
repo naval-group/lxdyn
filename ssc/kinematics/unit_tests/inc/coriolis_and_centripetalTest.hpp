@@ -1,10 +1,3 @@
-/*
- * coriolis_and_centripetalTest.hpp
- *
- * \date Jun 3, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

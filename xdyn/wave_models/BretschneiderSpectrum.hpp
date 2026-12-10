@@ -1,16 +1,8 @@
-/*
- * BretschneiderSpectrum.hpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/WaveSpectralDensity.hpp"
 
-/** \author cady
- *  \date Jul 30, 2014, 2:25:11 PM
+/**
  *  \ingroup wave_models
  *  \section ex1 Example
  *  \snippet wave_models/unit_tests/BretschneiderSpectrumTest.cpp BretschneiderSpectrumTest
@@ -21,8 +13,7 @@
  */
 class BretschneiderSpectrum : public WaveSpectralDensity {
 public:
-    /**  \author cady
-     *  \date Jul 30, 2014, 10:04:59 AM
+    /**
      *  \brief BretschneiderSpectrum only constructor
      *  \details Default constructor was disabled by making it private & providing no implementation
      */
@@ -31,8 +22,7 @@ public:
         const double Tp   //!< Mean wave period (in seconds)
     );
 
-    /**  \author cady
-     *  \date Jul 30, 2014, 9:40:33 AM
+    /**
      *  \brief Computes the amplitude of the power spectrum at a given angular frequency
      *  \returns Amplitude of the power spectrum (in m^2 s)
      *  \snippet wave_models/unit_tests/BretschneiderSpectrumTest.cpp

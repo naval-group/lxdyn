@@ -1,10 +1,3 @@
-/*
- * ContinuousSystem.hpp
- *
- *  Created on: Feb 17, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <limits>

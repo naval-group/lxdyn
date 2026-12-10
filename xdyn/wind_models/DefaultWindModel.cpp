@@ -1,10 +1,3 @@
-/*
- * DefaultWindModel.cpp
- *
- *  Created on: 23 nov. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/wind_models/DefaultWindModel.hpp"
 
 DefaultWindModel::DefaultWindModel(int) {}

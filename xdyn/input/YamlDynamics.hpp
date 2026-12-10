@@ -1,10 +1,3 @@
-/*
- * YamlDynamics.hpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/input/YamlDynamics6x6Matrix.hpp"

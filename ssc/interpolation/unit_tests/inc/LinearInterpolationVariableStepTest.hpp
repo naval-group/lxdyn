@@ -1,10 +1,3 @@
-/*
- * LinearInterpolationVariableStepTest.hpp
- *
- * \date 10 avr. 2013, 12:52:45
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

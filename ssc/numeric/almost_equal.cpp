@@ -1,10 +1,3 @@
-/*
- * almost_equal.cpp
- *
- * \date 26 nov. 2013, 11:22:57
- * \author cec
- */
-
 #include "ssc/numeric/almost_equal.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * string2vector.hpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <cstring>

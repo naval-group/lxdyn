@@ -1,10 +1,3 @@
-/*
- * Wrench.cpp
- *
- * \date 24 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/Wrench.hpp"
 
 #include <sstream>

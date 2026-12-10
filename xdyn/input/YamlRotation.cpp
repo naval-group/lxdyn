@@ -1,10 +1,3 @@
-/*
- * YamlRotation.cpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/input/YamlRotation.hpp"
 
 YamlRotation::YamlRotation() : order_by("") {}

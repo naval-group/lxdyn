@@ -1,10 +1,3 @@
-/*
- * hdb_parser_internal_data_structures.hpp
- *
- *  Created on: Nov 6, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

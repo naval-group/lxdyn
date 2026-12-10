@@ -1,10 +1,3 @@
-/*
- * ImmersedSurfaceForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"
 
 ImmersedSurfaceForceModel::ImmersedSurfaceForceModel(

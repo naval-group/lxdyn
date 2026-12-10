@@ -1,10 +1,3 @@
-/*
- * BodyWithoutSurfaceForces.hpp
- *
- *  Created on: Jan 9, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Body.hpp"

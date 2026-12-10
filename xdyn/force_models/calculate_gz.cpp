@@ -1,10 +1,3 @@
-/*
- * calculate_gz.cpp
- *
- *  Created on: Mar 26, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/calculate_gz.hpp"
 
 double calculate_gz(

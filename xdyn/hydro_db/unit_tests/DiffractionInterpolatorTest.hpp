@@ -1,10 +1,3 @@
-/*
- * DiffractionInterpolatorTest.hpp
- *
- *  Created on: Dec 16, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

@@ -1,10 +1,3 @@
-/*
- * parse_controllers.hpp
- *
- *  Created on: Fev 10, 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <yaml-cpp/yaml.h>

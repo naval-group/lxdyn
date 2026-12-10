@@ -1,10 +1,3 @@
-/*
- * SumOfWaveSpectralDensities.hpp
- *
- *  Created on: Sep 3, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

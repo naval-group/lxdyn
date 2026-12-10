@@ -1,10 +1,3 @@
-/*
- * TextFileReader.cpp
- *
- * \date 21 mars 2012, 15:13:03
- * \author cec
- */
-
 #include "ssc/text_file_reader/TextFileReader.hpp"
 
 #include <fstream>

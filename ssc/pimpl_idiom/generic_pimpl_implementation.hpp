@@ -1,10 +1,3 @@
-/*
- * generic_pimpl_implementation.hpp
- *
- * \date 8 oct. 2013, 09:04:58
- * \author cec
- */
-
 #pragma once
 
 #include <utility>

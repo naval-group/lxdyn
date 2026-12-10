@@ -1,10 +1,3 @@
-/*
- * BlockedDOF.cpp
- *
- *  Created on: Aug 19, 2015
- *      Author: cady
- */
-
 #include "xdyn/core/BlockedDOF.hpp"
 
 #include <algorithm>

@@ -1,10 +1,3 @@
-/*
- * FroudeKrylovForceModel.hpp
- *
- *  Created on: Oct 2, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"

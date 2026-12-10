@@ -1,10 +1,3 @@
-/*
- * ModelExchangeServiceImpl.hpp
- *
- *  Created on: Oct 22, 2020
- *      Author: cady
- */
-
 #pragma once
 
 #include <grpcpp/grpcpp.h>

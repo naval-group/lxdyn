@@ -1,10 +1,3 @@
-/*
- * TrapezoidalIntegration.cpp
- *
- * \date 23 avr. 2013, 14:47:22
- * \author cec
- */
-
 #include "ssc/integrate/TrapezoidalIntegration.hpp"
 
 #include <cmath>

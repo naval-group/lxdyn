@@ -1,10 +1,3 @@
-/*
- * PhysicalQuantity.cpp
- *
- * \date 14 mars 2013, 08:49:49
- * \author cec
- */
-
 #include "ssc/data_source/PhysicalQuantity.hpp"
 
 #include "ssc/exception_handling/Exception.hpp"

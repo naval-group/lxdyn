@@ -1,10 +1,3 @@
-/*
- * LinearDampingForceModel.hpp
- *
- *  Created on: Oct 17, 2014
- *      Author: cady
- */
-
 #pragma once
 
 struct EnvironmentAndFrames;

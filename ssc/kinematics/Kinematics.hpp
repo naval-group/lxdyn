@@ -1,10 +1,3 @@
-/*
- * Kinematics.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
@@ -14,8 +7,7 @@ namespace ssc {
 namespace kinematics {
 class Transform;
 
-/** \author cec
- *  \date 23 avr. 2014, 10:34:05
+/**
  *  \brief Lazily computes the optimal transform between two reference frames.
  *  \details When user requests a transform between two frames:
  *           - Looks for it in the underlying internal DataSource object
@@ -34,9 +26,7 @@ public:
     Kinematics();
     ~Kinematics();
 
-    /** \author cec
-     *  \date 23 avr. 2014, 10:45:40
-     * \author cec
+    /**
      *  \brief Adds a transform between two reference frames to *this
      *  \snippet kinematics/unit_tests/src/KinematicsTests.cpp KinematicsTest add_example
      */
@@ -44,9 +34,7 @@ public:
         const kinematics::Transform& transform_to_add  //!< Transform to add
     );
 
-    /** \author cec
-     *  \date 23 avr. 2014, 11:47:56
-     * \author cec
+    /**
      *  \brief Returns the transform from one frame to another (or throws a KinematicsException).
      *  \returns Transform from from_frame to to_frame
      *  \snippet kinematics/unit_tests/src/KinematicsTests.cpp KinematicsTest get_example

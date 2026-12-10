@@ -1,10 +1,3 @@
-/*
- * gz_newton_raphson.hpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <functional>

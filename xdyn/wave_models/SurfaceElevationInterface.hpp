@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationInterface.hpp
- *
- *  Created on: 22 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>
@@ -15,8 +8,7 @@
 #include "xdyn/mesh/GeometricTypes3d.hpp"
 #include "xdyn/wave_models/SurfaceElevationGrid.hpp"
 
-/** \author cady
- *  \date 24 avr. 2014, 10:28:25
+/**
  *  \brief Interface to wave models
  *  \details It is this base class' responsibility to change the reference frame of the input point.
  *  \ingroup hydro_models
@@ -190,8 +182,7 @@ private:
         const double t                 //!< Current instant (in seconds)
     ) const = 0;
 
-    /**  \author cady
-     *  \date Feb 3, 2015, 10:06:45 AM
+    /**
      *  \brief Orbital velocity
      *  \returns Velocity of the fluid at given points & instant, in m/s
      */

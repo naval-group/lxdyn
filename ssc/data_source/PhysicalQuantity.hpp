@@ -1,16 +1,9 @@
-/*
- * PhysicalQuantity.hpp
- *
- * \date 13 mars 2013, 16:09:27
- * \author cec
- */
-
 #pragma once
 
 #include <list>
 #include <vector>
 
-/** \author cec
+/**
  *  \brief This class was created to store the international standard's value of a physical
  * quantity.
  *  \details It has the following responsibility:

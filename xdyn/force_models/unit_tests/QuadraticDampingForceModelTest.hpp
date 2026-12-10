@@ -1,10 +1,3 @@
-/*
- * QuadraticDampingForceModelTest.hpp
- *
- *  Created on: Oct 2, 2014
- *      Author: jacquenot
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

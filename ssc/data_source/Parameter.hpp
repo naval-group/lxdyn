@@ -1,15 +1,8 @@
-/*
- * Parameter.hpp
- *
- * \date 15 mars 2013, 14:52:01
- * \author cec
- */
-
 #pragma once
 
 #include <string>
 
-/** \author: cec
+/**
  *  \ingroup data_source
  *  \brief Contains all states of a module
  *  \details It is not of a DataSourceModule's responsibility to store its own

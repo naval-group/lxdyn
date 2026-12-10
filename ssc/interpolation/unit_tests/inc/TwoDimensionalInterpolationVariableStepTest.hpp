@@ -1,10 +1,3 @@
-/*
- * TwoDimensionalInterpolationVariableStepTest.hpp
- *
- * \date Dec 17, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

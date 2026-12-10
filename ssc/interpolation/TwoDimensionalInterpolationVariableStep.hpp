@@ -1,10 +1,3 @@
-/*
- * TwoDimensionalInterpolationVariableStep.hpp
- *
- * \date Dec 17, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <memory>

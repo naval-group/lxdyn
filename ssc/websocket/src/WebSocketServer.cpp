@@ -1,10 +1,3 @@
-/*
- * WebSocketServer.cpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #include "ssc/websocket/WebSocketServer.hpp"
 
 #include <websocketpp/common/thread.hpp>

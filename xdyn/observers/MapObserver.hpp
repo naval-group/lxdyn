@@ -1,10 +1,3 @@
-/*
- * MapObserver.hpp
- *
- *  Created on: Apr 13, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Observer.hpp"

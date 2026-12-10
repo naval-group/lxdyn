@@ -1,10 +1,3 @@
-/*
- * Controller.hpp
- *
- *  Created on: Fev, 15 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <string>

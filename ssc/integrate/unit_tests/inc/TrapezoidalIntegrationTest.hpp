@@ -1,10 +1,3 @@
-/*
- * TrapezoidalIntegrationTest.hpp
- *
- * \date 23 avr. 2013, 14:46:13
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

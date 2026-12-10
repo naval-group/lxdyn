@@ -1,10 +1,3 @@
-/*
- * XdynForCSgrpc.hpp
- *
- *  Created on: Oct 20, 2020
- *      Author: cady
- */
-
 #pragma once
 
 #include <grpcpp/grpcpp.h>

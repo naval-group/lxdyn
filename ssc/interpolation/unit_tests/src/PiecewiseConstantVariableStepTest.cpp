@@ -1,10 +1,3 @@
-/*
- * PiecewiseConstantVariableStep.cpp
- *
- * \date 11 avr. 2013, 08:44:14
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/PiecewiseConstantVariableStepTest.hpp"
 
 #include "ssc/interpolation/IndexFinder.hpp"

@@ -1,9 +1,3 @@
-/*
- * Body.hpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
 /**   \defgroup Body_dynamics
  *    \ingroup Model
           *  \brief The class to deal with the dynamic of a body

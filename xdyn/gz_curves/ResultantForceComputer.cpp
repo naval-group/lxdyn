@@ -1,10 +1,3 @@
-/*
- * ResultantForceComputer.cpp
- *
- *  Created on: Feb 9, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/ResultantForceComputer.hpp"
 
 #include "xdyn/core/Sim.hpp"

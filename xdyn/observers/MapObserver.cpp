@@ -1,10 +1,3 @@
-/*
- * MapObserver.cpp
- *
- *  Created on: Apr 13, 2015
- *      Author: cady
- */
-
 #include "xdyn/observers/MapObserver.hpp"
 
 MapObserver::MapObserver(const std::vector<std::string>& d) : Observer(d) {}

@@ -1,10 +1,3 @@
-/*
- * ObserverTests.cpp
- *
- *  Created on: May 6, 2015
- *      Author: cady
- */
-
 #include "xdyn/simulator_api/unit_tests/ObserverTests.hpp"
 
 #include <memory>

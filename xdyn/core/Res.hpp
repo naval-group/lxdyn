@@ -1,10 +1,3 @@
-/*
- * Res.hpp
- *
- *  Created on: Jul 1, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <map>
@@ -12,8 +5,7 @@
 
 #include "xdyn/core/StateLayout.hpp"
 
-/** \author cady
- *  \date Jul 1, 2014, 9:28:53 AM
+/**
  *  \brief Stores simulation results (states & instant)
  *  \details This structure will be outputted at each simulation step.
  *  \ingroup simulator

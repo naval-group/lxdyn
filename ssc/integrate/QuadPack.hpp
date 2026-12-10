@@ -1,15 +1,8 @@
-/*
- * QuadPack.hpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/integrate/Integrator.hpp"
 
-/** \author cec
+/**
  *  \ingroup integrate
  *  \brief Responsibility
  *  \details

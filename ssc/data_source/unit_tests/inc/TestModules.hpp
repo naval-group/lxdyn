@@ -1,10 +1,3 @@
-/*
- * TestModules.hpp
- *
- * \date 19 juin 2013, 08:55:24
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/data_source/DataSource.hpp"

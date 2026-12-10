@@ -1,10 +1,3 @@
-/*
- * hdb_test.hpp
- *
- *  Created on: Dec 14, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <functional>

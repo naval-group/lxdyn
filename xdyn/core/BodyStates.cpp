@@ -1,10 +1,3 @@
-/*
- * BodyStates.cpp
- *
- *  Created on: Jan 8, 2015
- *      Author: cady
- */
-
 #include "xdyn/core/BodyStates.hpp"
 
 #include "xdyn/core/StateLayout.hpp"

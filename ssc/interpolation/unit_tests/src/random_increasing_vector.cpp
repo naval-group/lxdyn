@@ -1,10 +1,3 @@
-/*
- * random_increasing_vector.cpp
- *
- * \date 11 avr. 2013, 08:54:58
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/random_increasing_vector.hpp"
 
 #include "ssc/random_data_generator/DataGenerator.hpp"

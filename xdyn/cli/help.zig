@@ -32,6 +32,7 @@ pub const copyright =
     \\               LHEEA (https://lheea.ec-nantes.fr/)
     \\for the initial version, created during the project 'Bassin Numerique (IRT Jules Verne)'.
     \\(c) 2015-2022 SIREHNA & Naval Group for all subsequent versions.
+    \\(c) 2023-present Naval Group (https://www.naval-group.com/en/) for lxdyn.
     \\
 ;
 

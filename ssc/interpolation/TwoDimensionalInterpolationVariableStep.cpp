@@ -1,9 +1,3 @@
-/*
- * TwoDimensionalInterpolationVariableStep.cpp
- *
- * \date Dec 17, 2014
- * \author cec
- */
 #include "ssc/interpolation/TwoDimensionalInterpolationVariableStep.hpp"
 
 ssc::interpolation::TwoDimensionalInterpolationVariableStep::

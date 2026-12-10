@@ -1,10 +1,3 @@
-/*
- * WebSocketEndpoint.cpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #include "ssc/websocket/WebSocketClient.hpp"
 
 #include <unistd.h>
