@@ -30,9 +30,9 @@
 
 #include "xdyn/core/Body.hpp"
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/core/ForceModel.hpp"
 #include "xdyn/core/State.hpp"
 #include "xdyn/core/StateLayout.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/wave_models/SurfaceElevationGrid.hpp"
 
 using OuputtedForces = std::map<std::string, std::map<std::string, ssc::kinematics::Vector6d>>;

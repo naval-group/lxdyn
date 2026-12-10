@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class SimpleHeadingKeepingController : public ForceModel {
 public:

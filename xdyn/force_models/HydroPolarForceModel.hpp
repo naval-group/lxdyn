@@ -7,7 +7,7 @@
 
 #include "ssc/interpolation.hpp"
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class HydroPolarForceModel : public ForceModel {
 public:

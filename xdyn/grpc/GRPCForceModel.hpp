@@ -8,7 +8,7 @@
 #pragma once
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class GRPCForceModel : public ForceModel {
 public:

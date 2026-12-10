@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 using ForceModelFactory = ForcePtr (*)(
     const std::string& yaml,

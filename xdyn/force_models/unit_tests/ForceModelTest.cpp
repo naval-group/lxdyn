@@ -4,14 +4,14 @@
  *  Created on: May 11, 2015
  *      Author: cady
  */
-#include "xdyn/core/unit_tests/ForceModelTest.hpp"
+#include "xdyn/force_models/unit_tests/ForceModelTest.hpp"
 
 #include <memory>
 
 #include "ssc/data_source.hpp"
 
-#include "xdyn/core/ForceModel.hpp"
 #include "xdyn/core/unit_tests/random_kinematics.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 EnvironmentAndFrames make_env(ssc::random_data_generator::DataGenerator& a);
 EnvironmentAndFrames make_env(ssc::random_data_generator::DataGenerator& a)

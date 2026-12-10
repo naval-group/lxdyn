@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "xdyn/core/ImmersedSurfaceForceModel.hpp"
+#include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"
 
 class FastHydrostaticForceModel : public ImmersedSurfaceForceModel {
 public:

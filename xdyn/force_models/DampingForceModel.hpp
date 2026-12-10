@@ -9,7 +9,7 @@
 
 #include <Eigen/Dense>
 
-#include "xdyn/core/ForceModel.hpp"
+#include "xdyn/force_models/ForceModel.hpp"
 
 class Body;
 

@@ -4,9 +4,9 @@ One folder per module, each named after what it holds. A module's tests are in i
 
 | Module | What it holds |
 |---|---|
-| `core/` | the engine: `Sim`, `Body`, `SimulatorBuilder`, `EnvironmentAndFrames`, the model interfaces, `History`. It names the model interfaces only, and works on parsed input |
+| `core/` | the engine: `Sim`, `Body`, `SimulatorBuilder`, `EnvironmentAndFrames`, `History`. It names the model interfaces only, and works on parsed input |
 | `simulator_api/` | YAML and meshes to a `Sim` and its controllers: the one module that depends on every model, and `model_tables.cpp`, which adds the gRPC models to the folder tables |
-| `force_models/` | one class per force model, and `force_model_table.cpp`, the force models a YAML file can name but `grpc` |
+| `force_models/` | `ForceModel` and its surface bases, one class per force model, and `force_model_table.cpp`, the force models a YAML file can name but `grpc` |
 | `wind_models/` | `WindModel`, its implementations, and `wind_model_table.cpp` |
 | `current_models/` | `UWCurrentModel`, its implementations, `Seabed`, and `current_model_table.cpp` |
 | `wave_models/` | the free surfaces (`waves`, `no waves`), wave models, spectra, spreadings, discretization, and `wave_model_table.cpp` |

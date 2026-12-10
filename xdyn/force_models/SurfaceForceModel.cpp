@@ -5,7 +5,7 @@
  *      Author: cady
  */
 
-#include "xdyn/core/SurfaceForceModel.hpp"
+#include "xdyn/force_models/SurfaceForceModel.hpp"
 
 #include "xdyn/core/BodyStates.hpp"
 
