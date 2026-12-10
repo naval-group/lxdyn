@@ -21,17 +21,17 @@
 
 class ManeuveringForceModel : public ForceModel {
 public:
-    struct Yaml {
+    struct Input {
         std::string name;
         YamlPosition frame_of_reference;
         std::vector<std::string> commands;
         std::map<std::string, std::string> var2expr;
     };
     ManeuveringForceModel(
-        const Yaml& data,
+        const Input& data,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     Wrench get_force(
         const BodyStates& states,
         const double t,

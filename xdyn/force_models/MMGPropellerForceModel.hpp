@@ -28,7 +28,7 @@
  */
 class MMGPropellerForceModel : public AbstractWageningen {
 public:
-    struct Yaml : public AbstractWageningen::Yaml {
+    struct Input : public AbstractWageningen::Input {
         double k0{};
         double k1{};
         double k2{};
@@ -38,10 +38,10 @@ public:
         YamlCoordinates application_point;
     };
     MMGPropellerForceModel(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
 
     /// inherited function to compute K_T given J
     double get_Kt(const std::map<std::string, double>& commands, const double J) const override;

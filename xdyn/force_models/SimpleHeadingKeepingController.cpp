@@ -18,10 +18,10 @@ std::string SimpleHeadingKeepingController::model_name()
     return "simple heading controller";
 }
 
-SimpleHeadingKeepingController::Yaml SimpleHeadingKeepingController::parse(const std::string& yaml)
+SimpleHeadingKeepingController::Input SimpleHeadingKeepingController::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
+    Input ret;
     node["name"] >> ret.name;
     node["ksi"] >> ret.ksi;
     ::xdyn::yaml_parser::parse_uv(node["Tp"], ret.Tp);
@@ -29,7 +29,7 @@ SimpleHeadingKeepingController::Yaml SimpleHeadingKeepingController::parse(const
 }
 
 SimpleHeadingKeepingController::SimpleHeadingKeepingController(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(

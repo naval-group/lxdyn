@@ -11,7 +11,7 @@
 
 class SimpleStationKeepingController : public ForceModel {
 public:
-    struct Yaml {
+    struct Input {
         std::string name;
         double ksi_x{0.0};
         double T_x{0.0};
@@ -20,11 +20,11 @@ public:
         double ksi_psi{0.0};
         double T_psi{0.0};
     };
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     static std::string model_name();
 
     SimpleStationKeepingController(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     Wrench get_force(

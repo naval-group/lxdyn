@@ -37,7 +37,7 @@ double WageningenControlledForceModel::get_Kq(
 }
 
 WageningenControlledForceModel::WageningenControlledForceModel(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : AbstractWageningen(input, body_name_, env)
@@ -144,9 +144,9 @@ double WageningenControlledForceModel::Kq(
     return kq;
 }
 
-WageningenControlledForceModel::Yaml WageningenControlledForceModel::parse(const std::string& yaml)
+WageningenControlledForceModel::Input WageningenControlledForceModel::parse(const std::string& yaml)
 {
-    WageningenControlledForceModel::Yaml ret{AbstractWageningen::parse(yaml)};
+    WageningenControlledForceModel::Input ret{AbstractWageningen::parse(yaml)};
     YAML::Node node = YAML::Load(yaml);
     node["blade area ratio AE/A0"] >> ret.blade_area_ratio;
     ret.number_of_blades = try_to_parse_positive_integer(node, "number of blades");

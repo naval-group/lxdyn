@@ -74,7 +74,7 @@ public:
     template <typename ForceType>
     ForceTester& add(const std::string& yaml)
     {
-        const typename ForceType::Yaml params = ForceType::parse(yaml);
+        const typename ForceType::Input params = ForceType::parse(yaml);
         forces.push_back(ForcePtr(new ForceType(params, body->get_name(), env)));
         return *this;
     }

@@ -22,9 +22,9 @@ constexpr double EPS = 1E-6;
 namespace ssc {
 namespace random_data_generator {
 template <>
-MMGPropellerForceModel::Yaml TypedScalarDataGenerator<MMGPropellerForceModel::Yaml>::get() const
+MMGPropellerForceModel::Input TypedScalarDataGenerator<MMGPropellerForceModel::Input>::get() const
 {
-    MMGPropellerForceModel::Yaml ret;
+    MMGPropellerForceModel::Input ret;
     // Inherited inputs from AbstractWageningen
     ret.name = random<std::string>();
     // ret.position_of_propeller_frame
@@ -114,7 +114,7 @@ TEST_F(MMGPropellerForceModelTest, parser)
 TEST_F(MMGPropellerForceModelTest, name)
 {
     EnvironmentAndFrames env = get_env();
-    const MMGPropellerForceModel propModel(a.random<MMGPropellerForceModel::Yaml>(), "", env);
+    const MMGPropellerForceModel propModel(a.random<MMGPropellerForceModel::Input>(), "", env);
     ASSERT_EQ("MMG propeller", propModel.model_name());
 }
 
@@ -129,7 +129,7 @@ TEST_F(MMGPropellerForceModelTest, check_propeller_longitudinal_location_in_MMG_
     // Create body
     BodyPtr b(BodyBuilder(env.rot).build(BODY, VectorOfVectorOfPoints(), 0, 0, env.rot, true));
     // Get input data
-    MMGPropellerForceModel::Yaml input =
+    MMGPropellerForceModel::Input input =
         MMGPropellerForceModel::parse(test_data::read("yaml/MMGPropeller.yml"));
     // Create propeller model
     const MMGPropellerForceModel propModel(input, b->get_name(), env);
@@ -171,7 +171,7 @@ TEST_F(MMGPropellerForceModelTest, check_CoG_location_in_MMG_frame)
     // Create body
     BodyPtr b(BodyBuilder(env.rot).build(BODY, VectorOfVectorOfPoints(), 0, 0, env.rot, true));
     // Get input data
-    MMGPropellerForceModel::Yaml input =
+    MMGPropellerForceModel::Input input =
         MMGPropellerForceModel::parse(test_data::read("yaml/MMGPropeller.yml"));
     // Create propeller model
     const MMGPropellerForceModel propModel(input, b->get_name(), env);
@@ -288,7 +288,7 @@ TEST_F(MMGPropellerForceModelTest, check_wake_factor_calculation)
         EPS);
 
     // Case 9: Define a case with body origin, MMG origin and CoG separated
-    MMGPropellerForceModel::Yaml input =
+    MMGPropellerForceModel::Input input =
         MMGPropellerForceModel::parse(test_data::read("yaml/MMGPropeller.yml"));
     // We define the body origin 10m forward from midship and 5m below waterline
     input.application_point.x = -10;

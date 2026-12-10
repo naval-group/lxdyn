@@ -26,16 +26,16 @@ struct EnvironmentAndFrames;
  */
 class ResistanceCurveForceModel : public ForceModel {
 public:
-    struct Yaml {
+    struct Input {
         std::vector<double> Va;
         std::vector<double> R;
     };
     ResistanceCurveForceModel(
-        const Yaml& data,
+        const Input& data,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     ~ResistanceCurveForceModel() override;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
     Wrench get_force(
         const BodyStates& states,
         const double t,

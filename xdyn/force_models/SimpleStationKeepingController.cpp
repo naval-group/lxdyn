@@ -19,10 +19,10 @@ std::string SimpleStationKeepingController::model_name()
     return "simple station-keeping controller";
 }
 
-SimpleStationKeepingController::Yaml SimpleStationKeepingController::parse(const std::string& yaml)
+SimpleStationKeepingController::Input SimpleStationKeepingController::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
+    Input ret;
     node["name"] >> ret.name;
     node["ksi_x"] >> ret.ksi_x;
     xdyn::yaml_parser::parse_uv(node["T_x"], ret.T_x);
@@ -34,7 +34,7 @@ SimpleStationKeepingController::Yaml SimpleStationKeepingController::parse(const
 }
 
 SimpleStationKeepingController::SimpleStationKeepingController(
-    const Yaml& input,
+    const Input& input,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(

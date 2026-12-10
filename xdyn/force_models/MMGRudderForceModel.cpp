@@ -300,7 +300,7 @@ std::string MMGRudderForceModel::model_name()
     return "MMG propeller+rudder";
 }
 
-MMGRudderForceModel::RudderModel::RudderModel(const Yaml& parameters_, const double rho_)
+MMGRudderForceModel::RudderModel::RudderModel(const Input& parameters_, const double rho_)
     : m_Ar(parameters_.Ar)
     , m_b(parameters_.b)
     , m_D(parameters_.diameter)
@@ -424,7 +424,7 @@ double MMGRudderForceModel::RudderModel::get_Fn(
 }
 
 MMGRudderForceModel::MMGRudderForceModel(
-    const Yaml& input_,
+    const Input& input_,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(
@@ -482,11 +482,11 @@ ssc::kinematics::Vector6d MMGRudderForceModel::get_rudder_force(
     return m_rudderModel.get_wrench(rudder_angle, Vrud, m_rudderModel.get_Ar()) * cos(phi);
 }
 
-MMGRudderForceModel::Yaml MMGRudderForceModel::parse(const std::string& yaml)
+MMGRudderForceModel::Input MMGRudderForceModel::parse(const std::string& yaml)
 {
     YAML::Node node = YAML::Load(yaml);
-    Yaml ret;
-    static_cast<MMGPropellerForceModel::Yaml&>(ret) = MMGPropellerForceModel::parse(yaml);
+    Input ret;
+    static_cast<MMGPropellerForceModel::Input&>(ret) = MMGPropellerForceModel::parse(yaml);
 
     xdyn::yaml_parser::parse_uv(node["rudder area"], ret.Ar);
     xdyn::yaml_parser::parse_uv(node["rudder height"], ret.b);

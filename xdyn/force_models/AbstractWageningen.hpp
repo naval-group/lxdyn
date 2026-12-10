@@ -19,7 +19,7 @@
  */
 class AbstractWageningen : public ForceModel {
 public:
-    struct Yaml {
+    struct Input {
         std::string name;
         YamlPosition position_of_propeller_frame;
         double wake_coefficient{0.0};
@@ -29,7 +29,7 @@ public:
         double diameter{0.0};
     };
     AbstractWageningen(
-        const Yaml& input,
+        const Input& input,
         const std::string& body_name,
         const EnvironmentAndFrames& env);
     virtual double get_Kt(const std::map<std::string, double>& commands, const double J) const = 0;
@@ -58,7 +58,7 @@ public:
         const double t,
         const EnvironmentAndFrames& env) const;
     double get_advance_ratio(const std::map<std::string, double>& commands, const double Va) const;
-    static Yaml parse(const std::string& yaml);
+    static Input parse(const std::string& yaml);
 
 protected:
     double w;

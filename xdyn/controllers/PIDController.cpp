@@ -15,27 +15,28 @@ PIDController::PIDController(
     const double tstart,
     const double dt,
     const std::string& name_,
-    const std::string& yaml_)
-    : Controller(tstart, dt, name_), yaml(yaml_)
+    const Input& input_)
+    : Controller(tstart, dt, name_), input(input_)
 {
 }
 
 std::vector<std::string> PIDController::get_command_names() const
 {
-    return {this->yaml.command_name};
+    return {input.command_name};
 }
 
-PIDController::Yaml::Yaml(const std::string& yaml)
+PIDController::Input PIDController::parse(const std::string& yaml)
 {
+    Input input;
     YAML::Node node = YAML::Load(yaml);
 
-    node["setpoint"] >> setpoint_name;
-    node["command"] >> command_name;
+    node["setpoint"] >> input.setpoint_name;
+    node["command"] >> input.command_name;
 
     try {
-        node["gains"]["Kp"] >> Kp;
-        node["gains"]["Ki"] >> Ki;
-        node["gains"]["Kd"] >> Kd;
+        node["gains"]["Kp"] >> input.Kp;
+        node["gains"]["Ki"] >> input.Ki;
+        node["gains"]["Kd"] >> input.Kd;
     } catch (YAML::Exception& e) {
         THROW(
             __PRETTY_FUNCTION__,
@@ -51,7 +52,7 @@ PIDController::Yaml::Yaml(const std::string& yaml)
             check_state_name(key);
             double value;
             node["state weights"][key] >> value;
-            state_weights[key] = value;
+            input.state_weights[key] = value;
         } catch (const InvalidInputException& e) {
             THROW(
                 __PRETTY_FUNCTION__,
@@ -66,6 +67,7 @@ PIDController::Yaml::Yaml(const std::string& yaml)
                     << key << "' values: " << e.msg);
         }
     }
+    return input;
 }
 
 /**
@@ -78,10 +80,10 @@ PIDController::Yaml::Yaml(const std::string& yaml)
 void PIDController::update_discrete_states(const double time, ssc::solver::ContinuousSystem& sys)
 {
     const double command_value = compute_command(
-        Controller::get_setpoint(sys, yaml.setpoint_name),
+        Controller::get_setpoint(sys, input.setpoint_name),
         get_measured_value(sys),
         time);
-    Controller::set_discrete_state(sys, yaml.command_name, command_value);
+    Controller::set_discrete_state(sys, input.command_name, command_value);
 }
 
 /** \brief Gets the value of the controller measured input used by `compute_command` from the system
@@ -90,7 +92,7 @@ void PIDController::update_discrete_states(const double time, ssc::solver::Conti
 double PIDController::get_measured_value(const ssc::solver::ContinuousSystem& sys) const
 {
     double measured_state = 0;
-    for (const auto& name_coeff : yaml.state_weights) {
+    for (const auto& name_coeff : input.state_weights) {
         measured_state += name_coeff.second * Controller::get_system_output(sys, name_coeff.first);
     }
     return measured_state;
@@ -107,14 +109,14 @@ PIDController::compute_command(const double setpoint, const double measured_valu
     double derivative_term = 0;
 
     // Proportional term
-    const double proportional_term = yaml.Kp * error;
+    const double proportional_term = input.Kp * error;
 
     if (initialized && t > previous_t) {
         // Integral term
-        integral_term = integral_term + yaml.Ki * error * (t - previous_t);
+        integral_term = integral_term + input.Ki * error * (t - previous_t);
 
         // Derivative term
-        derivative_term = yaml.Kd * (error - previous_error) / (t - previous_t);
+        derivative_term = input.Kd * (error - previous_error) / (t - previous_t);
     }
 
     if (!initialized) {

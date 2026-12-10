@@ -47,20 +47,22 @@ TEST_F(PIDControllerTest, can_parse_controller_specific_yaml)
             0,
             dt,
             a.random<std::string>(),
-            pid_specific_yaml(Kp, Ki, Kd, setpoint_name, command_name) + "state weights:\n    x: " +
-                std::to_string(x_weight) + "\n    psi: " + std::to_string(psi_weight) + "\n");
+            PIDController::parse(
+                pid_specific_yaml(Kp, Ki, Kd, setpoint_name, command_name) +
+                "state weights:\n    x: " + std::to_string(x_weight) +
+                "\n    psi: " + std::to_string(psi_weight) + "\n"));
 
-        ASSERT_NEAR(Kp, controller.yaml.Kp, 1e-6);
-        ASSERT_NEAR(Ki, controller.yaml.Ki, 1e-6);
-        ASSERT_NEAR(Kd, controller.yaml.Kd, 1e-6);
-        std::map<std::string, double> state_weights = controller.yaml.state_weights;
+        ASSERT_NEAR(Kp, controller.input.Kp, 1e-6);
+        ASSERT_NEAR(Ki, controller.input.Ki, 1e-6);
+        ASSERT_NEAR(Kd, controller.input.Kd, 1e-6);
+        std::map<std::string, double> state_weights = controller.input.state_weights;
         ASSERT_EQ(2, state_weights.size());
         ASSERT_EQ(1, state_weights.count("x"));
         ASSERT_NEAR(x_weight, state_weights["x"], 1e-6);
         ASSERT_EQ(1, state_weights.count("psi"));
         ASSERT_NEAR(psi_weight, state_weights["psi"], 1e-6);
-        ASSERT_EQ(setpoint_name, controller.yaml.setpoint_name);
-        ASSERT_EQ(command_name, controller.yaml.command_name);
+        ASSERT_EQ(setpoint_name, controller.input.setpoint_name);
+        ASSERT_EQ(command_name, controller.input.command_name);
     }
 }
 
@@ -70,13 +72,14 @@ TEST_F(PIDControllerTest, can_get_the_commands_outputted_by_the_controller)
         a.random<double>(),
         a.random<double>(),
         a.random<std::string>(),
-        pid_specific_yaml(
-            a.random<double>(),
-            a.random<double>(),
-            a.random<double>(),
-            "psi",
-            "propeller(psi_co)") +
-            "state weights:\n    psi: 1\n");
+        PIDController::parse(
+            pid_specific_yaml(
+                a.random<double>(),
+                a.random<double>(),
+                a.random<double>(),
+                "psi",
+                "propeller(psi_co)") +
+            "state weights:\n    psi: 1\n"));
     ASSERT_EQ(1, controller.get_command_names().size());
     ASSERT_EQ("propeller(psi_co)", controller.get_command_names().at(0));
 }

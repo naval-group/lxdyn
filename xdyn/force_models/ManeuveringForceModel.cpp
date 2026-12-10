@@ -20,9 +20,9 @@ std::string ManeuveringForceModel::model_name()
     return "maneuvering";
 }
 
-ManeuveringForceModel::Yaml ManeuveringForceModel::parse(const std::string& yaml)
+ManeuveringForceModel::Input ManeuveringForceModel::parse(const std::string& yaml)
 {
-    ManeuveringForceModel::Yaml ret;
+    ManeuveringForceModel::Input ret;
     YAML::Node node = YAML::Load(yaml);
     try {
         node["reference frame"] >> ret.frame_of_reference;
@@ -57,7 +57,7 @@ ManeuveringForceModel::Yaml ManeuveringForceModel::parse(const std::string& yaml
 }
 
 ManeuveringForceModel::ManeuveringForceModel(
-    const Yaml& data,
+    const Input& data,
     const std::string& body_name_,
     const EnvironmentAndFrames& env)
     : ForceModel(data.name, data.commands, data.frame_of_reference, body_name_, env)
