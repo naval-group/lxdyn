@@ -151,7 +151,7 @@ fi
 # -Wno-unused-cli: the same flags go to every project and flavor, and not each one reads
 # every variable -- HDF5 has no GNUInstallDirs, and gRPC only looks for systemd on Linux.
 CMAKE_COMMON="$CMAKE_TARGET -Wno-author -Wno-unused-cli \
- -DCMAKE_CXX_STANDARD=17 \
+ -DCMAKE_CXX_STANDARD=23 \
  -DCMAKE_BUILD_TYPE=Release \
  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
  -DBUILD_SHARED_LIBS=OFF \
