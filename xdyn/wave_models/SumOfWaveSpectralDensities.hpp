@@ -8,16 +8,7 @@
 
 using WaveSpectralDensityPtr = std::shared_ptr<WaveSpectralDensity>;
 
-/** \brief Class returned when summing two WaveSpectralDensity objects
- *  \details
- *  \addtogroup waves
- *  \ingroup waves
- *  \section ex1 Example
- *  \snippet waves/unit_tests/SumOfWaveSpectralDensitiesTest.cpp SumOfWaveSpectralDensitiesTest
- * example
- *  \section ex2 Expected output
- *  \snippet waves/unit_tests/SumOfWaveSpectralDensitiesTest.cpp SumOfWaveSpectralDensitiesTest
- * expected output
+/** Class returned when summing two WaveSpectralDensity objects
  */
 class SumOfWaveSpectralDensities : public WaveSpectralDensity {
 public:
@@ -25,16 +16,14 @@ public:
     explicit SumOfWaveSpectralDensities(const WaveSpectralDensity& w);
     SumOfWaveSpectralDensities(const WaveSpectralDensity& w1, const WaveSpectralDensity& w2);
     explicit SumOfWaveSpectralDensities(const std::vector<WaveSpectralDensity>& ws);
-    double operator()(const double omega  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the
+    double operator()(const double omega  //!< Angular frequency ($2\pi f$) in rad/s of the
                                           //!< significant wave height
     ) const override;
 
     WaveSpectralDensity* clone() const override;
 
-    /**  \brief Returns n angular frequencies between omega_min (included)
+    /**  Returns n angular frequencies between omega_min (included)
      *         and omega_max (also included)
-     *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
-     * get_omega0_example
      */
     std::vector<double> get_angular_frequencies(
         const double omega_min,        //!< Minimum angular frequency (in rad/s)

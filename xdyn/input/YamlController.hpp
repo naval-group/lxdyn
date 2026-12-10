@@ -2,7 +2,7 @@
 
 #include <string>
 
-/** \brief Stores the controller parameters used to generate a command for a controlled force
+/** Stores the controller parameters used to generate a command for a controlled force
  */
 struct YamlController {
     /// Type of the controller (PID, gRPC, CSV)

@@ -3,16 +3,10 @@
 #include <tuple>
 
 /**
- *  \brief This is the functor used to solve the dispersion relation to compute
+ *  This is the functor used to solve the dispersion relation to compute
  *         the wave number
- *  \details Provides the values of the function & its first & second derivatives.
- *           The function is \f$k\mapsto g\cdot k\cdot \tanh{kh} - \omega^2$\f
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/WaveNumberFunctorTest.cpp WaveNumberFunctorTest example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/WaveNumberFunctorTest.cpp WaveNumberFunctorTest expected
- * output
+ *  Provides the values of the function & its first & second derivatives.
+ *           The function is $k\mapsto g\cdot k\cdot \tanh{kh} - \omega^2$\f
  */
 class WaveNumberFunctor {
 public:

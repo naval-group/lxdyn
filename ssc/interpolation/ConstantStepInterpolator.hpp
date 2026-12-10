@@ -8,13 +8,8 @@
 namespace ssc {
 namespace interpolation {
 /**
- *  \ingroup interpolation
- *  \brief Generic interface to interpolation classes
- *  \details
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/InterpolatorTest.cpp InterpolatorTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/InterpolatorTest.cpp InterpolatorTest expected output
+ *  Generic interface to interpolation classes
+ *
  */
 
 class ConstantStepInterpolator : public Interpolator {

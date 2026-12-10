@@ -34,7 +34,6 @@ ObserverTests::ObserverTests() : a(ssc::random_data_generator::DataGenerator(542
 
 TEST_F(ObserverTests, can_observe_using_a_websocket)
 {
-    //! [ObserverTests example]
     ListOfStringMessages handler;
     std::shared_ptr<ssc::websocket::Server> w =
         std::make_shared<ssc::websocket::Server>(handler, WEBSOCKET_PORT);
@@ -53,11 +52,8 @@ TEST_F(ObserverTests, can_observe_using_a_websocket)
         ssc::solver::quicksolve<ssc::solver::RK4Stepper>(sys, scheduler, observer);
         usleep(1000);  // So the server thread has enough time to process the data
     }
-    //! [ObserverTests example]
-    //! [ObserverTests expected output]
     ASSERT_EQ(11, handler.messages.size());
     ASSERT_EQ("{\"t\":0,\"states\":{\"cube\":{\"theta\":-0,\"x\":0}}}", handler.messages.front());
-    //! [ObserverTests expected output]
 }
 
 TEST_F(ObserverTests, can_output_all_results)

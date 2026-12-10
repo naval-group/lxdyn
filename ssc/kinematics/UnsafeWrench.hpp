@@ -5,12 +5,7 @@
 namespace ssc {
 namespace kinematics {
 /**
- *  \brief Just like a Wrench, except reference frames aren't checked (faster).
- *  \ingroup kinematics
- *  \section ex1 Example
- *  \snippet kinematics/unit_tests/src/UnsafeWrenchTest.cpp UnsafeWrenchTest example
- *  \section ex2 Expected output
- *  \snippet kinematics/unit_tests/src/UnsafeWrenchTest.cpp UnsafeWrenchTest expected output
+ *  Just like a Wrench, except reference frames aren't checked (faster).
  */
 class UnsafeWrench : public Wrench {
 public:

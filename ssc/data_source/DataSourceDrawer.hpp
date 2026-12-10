@@ -31,15 +31,7 @@ struct Connexion {
 };
 
 /**
- *  \ingroup data_source
- *  \brief Outputs the contents of a DataSource in a string
- *  \details
- *  \section ex1 Example
- *  \snippet data_source/unit_tests/src/DataSourceSerializerTest.cpp DataSourceSerializerTest
- * example
- *  \section ex2 Expected output
- *  \snippet data_source/unit_tests/src/DataSourceSerializerTest.cpp DataSourceSerializerTest
- * expected output
+ *  Outputs the contents of a DataSource in a string
  */
 
 class DataSourceDrawer {

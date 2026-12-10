@@ -11,8 +11,6 @@ XdynForMETest::XdynForMETest() : a(ssc::random_data_generator::DataGenerator(123
 
 TEST_F(XdynForMETest, test_falling_ball_with_yaml)
 {
-    //! [XdynForMETest example]
-
     const double g = 9.81;
     const std::string yaml = test_data::read("tutorials/tutorial_01_falling_ball.yml");
 
@@ -21,8 +19,6 @@ TEST_F(XdynForMETest, test_falling_ball_with_yaml)
         test_data::read("json/complete_yaml_message_for_falling_ball.json");
     const YamlState d_dt = xdyn_for_me.handle(deserialize(input_yaml));
 
-    //! [XdynForMETest example]
-    //! [XdynForMETest expected output]
     ASSERT_NEAR(1, d_dt.x, EPS);
     ASSERT_NEAR(0, d_dt.y, EPS);
     ASSERT_NEAR(0, d_dt.z, EPS);
@@ -36,7 +32,6 @@ TEST_F(XdynForMETest, test_falling_ball_with_yaml)
     ASSERT_NEAR(0, d_dt.qi, EPS);
     ASSERT_NEAR(0, d_dt.qj, EPS);
     ASSERT_NEAR(0, d_dt.qk, EPS);
-    //! [XdynForMETest expected output]
 }
 
 TEST_F(XdynForMETest, complete_test_with_commands_and_delay)
@@ -74,8 +69,6 @@ TEST_F(XdynForMETest, complete_test_with_commands_and_delay)
 
 TEST_F(XdynForMETest, complete_test_with_commands_and_delay_just_test_quaternions)
 {
-    //! [XdynForMETest example]
-
     const std::string yaml = test_data::read("yaml/simserver_test_with_commands_and_delay.yml");
     XdynForME xdyn_for_me(yaml);
     const std::string input_yaml =

@@ -57,8 +57,8 @@ public:
     );
 
     /**
-     * \brief Update the intersection of the mesh with free surface
-     * \details the intersection requires new Vertices/Edges/Facets stored as dynamic data in the
+     * Update the intersection of the mesh with free surface
+     * the intersection requires new Vertices/Edges/Facets stored as dynamic data in the
      * end of container members
      */
     void update_intersection_with_free_surface(
@@ -115,14 +115,14 @@ public:
     }
 
     /**
-     * \brief Compute the point of intersection with free surface between two vertices
-     * \details One of the vertices must be emerged and the other immersed
+     * Compute the point of intersection with free surface between two vertices
+     * One of the vertices must be emerged and the other immersed
      */
     static EPoint
     edge_intersection(const EPoint& A, const double dzA, const EPoint& B, const double dzB);
 
     /**
-     * \brief split an edge into an emerged and an immersed part
+     * split an edge into an emerged and an immersed part
      */
     size_t split_partially_immersed_edge(
         const size_t edge_index,                  //!< the index of edge to be split
@@ -130,7 +130,7 @@ public:
     );
 
     /**
-     * \brief split a Facet into an emerged and an immersed part
+     * split a Facet into an emerged and an immersed part
      */
     void split_partially_immersed_facet_and_classify(
         size_t facet_index,                              //!< the index of facet to be split
@@ -139,19 +139,19 @@ public:
     );
 
     /**
-     * \brief Extract the coordinates of a specific facet
+     * Extract the coordinates of a specific facet
      */
     Matrix3x coordinates_of_facet(size_t facet_index) const;
 
     /**
-     * \brief Extract the relative immersions of a specific facet
+     * Extract the relative immersions of a specific facet
      */
     std::vector<double> immersions_of_facet(size_t facet_index) const;
 
     /**
-     * \brief Answer the immersion status corresponding to an edge, knowing relative immersion of
+     * Answer the immersion status corresponding to an edge, knowing relative immersion of
      * its vertices
-     * \details The immersion status is composed of three bits
+     * The immersion status is composed of three bits
      * - the low bit (status & 1) is immersion status of first vertex (0=emerged, 1=immersed)
      * - the second bit (status & 2) is immersion status of second vertex (0=emerged, 2=immersed)
      * - the high bit (status & 4) is indicating if the edge just touches the free surface (0=not
@@ -174,27 +174,27 @@ public:
     );
 
     /**
-     * \brief True if one end of the edge has z < 0 & the other has z > 0
+     * True if one end of the edge has z < 0 & the other has z > 0
      */
     static bool crosses_free_surface(int edge_immersion_status);
 
     /**
-     * \brief True if edge is immersed (at least one edge with z < 0 the other with z <= 0)
+     * True if edge is immersed (at least one edge with z < 0 the other with z <= 0)
      */
     static bool is_emerged(int edge_immersion_status);
 
     /**
-     * \brief True if edge is immersed (at least one edge with z > 0 the other with z >= 0)
+     * True if edge is immersed (at least one edge with z > 0 the other with z >= 0)
      */
     static bool is_immersed(int edge_immersion_status);
 
     /**
-     * \brief True if one of the ends of the edge (but not both) just touch the free surface (z==0)
+     * True if one of the ends of the edge (but not both) just touch the free surface (z==0)
      */
     static bool one_of_the_ends_just_touches_free_surface(int edge_immersion_status);
 
     /**
-     * \brief True if both ends of the edge just touch the free surface (z==0 for both ends)
+     * True if both ends of the edge just touch the free surface (z==0 for both ends)
      */
     static bool both_ends_just_touch_free_surface(int status);
 
@@ -221,28 +221,25 @@ public:
     friend class ImmersedFacetIterator;
     friend class EmergedFacetIterator;
 
-    /**  \brief Computes the volume inside a closed mesh, for the points under the free surface.
-     *  \returns Volume of the STL file (in m^3 if the unit in the STL data is m)
-     *  \snippet mesh/unit_tests/mesh_manipulationsTest.cpp mesh_manipulationsTest volume_example
-     *  \see admesh-0.95
-     *  \see Efficient feature extraction for 2D/3D objects in mesh representation, Cha Zhang and
+    /**  Computes the volume inside a closed mesh, for the points under the free surface.
+     *  Returns: Volume of the STL file (in m^3 if the unit in the STL data is m)
+     *  See admesh-0.95
+     *  See Efficient feature extraction for 2D/3D objects in mesh representation, Cha Zhang and
      * Tsuhan Chen, Dept. of Electrical and Computer Engineering, Carnegie Mellon University
      */
     double immersed_volume();
 
-    /**  \brief Computes the volume inside a closed mesh, for the points above the free surface.
-     *  \returns Volume of the STL file (in m^3 if the unit in the STL data is m)
-     *  \snippet mesh/unit_tests/mesh_manipulationsTest.cpp mesh_manipulationsTest volume_example
-     *  \see admesh-0.95
-     *  \see Efficient feature extraction for 2D/3D objects in mesh representation, Cha Zhang and
+    /**  Computes the volume inside a closed mesh, for the points above the free surface.
+     *  Returns: Volume of the STL file (in m^3 if the unit in the STL data is m)
+     *  See admesh-0.95
+     *  See Efficient feature extraction for 2D/3D objects in mesh representation, Cha Zhang and
      * Tsuhan Chen, Dept. of Electrical and Computer Engineering, Carnegie Mellon University
      */
     double emerged_volume();
 
-    /**  \brief Detect if a facet already exists in mesh.
-     *  \details Only compares the indices (not the barycenter or unit normal or area).
-     *  \returns True if facet exists, 0 otherwise.
-     *  \snippet mesh/unit_tests/MeshIntersectorTest.cpp MeshIntersectorTest has_example
+    /**  Detect if a facet already exists in mesh.
+     *  Only compares the indices (not the barycenter or unit normal or area).
+     *  Returns: True if facet exists, 0 otherwise.
      */
     bool has(
         const Facet& f  //!< Facet to check
@@ -274,14 +271,14 @@ private:
     center_of_mass(const FacetIterator& begin, const FacetIterator& end, const bool immersed);
     CenterOfMass center_of_mass(const Facet& f) const;
     /**
-     * \brief Iterate on each edge to find intersection with free surface
+     * Iterate on each edge to find intersection with free surface
      */
     void find_intersection_with_free_surface(
         std::vector<size_t>& split_edges,
         std::vector<int>& edges_immersion_status,
         std::vector<bool>& facet_crosses_free_surface);
     /**
-     * \brief Iterate on each facet to classify and/or split
+     * Iterate on each facet to classify and/or split
      */
     void classify_or_split(
         const std::vector<size_t>& split_edges,
@@ -289,7 +286,7 @@ private:
         std::vector<int>& edges_immersion_status);
 
     /**
-     * \brief Classify facet based on immersion status
+     * Classify facet based on immersion status
      */
     void classify_facet(const size_t facet_index, const std::vector<int>& edges_immersion_status);
 

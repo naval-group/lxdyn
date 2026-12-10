@@ -16,8 +16,7 @@ class DiscreteSystem;
 class Scheduler;
 }  // namespace ssc::solver
 
-/**  \brief Builds the controllers `yaml_controllers` declares
- *  \snippet simulator_api/unit_tests/build_controllersTest.cpp build_controllers_example
+/**  Builds the controllers `yaml_controllers` declares
  */
 std::vector<std::shared_ptr<ssc::solver::DiscreteSystem>> build_controllers(
     const double tstart,
@@ -25,8 +24,7 @@ std::vector<std::shared_ptr<ssc::solver::DiscreteSystem>> build_controllers(
     const std::vector<YamlTimeSeries>& yaml_commands,
     Sim& sys);
 
-/**  \brief Builds the controllers, sets their first commands in `sys` and schedules their callbacks
- *  \snippet simulator_api/unit_tests/build_controllersTest.cpp initialized_controllers_example
+/**  Builds the controllers, sets their first commands in `sys` and schedules their callbacks
  */
 std::vector<std::shared_ptr<ssc::solver::DiscreteSystem>> get_initialized_controllers(
     const double tstart,

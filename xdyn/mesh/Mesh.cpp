@@ -110,7 +110,7 @@ bool Mesh::get_oriented_edge_direction(size_t oriented_edge)
 }
 
 /**
- * \brief return the first vertex of an oriented edge
+ * return the first vertex of an oriented edge
  */
 size_t Mesh::first_vertex_of_oriented_edge(size_t oriented_edge) const
 {
@@ -120,7 +120,7 @@ size_t Mesh::first_vertex_of_oriented_edge(size_t oriented_edge) const
 }
 
 /**
- * \brief return the second vertex of an oriented edge
+ * return the second vertex of an oriented edge
  */
 size_t Mesh::second_vertex_of_oriented_edge(size_t oriented_edge) const
 {

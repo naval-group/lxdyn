@@ -40,7 +40,6 @@ TEST(build_controllers, builds_the_pid_controllers_the_yaml_declares)
                                  "    psi_co: {unit: deg, values: [30]}\n";
 
     Sim sim = get_dummy_sim();
-    //! [build_controllers_example]
     const auto controllers = build_controllers(
         0,
         parse_controller_yaml(test_data::read("yaml/controllers.yml")),
@@ -49,7 +48,6 @@ TEST(build_controllers, builds_the_pid_controllers_the_yaml_declares)
     ASSERT_EQ(2, controllers.size());
     ASSERT_EQ("propeller(rpm)", ((PIDController*)controllers.at(0).get())->input.command_name);
     ASSERT_EQ("controller(psi)", ((PIDController*)controllers.at(1).get())->input.command_name);
-    //! [build_controllers_example]
 }
 
 TEST(build_controllers, a_controller_output_may_not_be_a_command)
@@ -71,7 +69,6 @@ TEST(build_controllers, a_controller_output_may_not_be_a_command)
 
 TEST(get_initialized_controllers, sets_the_first_commands_and_schedules_the_callbacks)
 {
-    //! [initialized_controllers_example]
     Sim sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
     const double tstart = 0.1;
     const double dt = 1;
@@ -136,8 +133,6 @@ TEST(get_initialized_controllers, sets_the_first_commands_and_schedules_the_call
     scheduler.advance_to_next_time_event();
     ASSERT_EQ(tstart + 0.5, scheduler.get_time());
     ASSERT_EQ(1, scheduler.get_discrete_state_updaters_to_run().size());  // controller callback
-
-    //! [initialized_controllers_example]
 }
 
 TEST(build_controllers, an_unknown_type_suggests_the_closest_known_one)

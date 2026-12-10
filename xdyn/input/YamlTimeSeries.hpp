@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-/** \brief Stores the commands read from the command parameter file (for controlled forces)
+/** Stores the commands read from the command parameter file (for controlled forces)
  */
 struct YamlTimeSeries {
     std::string name;       //!< Name of the controlled force

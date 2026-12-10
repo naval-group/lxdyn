@@ -24,15 +24,8 @@ private:
     double tz{0}, r31{0}, r32{0}, r33{0};
 };
 
-/** \brief Models a force integrated of a surface mesh
- *  \details Implements the integration of the force in operator()
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet model_wrappers/unit_tests/SurfaceForceModelTest.cpp SurfaceForceModelTest example
- *  \section ex2 Expected output
- *  \snippet model_wrappers/unit_tests/SurfaceForceModelTest.cpp SurfaceForceModelTest expected
- * output
+/** Models a force integrated of a surface mesh
+ *  Implements the integration of the force in operator()
  */
 class SurfaceForceModel : public ForceModel {
 public:
@@ -65,7 +58,7 @@ public:
         const BodyStates& states,
         const double t) const = 0;
 
-    /**  \brief Compute potential energy of the hydrostatic force model
+    /**  Compute potential energy of the hydrostatic force model
      */
     double potential_energy(
         const BodyStates& states,

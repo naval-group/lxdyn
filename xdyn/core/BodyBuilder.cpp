@@ -29,7 +29,7 @@ bool is_symmetric(const Eigen::MatrixXd& m)
     return true;
 }
 /**
- * \note is based on Sylvester criterion
+ * Note: is based on Sylvester criterion
  */
 bool is_symmetric_definite_positive(const Eigen::MatrixXd& m)
 {

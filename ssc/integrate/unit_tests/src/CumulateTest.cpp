@@ -6,7 +6,6 @@ CumulateTest::CumulateTest() : a(ssc::random_data_generator::DataGenerator(22)) 
 
 TEST_F(CumulateTest, example)
 {
-    //! [CumulateTest example]
     ssc::integrate::Cumulate c;
     c.add(1, 1);
     ASSERT_DOUBLE_EQ(0, c.integrate(a.random<double>(), a.random<double>()));
@@ -24,14 +23,10 @@ TEST_F(CumulateTest, example)
     }
     c.add(2.5, 80);
     ASSERT_DOUBLE_EQ(42.5, c.integrate(1, 3));
-    //! [CumulateTest example]
-    //! [CumulateTest expected output]
-    //! [CumulateTest expected output]
 }
 
 TEST_F(CumulateTest, zero_outside_bounds)
 {
-    //! [CumulateTest example]
     ssc::integrate::Cumulate c;
     c.add(1, 1);
     c.add(2, 2);

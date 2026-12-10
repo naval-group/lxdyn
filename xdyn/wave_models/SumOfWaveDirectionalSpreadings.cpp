@@ -28,8 +28,7 @@ SumOfWaveDirectionalSpreadings::SumOfWaveDirectionalSpreadings(
 }
 
 double SumOfWaveDirectionalSpreadings::operator()(
-    const double
-        omega  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the significant wave height
+    const double omega  //!< Angular frequency ($2\pi f$) in rad/s of the significant wave height
 ) const
 {
     double ret = 0;
@@ -44,10 +43,8 @@ WaveDirectionalSpreading* SumOfWaveDirectionalSpreadings::clone() const
     return new SumOfWaveDirectionalSpreadings(*this);
 }
 
-/**  \brief Returns n angular frequencies between omega_min (included)
+/**  Returns n angular frequencies between omega_min (included)
  *         and omega_max (also included)
- *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
- * get_omega0_example
  */
 std::vector<double> SumOfWaveDirectionalSpreadings::get_directions(
     const size_t n,

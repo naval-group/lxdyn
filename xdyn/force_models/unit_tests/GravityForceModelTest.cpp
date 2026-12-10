@@ -19,7 +19,6 @@ GravityForceModelTest::GravityForceModelTest() : a(ssc::random_data_generator::D
 
 TEST_F(GravityForceModelTest, example)
 {
-    //! [GravityForceModelTest example]
     EnvironmentAndFrames env;
     env.g = 9.81;
     env.k = std::make_shared<ssc::kinematics::Kinematics>();
@@ -30,8 +29,6 @@ TEST_F(GravityForceModelTest, example)
     states.solid_body_inertia(2, 2) = 100;
 
     const auto f = F(states, a.random<double>(), env);
-    //! [GravityForceModelTest example]
-    //! [GravityForceModelTest expected output]
     ASSERT_EQ(BODY, f.get_frame());
     ASSERT_DOUBLE_EQ(0, f.K());
     ASSERT_DOUBLE_EQ(0, f.M());
@@ -39,11 +36,9 @@ TEST_F(GravityForceModelTest, example)
     ASSERT_DOUBLE_EQ(0, f.X());
     ASSERT_DOUBLE_EQ(0, f.Y());
     ASSERT_DOUBLE_EQ(981, f.Z());
-    //! [GravityForceModelTest expected output]
 }
 
 /**
- * \code
     print("Maxima comands")$
     declare(alpha,scalar)$
     declare(phi,scalar)$
@@ -58,7 +53,6 @@ TEST_F(GravityForceModelTest, example)
     CtmZ(alpha):=transpose(RotZ(alpha))$
     Euler321Ctm(phi,theta,psi):=trigsimp(CtmX(phi).CtmY(theta).CtmZ(psi));
     res=Euler321Ctm(%pi/2,%pi/6,%pi/3).matrix([0],[0],[Fz]);
-    \endcode
  */
 TEST_F(GravityForceModelTest, example_with_an_orientation)
 {

@@ -14,13 +14,13 @@ struct YamlPoint;
 struct YamlPosition;
 struct YamlRotation;
 
-/** \details Converts (phi,theta,psi) to a rotation matrix, taking the
+/** Converts (phi,theta,psi) to a rotation matrix, taking the
  *           rotation convention into account
  */
 ssc::kinematics::RotationMatrix angle2matrix(const YamlAngle& a, const YamlRotation& rotations);
 
-/** \brief Utility function used by angle2matrix
- *  \returns True if 'convention' == [first,second,third]
+/** Utility function used by angle2matrix
+ *  Returns: True if 'convention' == [first,second,third]
  */
 bool match(
     const std::vector<std::string>& convention,

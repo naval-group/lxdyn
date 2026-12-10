@@ -53,13 +53,8 @@ typedef std::map<TypedModuleName, bool> UpdateState;
 void append(DependantModules& map, const TypedModuleName& key, const TypedModuleName& value);
 
 /**
- *  \brief Simplifies the creation of simulators using forward/reverse chaining.
- *  \details It provides modules with the data they need (which may come from other modules)
- *  \ingroup data_source
- *  \section ex1 Example
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest example
- *  \section ex2 Expected output
- *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest expected output
+ *  Simplifies the creation of simulators using forward/reverse chaining.
+ *  It provides modules with the data they need (which may come from other modules)
  */
 class DataSource {
 public:
@@ -68,10 +63,9 @@ public:
     DataSource& operator=(const DataSource& ds);
 
     /**
-     *  \brief Checks if DataSource has a given signal
-     *  \details Avoids having to write a try/catch block
-     *  \returns true if the signal was found, false otherwise
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest has_example
+     *  Checks if DataSource has a given signal
+     *  Avoids having to write a try/catch block
+     *  Returns: true if the signal was found, false otherwise
      */
     template <typename T>
     bool has(
@@ -94,22 +88,18 @@ public:
     }
 
     /**
-     *  \brief draws the DataSource's dependency graph
-     *  \returns String containing the serialization of the DataSource
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest draw_example
+     *  draws the DataSource's dependency graph
+     *  Returns: String containing the serialization of the DataSource
      */
     std::string draw(const bool yaml = true) const;
 
     /**
-     *  \brief Adds a module to the DataSource.
-     *  \details This method adds the module to the list, initializes it &
+     *  Adds a module to the DataSource.
+     *  This method adds the module to the list, initializes it &
      *  retrieves all its dependencies.
      *  Another API which was considered earlier was add<M>(module_name) but
      *  this doesn't play well with mocks (you don't have access to
      *  the module because you leave its instantiation to the DataSource)
-     *  \returns
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
      */
     template <typename T>
     void add(const T& module)
@@ -139,13 +129,10 @@ public:
     }
 
     /**
-     *  \brief This method was created because we sometimes don't know the name
+     *  This method was created because we sometimes don't know the name
      *  of a signal from inside a module: therefore, when adding the module, we
      *  create an alias of the signal name the module is expecting against the name
      *  of the signal actually in the DataSource.
-     *  \returns Nothing.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * DataSource::alias_example
      */
     template <typename T>
     void alias(const std::string& name_of_copy, const std::string& copied_signal)
@@ -172,11 +159,8 @@ public:
     }
 
     /**
-     *  \brief Remove a module from a data source (and from the lists of dependencies)
+     *  Remove a module from a data source (and from the lists of dependencies)
      *  In this version, the module name is assumed to have been auto-generated.
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
      */
     template <typename T>
     void remove()
@@ -187,10 +171,7 @@ public:
     }
 
     /**
-     *  \brief Remove a module from a data source (and from the lists of dependencies)
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
+     *  Remove a module from a data source (and from the lists of dependencies)
      */
     template <typename T>
     void remove(const std::string& module_to_remove)
@@ -224,13 +205,10 @@ public:
     }
 
     /**
-     *  \brief Templated version of 'add'
-     *  \details This is the version normally used to add a module because
+     *  Templated version of 'add'
+     *  This is the version normally used to add a module because
      *  it automatically adds the present DataSource (*this) to the module's
      *  constructor.
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
      */
     template <typename T>
     void add(const std::string& module_name)
@@ -254,9 +232,7 @@ public:
     }
 
     /**
-     *  \brief 'add' without specifying the name of the module (if there is only one of each type)
-     *  \returns Nothing
-     *  \snippet /unit_tests/src/DataSourceTest.cpp DataSourceTest enclosing_method_example
+     *  'add' without specifying the name of the module (if there is only one of each type)
      */
     template <typename T>
     void add()
@@ -265,28 +241,21 @@ public:
     }
 
     /**
-     *  \brief Retrieve the list of all modules currently in the DataSource
-     *  \returns List of all present modules
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
+     *  Retrieve the list of all modules currently in the DataSource
+     *  Returns: List of all present modules
      */
     FromName2Module get_modules() const;
 
     /**
-     *  \brief Removes all modules & all signals from a DataSource.
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * DataSource::clear_example
+     *  Removes all modules & all signals from a DataSource.
      */
     void clear();
 
 private:
     /**
-     *  \details Checks if a module with the same name exists in the DataSource.
+     *  Checks if a module with the same name exists in the DataSource.
      *  If it exists, throw an exception. Otherwise, add the module to name2module.
-     *  \returns Pointer to the added module.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
+     *  Returns: Pointer to the added module.
      */
     template <typename T>
     ModulePtr add_module_if_not_already_present_and_return_clone(const T& module)
@@ -366,9 +335,7 @@ private:
 
 public:
     /**
-     *  \brief Adds/updates a signal in the DataSource
-     *  \returns Nothing
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest set_example
+     *  Adds/updates a signal in the DataSource
      */
     template <typename T>
     void set(
@@ -399,12 +366,6 @@ public:
         }
     }
 
-    /**
-     *  \brief
-     *  \returns
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
-     */
     template <typename T>
     void unset(
         const std::string& signal_name  //!< Name of the signal to remove
@@ -420,13 +381,11 @@ public:
     }
 
     /**
-     *  \brief Override a signal set by a module.
+     *  Override a signal set by a module.
      *  This works only if the signal has been set by a module, *not* if it
      *  was set 'manually' by the default_setter (outside the DataSource).
      *  All subsequent 'set' operations must be performed by 'force'.
      *  A 'force' operation can be canceled by DataSource::release.
-     *  \returns Nothing.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest force_example
      */
     template <typename T>
     void force(const std::string& signal_name, const T& forced_value)
@@ -448,11 +407,8 @@ public:
     }
 
     /**
-     *  \brief Removes a signal from the list of forced values. This means
+     *  Removes a signal from the list of forced values. This means
      *  the signal will be computed by the module instead.
-     *  \returns Nothing.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest
-     * enclosing_method_example
      */
     template <typename T>
     void release(const std::string& signal_name)
@@ -527,9 +483,8 @@ private:
 
 public:
     /**
-     *  \brief Retrieves a signal from the SignalContainer
-     *  \returns Value of the signal
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest get_example
+     *  Retrieves a signal from the SignalContainer
+     *  Returns: Value of the signal
      */
     template <typename T>
     T get(const std::string& signal_name)
@@ -566,40 +521,35 @@ public:
     std::list<std::pair<TypedSignalName, boost::any>> get_signals() const;
 
     /**
-     *  \brief Returns the name of the module currently setting signals in the DataSource
-     *  \returns Top of the call stack
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest who_am_i_example
+     *  Returns the name of the module currently setting signals in the DataSource
+     *  Returns: Top of the call stack
      */
     std::string who_am_i() const;
     TypedSignalName me() const;
 
     /**
-     *  \brief Register caller in DataSource
-     *  \details All get/set calls are now supposed to originate from the caller.
+     *  Register caller in DataSource
+     *  All get/set calls are now supposed to originate from the caller.
      *  Adds it to the call stack.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest who_am_i_example
      */
     void check_in(const std::string& caller);
 
     /**
-     *  \brief Register caller in DataSource (module version)
-     *  \details All get/set calls are now supposed to originate from the caller.
+     *  Register caller in DataSource (module version)
+     *  All get/set calls are now supposed to originate from the caller.
      *  Adds it to the call stack.
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest who_am_i_example
      */
     void check_in(const TypedSignalName& caller);
 
     /**
-     *  \brief Removes last caller from the call stack (pop)
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest who_am_i_example
+     *  Removes last caller from the call stack (pop)
      */
     void check_out();
 
     /// Default name of the DataSource user
     static constexpr const char* default_setter = "Unregistered DataSource user";
 
-    /**  \returns A map containing all signals of a given type
-     *  \snippet data_source/unit_tests/src/DataSourceTest.cpp DataSourceTest get_all_example
+    /**  Returns: A map containing all signals of a given type
      */
     template <typename T>
     typename std::map<std::string, T> get_all() const

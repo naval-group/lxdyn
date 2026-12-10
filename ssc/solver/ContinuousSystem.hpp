@@ -17,13 +17,13 @@ public:
         cache_dx_dt(t, dxdt);
     }
     /**
-     * @brief Sets the state vector to predefined values.
+     * Sets the state vector to predefined values.
      *
      * By default, doesn't do anything: it's up to each system to decide how to handle this.
      * We guarantee that this function is called after a (successful) integration step.
      *
-     * @param x Original states vector (can be modified)
-     * @param t Current simulation time (in seconds)
+     * x: Original states vector (can be modified)
+     * t: Current simulation time (in seconds)
      */
     virtual void force_states(std::vector<double>&, const double) const {}
     std::vector<double> state;
@@ -33,7 +33,7 @@ public:
     }
 
     /**
-     * @brief Give a chance to the system to initialize its outputs before observation.
+     * Give a chance to the system to initialize its outputs before observation.
      *
      * Otherwise the initial state of the system will not be observed properly. This is to
      * be used after construction and when all necessary commands are set, but before the
@@ -47,16 +47,16 @@ public:
      */
     virtual void initialize_system_outputs_before_first_observation() = 0;
 
-    /** \brief Sets the value of a discrete state (output of a DiscreteSystem) in the
+    /** Sets the value of a discrete state (output of a DiscreteSystem) in the
      * ContinuousSystem.
      */
     virtual void set_discrete_state(const std::string& discrete_state_name, const double value) = 0;
 
-    /** \brief Gets the value of an input from the ContinuousSystem, needed by a DiscreteSystem.
+    /** Gets the value of an input from the ContinuousSystem, needed by a DiscreteSystem.
      */
     virtual double get_input_value(const std::string& name) const = 0;
 
-    /** \brief Gets the value of state from the ContinuousSystem, needed by a DiscreteSystem.
+    /** Gets the value of state from the ContinuousSystem, needed by a DiscreteSystem.
      */
     virtual double get_state_value(const std::string& name) const = 0;
 

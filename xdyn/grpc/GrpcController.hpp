@@ -18,13 +18,13 @@ private:
         const std::string& name,
         const std::shared_ptr<GrpcControllerInterface>& grpc);
     /**
-     * @brief Updates the controller output value in the datasource.
+     * Updates the controller output value in the datasource.
      *
      * This method will be called by the
      * "ssc::solver::DiscreteSystem::callback" method. It is the only method we
      * must override from the Controller class.
-     * @param time Current simulation time (in seconds).
-     * @param system The continuous system. Used to retrieve the continuous
+     * time: Current simulation time (in seconds).
+     * system: The continuous system. Used to retrieve the continuous
      * states.
      */
     void update_discrete_states(const double time, ssc::solver::ContinuousSystem& system) override;

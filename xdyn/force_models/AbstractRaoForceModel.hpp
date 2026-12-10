@@ -12,7 +12,7 @@
 #include "xdyn/force_models/PhaseModuleRAOEvaluator.hpp"
 #include "xdyn/input/YamlRAO.hpp"
 
-/** \brief Abstracts the commonalities between linear Froude-Krylov & diffraction force models
+/** Abstracts the commonalities between linear Froude-Krylov & diffraction force models
  */
 class AbstractRaoForceModel : public ForceModel {
 public:

@@ -39,7 +39,6 @@ TEST_F(PIDControllerTest, update_command_in_ds_example)
 
     Sim sys = get_system(test_data::read("tutorials/tutorial_01_falling_ball.yml"), 0);
 
-    //! [callback example]
     // First time step
     sys.set_command_listener(std::map<std::string, double>({{"t", tstart}, {"rpm_co", rpm_co}}));
     StateType states = {x, y, 300.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 1, 0, 0, 0};
@@ -48,8 +47,6 @@ TEST_F(PIDControllerTest, update_command_in_ds_example)
     controller.callback(scheduler, sys);
     const double error = rpm_co - (x - y);
     ASSERT_NEAR(Kp * error, sys.get_input_value("propeller(rpm)"), 1e-6);
-
-    //! [callback example]
 }
 
 TEST_F(PIDControllerTest, can_compute_PID_commands)

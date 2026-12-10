@@ -27,7 +27,6 @@ environment_parsersTest::environment_parsersTest()
 
 TEST_F(environment_parsersTest, default_wave_model)
 {
-    //! [environment_parsersTest example]
     const YamlDefaultWaveModel input = parse_default_wave_model(
         "constant sea elevation in NED frame: {value: 1234, unit: m}\n"
         "output:\n"
@@ -39,8 +38,6 @@ TEST_F(environment_parsersTest, default_wave_model)
         "       ymin: {value: -20, unit: m}\n"
         "       ymax: {value: 3, unit: km}\n"
         "       ny: 20\n");
-    //! [environment_parsersTest example]
-    //! [environment_parsersTest expected output]
     ASSERT_DOUBLE_EQ(1234, input.zwave);
     ASSERT_EQ("NED", input.output.frame_of_reference);
     ASSERT_DOUBLE_EQ(-10, input.output.xmin);
@@ -49,7 +46,6 @@ TEST_F(environment_parsersTest, default_wave_model)
     ASSERT_DOUBLE_EQ(-20, input.output.ymin);
     ASSERT_DOUBLE_EQ(3000, input.output.ymax);
     ASSERT_EQ(20, input.output.ny);
-    //! [environment_parsersTest expected output]
 }
 
 TEST_F(environment_parsersTest, cannot_have_both_n_and_nfreq)

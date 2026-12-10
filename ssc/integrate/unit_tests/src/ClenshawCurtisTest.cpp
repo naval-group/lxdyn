@@ -12,19 +12,15 @@ ClenshawCurtisTest::ClenshawCurtisTest() : a(ssc::random_data_generator::DataGen
 
 TEST_F(ClenshawCurtisTest, example)
 {
-    //! [IntegrateOscillatoryTest example]
     ssc::integrate::ClenshawCurtisSine I(
         [](const double omega) { return omega <= 0 ? 0 : log(omega); },
         10 * PI);
-    //! [IntegrateOscillatoryTest example]
-    //! [IntegrateOscillatoryTest expected output]
     // const double expected = -0.1281316; // - ( gamma + log(10*PI) - ci(10*pi) ) / (10*pi)
     const double gamma = 0.57721566490153286060651209;
     double ten_pi = 10 * PI;
     const double expected = -(gamma + log(10 * PI) - dci(&ten_pi)) / (10 * PI);
 
     ASSERT_NEAR(expected, I.integrate_f(0, 1, EPS), EPS);
-    //! [IntegrateOscillatoryTest expected output]
 }
 
 TEST_F(ClenshawCurtisTest, sin)

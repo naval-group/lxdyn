@@ -10,14 +10,10 @@ constexpr double EPS = 1E-6;
 TEST_F(SimpsonTest, should_be_able_to_integrate_x)
 {
     for (size_t i = 0; i < 100; ++i) {
-        //! [SimpsonTest example]
         ssc::integrate::Simpson integrator([](const double& x) { return x; });
         const double xa = a.random<double>().between(-100, 100);
         const double xb = a.random<double>().between(xa, 100);
-        //! [SimpsonTest example]
-        //! [SimpsonTest expected output]
         ASSERT_SMALL_RELATIVE_ERROR(integrator.integrate_f(xa, xb), (xb * xb - xa * xa) / 2., EPS);
-        //! [SimpsonTest expected output]
     }
 }
 

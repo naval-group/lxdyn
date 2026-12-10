@@ -24,8 +24,7 @@ SumOfWaveSpectralDensities::SumOfWaveSpectralDensities(const std::vector<WaveSpe
 }
 
 double SumOfWaveSpectralDensities::operator()(
-    const double
-        omega  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the significant wave height
+    const double omega  //!< Angular frequency ($2\pi f$) in rad/s of the significant wave height
 ) const
 {
     double ret = 0;
@@ -40,10 +39,8 @@ WaveSpectralDensity* SumOfWaveSpectralDensities::clone() const
     return new SumOfWaveSpectralDensities(*this);
 }
 
-/**  \brief Returns n angular frequencies between omega_min (included)
+/**  Returns n angular frequencies between omega_min (included)
  *         and omega_max (also included)
- *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
- * get_omega0_example
  */
 std::vector<double> SumOfWaveSpectralDensities::get_angular_frequencies(
     const double omega_min,        //!< Minimum angular frequency (in rad/s)

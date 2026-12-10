@@ -8,7 +8,7 @@
 #include "xdyn/exceptions/InternalErrorException.hpp"
 
 /**
- * \note One can optimize the evaluation of the transformation in case only a
+ * Note: One can optimize the evaluation of the transformation in case only a
  * translation is required. For example, if transformation is defined from
  * NED to NED(body), only a translation is required
  */

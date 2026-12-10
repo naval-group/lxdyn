@@ -40,15 +40,12 @@ TEST_F(ResistanceCurveForceModelTest, parser)
 
 TEST_F(ResistanceCurveForceModelTest, example)
 {
-    //! [ResistanceCurveForceModelTest example]
     EnvironmentAndFrames env;
     ResistanceCurveForceModel F(
         ResistanceCurveForceModel::parse(test_data::read("yaml/resistance_curve.yml")),
         "",
         env);
-    //! [ResistanceCurveForceModelTest example]
     ASSERT_EQ("resistance curve", F.model_name());
-    //! [ResistanceCurveForceModelTest expected output]
     BodyStates states;
     states.convention.convention = {"z", "y'", "x''"};
     states.convention.order_by = "angle";
@@ -78,7 +75,6 @@ TEST_F(ResistanceCurveForceModelTest, example)
     ASSERT_DOUBLE_EQ(0, force.K());
     ASSERT_DOUBLE_EQ(0, force.M());
     ASSERT_DOUBLE_EQ(0, force.N());
-    //! [ResistanceCurveForceModelTest expected output]
 }
 
 TEST_F(

@@ -117,7 +117,7 @@ struct YamlDiracDirection {
 };
 
 struct YamlDiracSpectrum {
-    double omega0{0};  //!< Angular frequency (\f$2\pi f\f$) in rad/s of the significant wave height
+    double omega0{0};  //!< Angular frequency ($2\pi f$) in rad/s of the significant wave height
     double Hs{0};      //!< Significant wave height (in meters)
 };
 

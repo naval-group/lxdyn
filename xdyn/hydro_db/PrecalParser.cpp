@@ -841,7 +841,7 @@ std::vector<double> PrecalParser::get_radiation_damping_coeff(const size_t i, co
 }
 
 /**
- * @brief Get the wave drift forces (by angular frequency a and incidence i M[a][i]), in N/(m².s).
+ * Get the wave drift forces (by angular frequency a and incidence i M[a][i]), in N/(m².s).
  */
 std::array<std::vector<std::vector<double>>, 6> PrecalParser::get_wave_drift_tables() const
 {
@@ -853,7 +853,7 @@ std::array<std::vector<std::vector<double>>, 6> PrecalParser::get_wave_drift_tab
 }
 
 /**
- * @brief Get the incidences at which the wave drift forces are expressed (in rad).
+ * Get the incidences at which the wave drift forces are expressed (in rad).
  */
 std::vector<double> PrecalParser::get_wave_drift_psis() const
 {
@@ -865,7 +865,7 @@ std::vector<double> PrecalParser::get_wave_drift_psis() const
 }
 
 /**
- * @brief Periods at which the wave drift forces are expressed (in seconds).
+ * Periods at which the wave drift forces are expressed (in seconds).
  */
 std::vector<double> PrecalParser::get_wave_drift_periods() const
 {

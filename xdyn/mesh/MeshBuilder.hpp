@@ -27,10 +27,9 @@ struct Vector3dComparator {
 using Vector3dMap = std::map<EPoint, size_t, Vector3dComparator>;
 
 /**
- * \brief Contains an edge of a mesh
- * \details an Edge is holding the indices of the vertices in the mesh rather than duplicating the
+ * Contains an edge of a mesh
+ * an Edge is holding the indices of the vertices in the mesh rather than duplicating the
  * coordinates.
- * \ingroup mesh
  */
 struct Edge {
     size_t vertex_index[2]{};  //!< The index of the two vertices in the mesh

@@ -73,8 +73,8 @@ CSVLineByLineReader::CSVLineByLineReader(const CSVYaml& y)
 }
 
 /**
- * @brief Makes sure next.date==current.date when reaching the end of the CSV file.
- * @details When reaching the end of the CSV file, we must enforce the condition
+ * Makes sure next.date==current.date when reaching the end of the CSV file.
+ * When reaching the end of the CSV file, we must enforce the condition
  * "next.date == current.date" as this is what the ssc::solver::Scheduler class expects (when
  * using the CSVLineByLineReader in a CSVController) to prevent scheduling new events after the
  * CSV file has ended.
@@ -87,9 +87,8 @@ void CSVLineByLineReader::fix_next_date_on_end_of_file()
 }
 
 /**
- * @brief Sets the position in the stream buffer so 'date' is between current_date and next_date
+ * Sets the position in the stream buffer so 'date' is between current_date and next_date
  *
- * @param date
  */
 void CSVLineByLineReader::set_read_position(const double date)
 {

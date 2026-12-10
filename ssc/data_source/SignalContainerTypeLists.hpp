@@ -79,8 +79,7 @@ using ConstSignalIterator = Signals::const_iterator;
     }
 
 /**
- *  \ingroup data_source
- *  \details This structure defines lists of values that are convertible
+ *  This structure defines lists of values that are convertible
  *  to doubles. It is used e.g. when calling an integrator (we then need
  *  a list of doubles containing all states of the system). We maintain
  *  two such structures: one for scalar values & one for vectors.
@@ -128,13 +127,13 @@ DECLARE_TYPE_ACCESSORS(double)
 DECLARE_TYPE_ACCESSORS(PhysicalQuantity)
 
 /**
- *  \details When setting a value, we append an iterator to that value
+ *  When setting a value, we append an iterator to that value
  *  to a list containing all iterators of a given type (i.e. that can be
  *  casted into a given type). Then, when converting all signals to
  *  doubles, we use those lists to treat each type specifically. This
  *  version returns the bin, which will contain all types that cannot
  *  be coerced to doubles.
- *  \returns List of iterators to append to
+ *  Returns: List of iterators to append to
  */
 template <typename T>
 std::list<ConstSignalIterator>& select_list_from_type(ConvertibleTypes& lists)

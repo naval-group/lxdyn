@@ -7,14 +7,13 @@
 #include "xdyn/mesh/GeometricTypes3d.hpp"
 
 /**
- * \brief reads an STL (stereolithography) file.
- * \param[in] input String containing the STL data
- * \return Raw list of unmerged triangles
- * \note
+ * reads an STL (stereolithography) file.
+ * input: String containing the STL data
+ * Returns: Raw list of unmerged triangles
+ * Note:
  * An STL file describes a raw unstructured triangulated surface by the unit
  * normal and vertices (ordered by the right-hand rule) of the triangles using
  * a three-dimensional Cartesian coordinate system
- * \verbatim
  *    solid MYSOLID
  *      facet normal 0.4 0.4 0.2
  *        outerloop
@@ -34,7 +33,6 @@
  *        endloop
  *      endfacet
  *    endsolid MYSOLID
- * \endverbatim
  *  Reference:
  *
  *    3D Systems, Inc,

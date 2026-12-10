@@ -15,9 +15,8 @@ public:
     bool good() const;  // Returns true if the connection is successfully established
 
     /**
-     * \brief Send a vector through a web socket
-     * \param[in] id Id of the connection to use
-     * \param[in] vector Vector passed by values to make a copy of the vector
+     * Send a vector through a web socket
+     * vector: Vector passed by values to make a copy of the vector
      *            on purpose
      */
     template <typename T>

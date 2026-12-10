@@ -60,7 +60,6 @@ MeshIntersectorTest::MeshIntersectorTest() : a(ssc::random_data_generator::DataG
 
 TEST_F(MeshIntersectorTest, can_compute_immersed_polygon_for_one_immersed_node)
 {
-    //! [MeshIntersectorTest immersed_polygon_example_1]
     Eigen::Matrix<double, 3, 3> M;
     M(0, 0) = 1;
     M(0, 1) = 4;

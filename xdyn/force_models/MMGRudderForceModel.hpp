@@ -2,7 +2,7 @@
 
 #include "xdyn/force_models/MMGPropellerForceModel.hpp"
 
-/** \details This class was created to define the rudder model used in the MMG model
+/** This class was created to define the rudder model used in the MMG model
  *
  *  It was originally based on the 3 DOF MMG model as described in
  * H. Yasukawa and Y. Yoshimura, “Introduction of MMG standard method for ship maneuvering
@@ -14,10 +14,6 @@
  * different forward speeds using the 4-DOF MMG method,” Ocean Engineering, vol. 284, p. 115174,
  * Sep. 2023, doi: 10.1016/j.oceaneng.2023.115174.
  *
- *  \addtogroup ForceModels
- *  \ingroup module
- *  \section
- *  \snippet module/unit_tests/MMGRudderForceModelTest.cpp
  */
 class MMGRudderForceModel : public ForceModel {
 public:
@@ -74,16 +70,14 @@ public:
         RudderModel(const Input& parameters, const double rho);
         virtual ~RudderModel() = default;
 
-        /**  \brief Returns the rudder area
-         *  \returns Rudder area (in m^2)
+        /**  Returns the rudder area
+         *  Returns: Rudder area (in m^2)
          */
         double get_Ar() const;
 
-        /**  \brief Calculates the angle between the fluid flow & the rudder
-         *  \details When positive, the flow is coming towards the rudder's port side
-         *  \returns Angle of attack (in radian)
-         *  \snippet force_models/unit_tests/RudderForceModelTest.cpp RudderForceModelTest
-         * get_alpha_example
+        /**  Calculates the angle between the fluid flow & the rudder
+         *  When positive, the flow is coming towards the rudder's port side
+         *  Returns: Angle of attack (in radian)
          */
         double get_angle_of_attack(
             const double
@@ -93,8 +87,8 @@ public:
                                       //!< positive if fluid is coming from starboard)
         ) const;
 
-        /**  \brief Calculates the norm of the gradient force acting on the rudder
-         *  \returns force (in Newton)
+        /**  Calculates the norm of the gradient force acting on the rudder
+         *  Returns: force (in Newton)
          */
         double get_Fn(
             const double area,   //!< Rudder area (in m^2)
@@ -102,7 +96,7 @@ public:
             /// Effective angle between the rudder and the inflow (in rad)
             const double rudder_inflow_angle) const;
 
-        /**  \brief Wrench (tensor) created by the rudder on the ship \details Expressed in body
+        /**  Wrench (tensor) created by the rudder on the ship Expressed in body
          * frame at the rudder location
          */
         ssc::kinematics::Vector6d get_wrench(
@@ -113,7 +107,7 @@ public:
             const double area                  //!< Rudder area in m^2
         ) const;
 
-        /**  \brief Tota wrench created by the rudder on the ship \details Expressed in body frame
+        /**  Tota wrench created by the rudder on the ship Expressed in body frame
          * at the rudder location
          */
         ssc::kinematics::Vector6d get_force(
@@ -121,8 +115,8 @@ public:
             const double rudder_angle  //!< Rudder angle (in rad)
         ) const;
 
-        /**  \brief Calculates the mean inflow velocity relative to the ship at the rudder location
-         * \returns Mean inlow velocity relative to the ship at the rudder location in m/s
+        /**  Calculates the mean inflow velocity relative to the ship at the rudder location
+         * Returns: Mean inlow velocity relative to the ship at the rudder location in m/s
          */
         ssc::kinematics::Point get_vs(
             const double CTh,  //!< Thrust loading coefficient, Cf. "Manoeuvring Technical Manual",
@@ -135,26 +129,26 @@ public:
 
         double get_vr(const double u, const double v, const double r, const double dphi_dt) const;
 
-        /**  \brief Calculates the angle of incidence of the fluid at the rudder location
-         *  \returns Angle in radian
+        /**  Calculates the angle of incidence of the fluid at the rudder location
+         *  Returns: Angle in radian
          */
         double get_fluid_angle(
             const ssc::kinematics::Point& Vs  //!< Inflow velocity relative to the ship in body
                                               //!< frame (m/s)
         ) const;
 
-        /**  \brief Returns propeller diameter
-         *  \returns propeller diameter (in m)
+        /**  Returns propeller diameter
+         *  Returns: propeller diameter (in m)
          */
         double get_D() const;
 
-        /**  \brief Returns rudder frame (=MMG frame here) in body frame
-         *  \returns Rudder frame (=MMG frame here)location in body frame
+        /**  Returns rudder frame (=MMG frame here) in body frame
+         *  Returns: Rudder frame (=MMG frame here)location in body frame
          */
         Eigen::Vector3d get_rudder_frame_location() const;
 
-        /**  \brief Returns rudder location in MMG frame
-         *  \returns Rudder location in MMG frame
+        /**  Returns rudder location in MMG frame
+         *  Returns: Rudder location in MMG frame
          */
         Eigen::Vector3d get_rudder_location_in_MMG_frame() const;
 

@@ -62,7 +62,6 @@ TEST_F(LinearDampingForceModelTest, parser)
 
 TEST_F(LinearDampingForceModelTest, example)
 {
-    //! [LinearDampingForceModelTest example]
     const double EPS = 1e-9;
     Eigen::Matrix<double, 6, 6> D;
     double u, v, w, p, q, r;
@@ -97,5 +96,4 @@ TEST_F(LinearDampingForceModelTest, example)
                 << " row: " << i << ", col:" << k;
         }
     }
-    //! [LinearDampingForceModelTest example]
 }

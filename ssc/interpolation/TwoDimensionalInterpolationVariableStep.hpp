@@ -6,15 +6,8 @@
 #include "ssc/exception_handling/Exception.hpp"
 #include "ssc/interpolation/LinearInterpolationVariableStep.hpp"
 
-/** \brief
- *  \details
- *  \addtogroup interpolation
- *  \ingroup interpolation
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/TwoDimensionalInterpolationVariableStepTest.cpp
- * TwoDimensionalInterpolationVariableStepTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/TwoDimensionalInterpolationVariableStepTest.cpp
+/**
+ *
  * TwoDimensionalInterpolationVariableStepTest expected output
  */
 namespace ssc {

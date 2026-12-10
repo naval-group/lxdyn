@@ -8,14 +8,8 @@
 #include "xdyn/wave_models/SurfaceElevationInterface.hpp"
 #include "xdyn/wave_models/WaveModel.hpp"
 
-/** \brief Multiple (directional spreading+spectrum) pairs
- *  \details This is just a very thin layer around the WaveModel class.
- *  \addtogroup hydro_models
- *  \ingroup hydro_models
- *  \section ex1 Example
- *  \snippet hydro_models/unit_tests/DefaultWaveModelTest.cpp DefaultWaveModelTest example
- *  \section ex2 Expected output
- *  \snippet hydro_models/unit_tests/DefaultWaveModelTest.cpp DefaultWaveModelTest expected output
+/** Multiple (directional spreading+spectrum) pairs
+ *  This is just a very thin layer around the WaveModel class.
  */
 class SurfaceElevationFromWaves : public SurfaceElevationInterface {
 public:
@@ -46,11 +40,6 @@ private:
     get_flat_directional_spectra(const double x, const double y, const double t) const override;
 
     /**
-     *  \section ex1 Example
-     *  \snippet core/unit_tests/SurfaceElevationFromWavesTest.cpp SurfaceElevationFromWavesTest
-     * relative_wave_height example
-     *  \section ex2 Expected output
-     *  \snippet core/unit_tests/SurfaceElevationFromWavesTest.cpp SurfaceElevationFromWavesTest
      * relative_wave_height expected output
      *  */
     std::vector<double> wave_height(
@@ -62,8 +51,8 @@ private:
     ) const override;
 
     /**
-     *  \brief Orbital velocity
-     *  \returns Velocity of the fluid at given points & instant, in m/s
+     *  Orbital velocity
+     *  Returns: Velocity of the fluid at given points & instant, in m/s
      */
     ssc::kinematics::PointMatrix orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)
@@ -74,29 +63,24 @@ private:
         const std::vector<double>& eta  //!< Wave elevations at (x,y) in the NED frame (in meters)
     ) const override;
 
-    /**  \brief Unsteady pressure field induced by undisturbed waves. Used to compute the
+    /**  Unsteady pressure field induced by undisturbed waves. Used to compute the
      * Froude-Krylov forces.
-     *  \details Also called "subsurface pressure" (by DNV), "unsteady pressure" (by Faltinsen) or
+     *  Also called "subsurface pressure" (by DNV), "unsteady pressure" (by Faltinsen) or
      * constant pressure contour (by Lloyd) The dynamic pressure is in fact one of the terms of
      * Bernoulli's equation, which can be derived from the conservation of energy for a fluid in
      * motion.
-     *           \f[\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}\f]
-     *  \returns Dynamic pressure in Pascal
-     *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+     *           $$\int_C \frac{\partial \Phi_I(x,y,z,t)}{\partial t}$$
+     *  Returns: Dynamic pressure in Pascal
+     *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
      * Veritas AS, page 47
-     *  \see "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
+     *  See "Hydrodynamique des Structures Offshore", 2002, Bernard Molin, Editions TECHNIP, page
      * 76
-     *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+     *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
      * Technology Series, page 16
-     *  \see "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
+     *  See "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
      * l'ENSTA, equation VI.34, page 183
-     *  \see "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
+     *  See "Seakeeping: ship behaviour in rough weather", 1989, A. R. J. M. Lloyd, Ellis Horwood
      * Series in Marine Technology, page 68
-     *  \section ex1 Example
-     *  \snippet core/unit_tests/SurfaceElevationFromWavesTest.cpp SurfaceElevationFromWavesTest
-     * dynamic_pressure example
-     *  \section ex2 Expected output
-     *  \snippet core/unit_tests/SurfaceElevationFromWavesTest.cpp SurfaceElevationFromWavesTest
      * dynamic_pressure expected output
      *  */
     std::vector<double> dynamic_pressure(

@@ -5,14 +5,9 @@
 #include "ssc/integrate/Integrator.hpp"
 
 /**
- *  \ingroup quadpack
- *  \brief This class was created to
- *  \details It has the following responsibilities:
+ *  This class was created to
+ *  It has the following responsibilities:
  *  - Resp. 1 ...
- *  \section ex1 Example
- *  \snippet quadpack/unit_tests/src/SimpsonTest.cpp SimpsonTest example
- *  \section ex2 Expected output
- *  \snippet quadpack/unit_tests/src/SimpsonTest.cpp SimpsonTest expected output
  */
 namespace ssc {
 namespace integrate {

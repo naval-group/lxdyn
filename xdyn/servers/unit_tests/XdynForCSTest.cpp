@@ -13,8 +13,6 @@ XdynForCSTest::XdynForCSTest() : a(ssc::random_data_generator::DataGenerator(123
 
 TEST_F(XdynForCSTest, test_falling_ball_with_yaml)
 {
-    //! [SimServerTest example]
-
     const double g = 9.81;
     const double dt = 1.0;
     const double t_start = 1.87;
@@ -26,8 +24,6 @@ TEST_F(XdynForCSTest, test_falling_ball_with_yaml)
     const auto JSON_request = test_data::read("json/complete_yaml_message_for_falling_ball.json");
     const std::vector<YamlState> outputs = sim_server.handle(deserialize(JSON_request));
 
-    //! [SimServerTest example]
-    //! [SimServerTest expected output]
     ASSERT_EQ(11, outputs.size());
     ASSERT_NEAR(t_end, outputs.back().t, EPS);
     ASSERT_NEAR(4.0 + 1.0 * 10.0, outputs.back().x, EPS);
@@ -43,7 +39,6 @@ TEST_F(XdynForCSTest, test_falling_ball_with_yaml)
     ASSERT_NEAR(0, outputs.back().qi, EPS);
     ASSERT_NEAR(0, outputs.back().qj, EPS);
     ASSERT_NEAR(0, outputs.back().qk, EPS);
-    //! [SimServerTest expected output]
 }
 
 TEST_F(XdynForCSTest, should_throw_if_Dt_is_not_strictly_positive)
@@ -74,7 +69,6 @@ TEST_F(XdynForCSTest, can_get_extra_observations)
 
 TEST_F(XdynForCSTest, can_compute_one_step_with_euler_solver)
 {
-    //! [SimStepperTest can_compute_one_step_with_euler_solver]
     const double g = 9.81;
     const std::string solver = "euler";
     const double dt = 1.0;
@@ -100,9 +94,7 @@ TEST_F(XdynForCSTest, can_compute_one_step_with_euler_solver)
     SimServerInputs infos(y, Dt);
 
     const std::vector<YamlState> res = simstepper.handle(infos);
-    //! [SimStepperTest example]
 
-    //! [SimStepperTest expected output]
     ASSERT_EQ(11, res.size());
     ASSERT_NEAR(t_end, res.back().t, EPS);
     ASSERT_NEAR(x0 + u0 * t_end, res.back().x, EPS);
@@ -118,12 +110,10 @@ TEST_F(XdynForCSTest, can_compute_one_step_with_euler_solver)
     ASSERT_NEAR(0, res.back().qi, EPS);
     ASSERT_NEAR(0, res.back().qj, EPS);
     ASSERT_NEAR(0, res.back().qk, EPS);
-    //! [SimStepperTest expected output]
 }
 
 TEST_F(XdynForCSTest, can_compute_same_step_several_times)
 {
-    //! [SimStepperTest can_compute_one_step_with_euler_solver]
     const double g = 9.81;
     const std::string solver = "euler";
     const double dt = 1.0;
@@ -148,9 +138,7 @@ TEST_F(XdynForCSTest, can_compute_same_step_several_times)
     const SimServerInputs infos(y, Dt);
     std::vector<YamlState> res = simstepper.handle(infos);
     res = simstepper.handle(infos);
-    //! [SimStepperTest can_compute_one_step_with_euler_solver]
 
-    //! [SimStepperTest can_compute_one_step_with_euler_solver output]
     ASSERT_EQ(11, res.size());
     ASSERT_NEAR(t_end, res.back().t, EPS);
     ASSERT_NEAR(x0 + u0 * t_end, res.back().x, EPS);
@@ -166,8 +154,6 @@ TEST_F(XdynForCSTest, can_compute_same_step_several_times)
     ASSERT_NEAR(0, res.back().qi, EPS);
     ASSERT_NEAR(0, res.back().qj, EPS);
     ASSERT_NEAR(0, res.back().qk, EPS);
-
-    //! [SimStepperTest expected output]
 }
 TEST_F(XdynForCSTest, an_unknown_solver_is_refused_at_construction)
 {

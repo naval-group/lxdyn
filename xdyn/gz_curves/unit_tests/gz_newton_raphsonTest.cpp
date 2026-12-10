@@ -32,15 +32,11 @@ Eigen::Matrix2d K(const Eigen::Vector3d& X)
 #include "ssc/macros.hpp"
 TEST_F(gz_newton_raphsonTest, example)
 {
-    //! [gz_newton_raphsonTest example]
     const double phi_eq = a.random<double>();
     const GZ::State X0(4, phi_eq, 6);
-    //! [gz_newton_raphsonTest example]
-    //! [gz_newton_raphsonTest expected output]
     const auto Xeq =
         GZ::newton_raphson(X0, f, K, 10, 1000 * std::numeric_limits<double>::epsilon());
     ASSERT_NEAR(sqrt(2), (double)Xeq(0), EPS);
     ASSERT_DOUBLE_EQ(phi_eq, (double)Xeq(1));
     ASSERT_NEAR(std::pow(3, 1. / 3.), (double)Xeq(2), EPS);
-    //! [gz_newton_raphsonTest expected output]
 }

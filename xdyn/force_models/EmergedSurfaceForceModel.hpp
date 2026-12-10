@@ -2,7 +2,7 @@
 
 #include "xdyn/force_models/SurfaceForceModel.hpp"
 
-/** \brief This class implemented SurfaceForceModel's begin & end methods
+/** This class implemented SurfaceForceModel's begin & end methods
  */
 class EmergedSurfaceForceModel : public SurfaceForceModel {
 public:

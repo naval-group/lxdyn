@@ -34,9 +34,9 @@ public:
     }
 
     /**
-     * @brief Get the discrete state updaters to run & remove them from list.
+     * Get the discrete state updaters to run & remove them from list.
      *
-     * @return Callbacks to run to update the discrete states (e.g. one updater per
+     * Returns: Callbacks to run to update the discrete states (e.g. one updater per
      * controller).
      */
     virtual std::vector<Callback> get_discrete_state_updaters_to_run()

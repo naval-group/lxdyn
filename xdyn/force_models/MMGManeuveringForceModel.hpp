@@ -3,7 +3,7 @@
 #include "xdyn/force_models/ForceModel.hpp"
 #include "xdyn/input/YamlCoordinates.hpp"
 
-/** \details This class was created to define the maneuvering model used in the MMG model
+/** This class was created to define the maneuvering model used in the MMG model
  *
  *  It was originally based on the 3 DOF MMG model as described in
  * H. Yasukawa and Y. Yoshimura, “Introduction of MMG standard method for ship maneuvering
@@ -15,10 +15,6 @@
  * different forward speeds using the 4-DOF MMG method,” Ocean Engineering, vol. 284, p. 115174,
  * Sep. 2023, doi: 10.1016/j.oceaneng.2023.115174.
  *
- *  \addtogroup ForceModels
- *  \ingroup module
- *  \section
- *  \snippet module/unit_tests/MMGManeuveringForceModelTest.cpp
  */
 class MMGManeuveringForceModel : public ForceModel {
 public:

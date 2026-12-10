@@ -7,15 +7,8 @@
 
 #include "xdyn/force_models/AbstractRaoForceModel.hpp"
 
-/** \brief Linear Froude-Krylov forces, from RAO
- *  \details
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet model_wrappers/unit_tests/LinearFroudeKrylovForceModelTest.cpp
- * LinearFroudeKrylovForceModelTest example
- *  \section ex2 Expected output
- *  \snippet model_wrappers/unit_tests/LinearFroudeKrylovForceModelTest.cpp
+/** Linear Froude-Krylov forces, from RAO
+ *
  * LinearFroudeKrylovForceModelTest expected output
  */
 class LinearFroudeKrylovForceModel : public AbstractRaoForceModel {

@@ -12,13 +12,8 @@ public:
 };
 
 /**
- *  \ingroup MODULE_NAME
- *  \brief Responsibility
- *  \details
- *  \section ex1 Example
- *  \snippet interpolation/unit_tests/src/IndexFinderTest.cpp IndexFinderTest example
- *  \section ex2 Expected output
- *  \snippet interpolation/unit_tests/src/IndexFinderTest.cpp IndexFinderTest expected output
+ *  Responsibility
+ *
  */
 
 class IndexFinder {

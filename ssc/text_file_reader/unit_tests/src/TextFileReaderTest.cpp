@@ -28,7 +28,6 @@ void create_file(const std::string& filename, const std::string& contents)
 
 TEST_F(TextFileReaderTest, example)
 {
-    //! [TextFileReaderTest example]
     const std::string filename1 = "data_for_TextFileReaderTest_1";
     const std::string contents_file1 = a.random<std::string>();
     create_file(filename1, contents_file1);
@@ -41,11 +40,8 @@ TEST_F(TextFileReaderTest, example)
     TextFileReader reader(filenames);
     remove_file_if_it_exists(filename1);
     remove_file_if_it_exists(filename2);
-    //! [TextFileReaderTest example]
-    //! [TextFileReaderTest expected output]
     const std::string newline = "\n";
     ASSERT_EQ(contents_file1 + newline + newline + contents_file2, reader.get_contents());
-    //! [TextFileReaderTest expected output]
 }
 
 TEST_F(TextFileReaderTest, should_represent_newlines_correctly)

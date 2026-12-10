@@ -31,7 +31,6 @@ TEST_F(almost_equalTest, can_get_a_number_not_too_close_to_another)
 
 TEST_F(almost_equalTest, example)
 {
-    //! [almost_equalTest example]
     for (size_t i = 0; i < 10000; ++i) {
         const double x = a.random<double>().between(-1000, 1000);
         ASSERT_TRUE(almost_equal(x, x));
@@ -43,9 +42,6 @@ TEST_F(almost_equalTest, example)
         ASSERT_TRUE(almost_equal(x, one_ULP_less(x)));
         ASSERT_FALSE(almost_equal(five_ULP_less(x), x));
     }
-    //! [almost_equalTest example]
-    //! [almost_equalTest expected output]
-    //! [almost_equalTest expected output]
 }
 
 double almost_equalTest::one_ULP_less(const double x) const

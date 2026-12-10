@@ -99,9 +99,8 @@ DiscreteDirectionalWaveSpectrum discretize(
 }
 
 /**
- *  \brief Discretize a wave spectrum
- *  \details Finite depth hypothesis (for the wave number)
- *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest discretize_example
+ *  Discretize a wave spectrum
+ *  Finite depth hypothesis (for the wave number)
  */
 DiscreteDirectionalWaveSpectrum discretize(
     const WaveSpectralDensity& S,       //!< Frequency spectrum
@@ -187,9 +186,8 @@ DiscreteDirectionalWaveSpectrum add_random_phases(
 }
 
 /**
- * \param spectrum
- * \return flattened spectrum
- * \note We keep all components for the time being
+ * Returns: flattened spectrum
+ * Note: We keep all components for the time being
  * If we filter and discard some rays, we should also take into account rao...
  */
 FlatDiscreteDirectionalWaveSpectrum flatten(
@@ -247,13 +245,12 @@ FlatDiscreteDirectionalWaveSpectrum flatten(
 }
 
 /**
- * \brief Only select the most important spectrum components & create single vector.
- * \details Output spectrum represents at least `ratio * Energy`
+ * Only select the most important spectrum components & create single vector.
+ * Output spectrum represents at least `ratio * Energy`
  *  No need to loop on all frequencies & all directions: we only select
  *  the most important ones (i.e. those representing a given ratio of the total
  *  energy in the spectrum).
- * \returns A flat spectrum (i.e. one where the freq & direct. loops have been unrolled)
- * \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest flatten_example
+ * Returns: A flat spectrum (i.e. one where the freq & direct. loops have been unrolled)
  */
 FlatDiscreteDirectionalWaveSpectrum filter(
     const FlatDiscreteDirectionalWaveSpectrum& spectrum,  //!< Spectrum to filter

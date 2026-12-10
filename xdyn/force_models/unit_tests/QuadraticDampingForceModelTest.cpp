@@ -32,15 +32,12 @@ Eigen::Matrix<double, 6, 6> TypedScalarDataGenerator<Eigen::Matrix<double, 6, 6>
 
 TEST_F(QuadraticDampingForceModelTest, example_with_null_velocities)
 {
-    //! [DampingForceModelTest example]
     const EnvironmentAndFrames env;
     QuadraticDampingForceModel F(a.random<Eigen::Matrix<double, 6, 6>>(), BODY, env);
     ASSERT_EQ("quadratic damping", F.model_name());
     const BodyStates states = get_body(BODY)->get_states();
     const double t = a.random<double>();
     const ssc::kinematics::Wrench f = F(states, t, env);
-    //! [DampingForceModelTest example]
-    //! [DampingForceModelTest expected output]
     ASSERT_EQ(BODY, f.get_frame());
     ASSERT_DOUBLE_EQ(0, f.K());
     ASSERT_DOUBLE_EQ(0, f.M());
@@ -48,7 +45,6 @@ TEST_F(QuadraticDampingForceModelTest, example_with_null_velocities)
     ASSERT_DOUBLE_EQ(0, f.X());
     ASSERT_DOUBLE_EQ(0, f.Y());
     ASSERT_DOUBLE_EQ(0, f.Z());
-    //! [DampingForceModelTest expected output]
 }
 
 TEST_F(

@@ -22,7 +22,6 @@ constexpr double BIG_EPS = 1E-4;
 
 TEST_F(AiryTest, single_frequency_single_direction_at_one_point)
 {
-    //! [AiryTest example]
     const double psi0 = PI / 4;
     const double Hs = 3;
     const double Tp = 10;
@@ -51,8 +50,6 @@ TEST_F(AiryTest, single_frequency_single_direction_at_one_point)
     const std::vector<double> y{a.random<double>()};
     const double phi = 3.4482969340598712549;
     const double k = 4. * PI * PI / Tp / Tp / 9.81;
-    //! [AiryTest example]
-    //! [AiryTest expected output]
     for (int i = 0; i < 30 * Tp; ++i) {
         const double t = 0.1 * i;
         ASSERT_NEAR(
@@ -60,7 +57,6 @@ TEST_F(AiryTest, single_frequency_single_direction_at_one_point)
             wave.get_elevation(x, y, t).at(0),
             1E-6);
     }
-    //! [AiryTest expected output]
 }
 
 TEST_F(AiryTest, serialized_spectrum_should_have_all_the_information_we_need)
@@ -629,7 +625,6 @@ TEST_F(AiryTest, should_get_different_results_when_using_two_different_spectra)
 }
 
 /**
- * \code{.py}
  * from math import pi, cos, sin
  * phase = 0.0
  * Hs = 0.1
@@ -646,7 +641,6 @@ TEST_F(AiryTest, should_get_different_results_when_using_two_different_spectra)
  * k = omega * omega / 9.81
  * a = Hs / 2.0
  * result = rao_module * a * cos(-omega * t + k * (x * cos_psi + y * sin_psi) + rao_phase + phase)
- * \endcode
  */
 TEST_F(AiryTest, RAO_non_regression_test)
 {

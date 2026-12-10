@@ -7,16 +7,7 @@
 
 #include "xdyn/force_models/AbstractRaoForceModel.hpp"
 
-/** \brief Diffraction forces
- *  \details
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet model_wrappers/unit_tests/DiffractionForceModelTest.cpp DiffractionForceModelTest
- * example
- *  \section ex2 Expected output
- *  \snippet model_wrappers/unit_tests/DiffractionForceModelTest.cpp DiffractionForceModelTest
- * expected output
+/** Diffraction forces
  */
 class DiffractionForceModel : public AbstractRaoForceModel {
 public:

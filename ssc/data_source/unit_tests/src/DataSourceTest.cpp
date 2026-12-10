@@ -50,15 +50,11 @@ MODULE(
 
 TEST_F(DataSourceTest, example)
 {
-    //! [DataSourceTest example]
     std::shared_ptr<DataSource> ds = std::make_shared<DataSource>();
     NiceMock<MockDataSourceModule>* mock = new NiceMock<MockDataSourceModule>();
     ON_CALL(*mock, clone()).WillByDefault(Return(mock));
     EXPECT_CALL(*mock, initialize()).Times(1);
     ds->add(*mock);
-    //! [DataSourceTest example]
-    //! [DataSourceTest expected output]
-    //! [DataSourceTest expected output]
 }
 
 TEST_F(DataSourceTest, all_mock_modules_generated_for_tests_should_have_different_names)
@@ -448,7 +444,6 @@ TEST_F(DataSourceTest, set_states_should_throw_if_vector_has_incorrect_size)
 
 TEST_F(DataSourceTest, can_retrieve_a_list_containing_the_names_of_all_states)
 {
-    //! [DataSourceTest get_state_names_example]
     DataSource data_source;
     data_source.add<ode3>();
     data_source.define_derivative("y", "dy_dt");
@@ -457,7 +452,6 @@ TEST_F(DataSourceTest, can_retrieve_a_list_containing_the_names_of_all_states)
     ASSERT_EQ(2, state_names.size());
     ASSERT_EQ("y", state_names[0]);
     ASSERT_EQ("x", state_names[1]);
-    //! [DataSourceTest get_state_names_example]
 }
 
 TEST_F(
@@ -762,7 +756,6 @@ TEST_F(DataSourceTest, can_check_in_a_DataSource_user)
 
 TEST_F(DataSourceTest, can_get_all_signals_of_a_given_type)
 {
-    //! [DataSourceTest get_all_example]
     DataSource ds;
     ds.set<double>("foo", 123);
     ds.set<int>("bar", 456);
@@ -783,7 +776,6 @@ TEST_F(DataSourceTest, can_get_all_signals_of_a_given_type)
     ASSERT_EQ(456, value_of_int["bar"]);
     ASSERT_EQ(457, value_of_int["bak"]);
     ASSERT_EQ("789", value_of_string["baz"]);
-    //! [DataSourceTest get_all_example]
 }
 
 TEST_F(DataSourceTest, provides_what_get_can_find)

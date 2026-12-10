@@ -31,7 +31,7 @@ struct EnvironmentAndFrames {
 
     void set_rho_air(const double value);
     double get_rho_air() const;
-    /**  \brief Underwater current at a point of the NED frame, zero if no current model was defined
+    /**  Underwater current at a point of the NED frame, zero if no current model was defined
      */
     Eigen::Vector3d get_UWCurrent(const Eigen::Vector3d& position, const double t) const;
 

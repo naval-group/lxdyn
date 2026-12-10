@@ -8,13 +8,8 @@
 #include "xdyn/wave_models/DiscreteDirectionalWaveSpectrum.hpp"
 
 /**
- *  \brief Interface to wave models.
- *  \details Should at least provide elevation.
- *  \ingroup wave_models
- *  \section ex1 Example
- *  \snippet wave_models/unit_tests/WaveModelTest.cpp WaveModelTest example
- *  \section ex2 Expected output
- *  \snippet wave_models/unit_tests/WaveModelTest.cpp WaveModelTest expected output
+ *  Interface to wave models.
+ *  Should at least provide elevation.
  */
 class WaveModel {
 public:
@@ -26,8 +21,8 @@ public:
         const int random_number_generator_seed);
     virtual ~WaveModel() = default;
 
-    /**  \brief Calculate radiation forces using first order force RAO
-     *  \returns Force (or torque), depending on the RAO
+    /**  Calculate radiation forces using first order force RAO
+     *  Returns: Force (or torque), depending on the RAO
      */
     virtual double evaluate_rao(
         const double x,  //!< x-position of the RAO's calculation point in the NED frame (in meters)
@@ -37,9 +32,8 @@ public:
         const std::vector<double>& rao_phase    //!< Phase of the RAO
     ) const = 0;
 
-    /**  \brief Computes the surface elevations at given points.
-     *  \returns Elevations of a list of points at a given instant, in meters.
-     *  \snippet wave_models/unit_tests/WaveModelTest.cpp WaveModelTest method_example
+    /**  Computes the surface elevations at given points.
+     *  Returns: Elevations of a list of points at a given instant, in meters.
      */
     std::vector<double> get_elevation(
         const std::vector<double>& x,  //!< x-positions in the NED frame (in meters)
@@ -47,8 +41,8 @@ public:
         const double t                 //!< Current time instant (in seconds)
     ) const;
 
-    /**  \brief Computes the orbital velocity at given points.
-     *  \returns Velocities of the fluid at given points & instant, in m/s
+    /**  Computes the orbital velocity at given points.
+     *  Returns: Velocities of the fluid at given points & instant, in m/s
      */
     ssc::kinematics::PointMatrix get_orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)
@@ -59,9 +53,8 @@ public:
         const std::vector<double>& eta  //!< Wave heights at x,y,t (in meters)
     ) const;
 
-    /**  \brief Computes the dynamic pressure at a given point.
-     *  \returns Pressure (in Pa) induced by the waves, at given points in the fluid
-     *  \snippet wave_models/unit_tests/AiryTest.cpp AiryTest elevation_example
+    /**  Computes the dynamic pressure at a given point.
+     *  Returns: Pressure (in Pa) induced by the waves, at given points in the fluid
      */
     std::vector<double> get_dynamic_pressure(
         const double rho,                //!< water density (in kg/m^3)
@@ -82,9 +75,8 @@ private:
     void check_sizes() const;
 
     /**
-     *  \brief Surface elevation
-     *  \returns Elevations of a list of points at a given instant, in meters.
-     *  \snippet wave_models/unit_tests/WaveModelTest.cpp WaveModelTest method_example
+     *  Surface elevation
+     *  Returns: Elevations of a list of points at a given instant, in meters.
      */
     virtual std::vector<double> elevation(
         const std::vector<double>& x,  //!< x-positions in the NED frame (in meters)
@@ -93,8 +85,8 @@ private:
     ) const = 0;
 
     /**
-     *  \brief Orbital velocity
-     *  \returns Velocities of the fluid at given points & instant, in m/s
+     *  Orbital velocity
+     *  Returns: Velocities of the fluid at given points & instant, in m/s
      */
     virtual ssc::kinematics::PointMatrix orbital_velocity(
         const double g,                 //!< gravity (in m/s^2)
@@ -105,15 +97,14 @@ private:
         const std::vector<double>& eta  //!< Wave heights at x,y,t (in meters)
     ) const = 0;
 
-    /**  \brief Pressure induced by waves
-     *  \returns Pressure (in Pa) induced by the waves, at given points in the fluid
-     *  \see "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
+    /**  Pressure induced by waves
+     *  Returns: Pressure (in Pa) induced by the waves, at given points in the fluid
+     *  See "Environmental Conditions and Environmental Loads", April 2014, DNV-RP-C205, Det Norske
      * Veritas AS, page 47
-     *  \see "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
+     *  See "Sea Loads on Ships and Offshore Structures", 1990, O.M. Faltinsen, Cambridge Ocean
      * Technology Series, page 16
-     *  \see "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
+     *  See "Hydrodynamique navale : théorie et modèles", 2009, Alain Bovis, Les Presses de
      * l'ENSTA, equation IV.20, page 125
-     *  \snippet wave_models/unit_tests/AiryTest.cpp AiryTest elevation_example
      */
     virtual std::vector<double> dynamic_pressure(
         const double rho,                //!< water density (in kg/m^3)

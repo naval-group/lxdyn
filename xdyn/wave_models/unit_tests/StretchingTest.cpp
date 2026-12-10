@@ -7,13 +7,10 @@ StretchingTest::StretchingTest() : a(ssc::random_data_generator::DataGenerator(8
 
 TEST_F(StretchingTest, example)
 {
-    //! [StretchingTest example]
     YamlStretching yaml;
     yaml.delta = 0.4;
     yaml.h = 123;
     const Stretching stretching(yaml);
-    //! [StretchingTest example]
-    //! [StretchingTest expected output]
     ASSERT_DOUBLE_EQ(124, stretching.rescaled_z(124, -10));
     ASSERT_DOUBLE_EQ(124, stretching.rescaled_z(124, 10));
     ASSERT_DOUBLE_EQ(124, stretching.rescaled_z(124, 0));
@@ -32,5 +29,4 @@ TEST_F(StretchingTest, example)
     ASSERT_DOUBLE_EQ(-89.939849624060145, stretching.rescaled_z(-100, -10));
     ASSERT_DOUBLE_EQ(-111.84070796460176, stretching.rescaled_z(-100, 10));
     ASSERT_DOUBLE_EQ(-100, stretching.rescaled_z(-100, 0));
-    //! [StretchingTest expected output]
 }

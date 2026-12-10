@@ -13,7 +13,6 @@ listenersTest::listenersTest() : a(ssc::random_data_generator::DataGenerator(545
 
 TEST_F(listenersTest, example)
 {
-    //! [listenersTest listen_to_file_example]
     auto ds =
         make_command_listener(parse_command_yaml(test_data::read("yaml/controlled_forces.yml")));
     ds.check_in("listenersTest (example)");
@@ -35,7 +34,6 @@ TEST_F(listenersTest, example)
         ASSERT_DOUBLE_EQ(1.064935, ds.get<double>("propeller(P/D)"));
     }
     ds.check_out();
-    //! [listenersTest listen_to_file_example]
 }
 
 TEST_F(listenersTest, can_parse_simple_track_keeping_commands)

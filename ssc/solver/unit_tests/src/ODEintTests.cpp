@@ -19,7 +19,6 @@ using RKCK = boost::numeric::odeint::runge_kutta_cash_karp54<StateType>;
 
 TEST_F(ODEintTests, linear)
 {
-    //! [ODEintTests example]
     StateType x0(2, 0);
     SimpleODE system(x0);
     double t0 = 0.0, tend = 10.0, dt = 1;
@@ -27,9 +26,7 @@ TEST_F(ODEintTests, linear)
     VectorObserver observer;
     ssc::solver::Scheduler scheduler(t0, tend, dt);
     quicksolve<EulerStepper, SimpleODE>(system, scheduler, observer);
-    //! [ODEintTests example]
 
-    //! [ODEintTests expected output]
     const std::vector<std::pair<double, double>> v = observer.get();
     const size_t N = (size_t)floor((tend - t0) / dt + 0.5) + 1;
     ASSERT_EQ(N, v.size());
@@ -38,7 +35,6 @@ TEST_F(ODEintTests, linear)
         ASSERT_EQ(t, v.at(i).first);
         ASSERT_DOUBLE_EQ(2 * t, v.at(i).second);
     }
-    //! [ODEintTests expected output]
 }
 
 TEST_F(ODEintTests, linear_with_adaptive_RK_Cash_Karp)

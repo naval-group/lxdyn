@@ -2,17 +2,6 @@
 
 #include "xdyn/force_models/ImmersedSurfaceForceModel.hpp"
 
-/** \brief
- *  \details
- *  \addtogroup model_wrappers
- *  \ingroup model_wrappers
- *  \section ex1 Example
- *  \snippet model_wrappers/unit_tests/FroudeKrylovForceModelTest.cpp FroudeKrylovForceModelTest
- * example
- *  \section ex2 Expected output
- *  \snippet model_wrappers/unit_tests/FroudeKrylovForceModelTest.cpp FroudeKrylovForceModelTest
- * expected output
- */
 class FroudeKrylovForceModel : public ImmersedSurfaceForceModel {
 public:
     FroudeKrylovForceModel(const std::string& body_name, const EnvironmentAndFrames& env);

@@ -7,10 +7,8 @@
 
 class History;
 
-/** \brief Creates interpolation functions for the damping matrix
- *  \details Used to create the retardation functions
- *  \addtogroup hdb_interpolators
- *  \ingroup hdb_interpolators
+/** Creates interpolation functions for the damping matrix
+ *  Used to create the retardation functions
  */
 class RadiationDampingBuilder {
 public:
@@ -24,19 +22,19 @@ public:
                                                   //!< Filon
     );
 
-    /**  \brief Build a continuous function from discrete (x,y) points (using interpolation type
+    /**  Build a continuous function from discrete (x,y) points (using interpolation type
      * defined in constructor)
      */
     std::function<double(double)> build_interpolator(
         const std::vector<double>& x,
         const std::vector<double>& y) const;
 
-    /**  \brief Use radiation damping function to compute retardation function
-     *  \details Radiation damping can come, eg. from the build_interpolator method. This method
-     * evaluates the integral \f$K(\tau) := \frac{2}{\pi}
-     * int_{\omega_{\mbox{min}}}^{\omega_{\mbox{max}}} B_r(\omega)\cos(\omega\cdot \tau)d\tau\f$ for
-     * n different values of \f$\tau\f$ between \f$\frac{2\pi}{\omega{\mbox{max}}} and
-     * \frac{2\pi}{\omega{\mbox{min}}}\f$. It then uses "build_interpolator" to build a function
+    /**  Use radiation damping function to compute retardation function
+     *  Radiation damping can come, eg. from the build_interpolator method. This method
+     * evaluates the integral $K(\tau) := \frac{2}{\pi}
+     * int_{\omega_{\mbox{min}}}^{\omega_{\mbox{max}}} B_r(\omega)\cos(\omega\cdot \tau)d\tau$ for
+     * n different values of $\tau$ between $\frac{2\pi}{\omega{\mbox{max}}} and
+     * \frac{2\pi}{\omega{\mbox{min}}}$. It then uses "build_interpolator" to build a function
      * (lambda).
      */
     std::function<double(double)> build_retardation_function(
@@ -45,10 +43,8 @@ public:
         const double eps,                         //!< When to truncate (0 for no truncation)
         const double omega_min,
         double omega_max) const;
-    /**  \brief Computes the convolution of a function with state history, over a certain time
-     *  \returns \f$\int_0^T h(t-\tau)*f(\tau) d\tau\f$
-     *  \snippet hydro_db/unit_tests/RadiationDampingBuilderTest.cpp
-     * RadiationDampingBuilderTest method_example
+    /**  Computes the convolution of a function with state history, over a certain time
+     *  Returns: $\int_0^T h(t-\tau)*f(\tau) d\tau$
      */
     double convolution(
         const std::function<double(double)>& h,  //!< State reverse history
@@ -58,7 +54,7 @@ public:
         const double Tmax   //!< End of the convolution
     ) const;
 
-    /**  \brief Build a vector of n regularly incremented doubles from xmin to xmax. First value is
+    /**  Build a vector of n regularly incremented doubles from xmin to xmax. First value is
      * xmin last is xmax.
      */
     std::vector<double> build_regular_intervals(
@@ -67,8 +63,8 @@ public:
         const size_t n       //!< Number of values to return
     ) const;
 
-    /**  \brief Build a vector of n exponentially incremented doubles from xmin to xmax.
-     *  \details First value is xmin last is xmax. Spacing is small near xmin and large near xmax
+    /**  Build a vector of n exponentially incremented doubles from xmin to xmax.
+     *  First value is xmin last is xmax. Spacing is small near xmin and large near xmax
      */
     std::vector<double> build_exponential_intervals(
         const double first,  //!< First value in vector
@@ -76,8 +72,8 @@ public:
         const size_t n       //!< Number of values to return
     ) const;
 
-    /**  \brief Build a vector of n exponentially incremented doubles from xmin to xmax.
-     *  \details First value is xmin last is xmax. Spacing is large near xmin and small near xmax
+    /**  Build a vector of n exponentially incremented doubles from xmin to xmax.
+     *  First value is xmin last is xmax. Spacing is large near xmin and small near xmax
      */
     std::vector<double> build_exponential_intervals_reversed(
         const double first,  //!< First value in vector
@@ -85,13 +81,11 @@ public:
         const size_t n       //!< Number of values to return
     ) const;
 
-    /**  \brief Find bound representing a significant amount of the integral
-     *  \details Uses TOMS Algorithm 748 to compute the minimum bound \f$\omega_0\f$ such that
-     *  \f$int_{\omega_{\mbox{min}}}^{\omega_0} f(\omega) d\omega = (1-eps)
-     * int_{\omega_{\mbox{min}}}^{\omega_{\mbox{max}}}\f$
-     *  \returns Upper integration bound
-     *  \snippet hydro_db/unit_tests/RadiationDampingBuilderTest.cpp
-     * RadiationDampingBuilderTest find_integration_bound_example
+    /**  Find bound representing a significant amount of the integral
+     *  Uses TOMS Algorithm 748 to compute the minimum bound $\omega_0$ such that
+     *  $int_{\omega_{\mbox{min}}}^{\omega_0} f(\omega) d\omega = (1-eps)
+     * int_{\omega_{\mbox{min}}}^{\omega_{\mbox{max}}}$
+     *  Returns: Upper integration bound
      */
     double find_integration_bound(
         const std::function<double(double)>& f,  //!< Function to integrate
