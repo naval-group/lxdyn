@@ -62,7 +62,7 @@ zig build test       # the unit tests
 
 - One toolchain: [Zig](https://ziglang.org/)'s `zig cc`, clang with libc++, compiles xdyn and every C++ dependency, and `build.zig` replaces CMake.
 - Four targets from one Linux machine: `x86_64-linux-gnu` (glibc 2.28 and newer), `x86_64-linux-musl`, `aarch64-linux-musl` and `x86_64-windows-gnu`.
-- The dependencies are built here: Boost, gRPC, HDF5, yaml-cpp and GoogleTest are rebuilt against libc++ from recipes in [`tools/deps/`](tools/deps/), and published prebuilt as release assets.
+- The dependencies are built here: gRPC and HDF5 are rebuilt against libc++ from recipes in [`tools/deps/`](tools/deps/) and published prebuilt as release assets; `build.zig` compiles yaml-cpp and GoogleTest, and reads Boost's headers, from trees the flake pins.
 - SSC and the gRPC interfaces are part of the project: they were separate repositories upstream, and live in [`ssc/`](ssc/), [`proto/`](proto/) and [`xdyn_grpc/`](xdyn_grpc/).
 
 ## The repository

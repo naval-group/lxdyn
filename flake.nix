@@ -4,13 +4,14 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # The closure sources: keep in sync with tools/deps/fetch-sources.sh. `refs/tags/` is spelled
-    # out because a bare ref resolves as a branch.
+    # The trees build.zig reads, Boost's headers and the yaml-cpp and googletest it compiles, then the
+    # closure sources, kept in sync with tools/deps/fetch-sources.sh. `refs/tags/` is spelled out
+    # because a bare ref resolves as a branch.
+    src-boost      = { url = "tarball+https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"; flake = false; };
     src-yaml-cpp   = { url = "github:jbeder/yaml-cpp/yaml-cpp-0.9.0"; flake = false; };
     src-googletest = { url = "github:google/googletest/v1.18.0";      flake = false; };
     src-hdf5       = { url = "github:HDFGroup/hdf5/2.2.0";            flake = false; };
     src-grpc       = { url = "git+https://github.com/grpc/grpc?ref=refs/tags/v1.85.1&submodules=1"; flake = false; };
-    src-boost      = { url = "tarball+https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2"; flake = false; };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
@@ -34,11 +35,8 @@
         # Copied writable, since the recipes build inside $SRC.
         export XDYN_DEPS_SRC=$TMPDIR/src
         mkdir -p $XDYN_DEPS_SRC
-        cp -r ${inputs.src-yaml-cpp}   $XDYN_DEPS_SRC/yaml-cpp
-        cp -r ${inputs.src-googletest} $XDYN_DEPS_SRC/googletest
         cp -r ${inputs.src-hdf5}       $XDYN_DEPS_SRC/hdf5
         cp -r ${inputs.src-grpc}       $XDYN_DEPS_SRC/grpc
-        cp -r ${inputs.src-boost}      $XDYN_DEPS_SRC/boost_1_92_0
         chmod -R u+w $XDYN_DEPS_SRC
       '';
 
@@ -65,7 +63,7 @@
       mkClosure = { triple, host ? null, steps ? null }:
         pkgs.stdenvNoCC.mkDerivation {
           pname = "libcxx-deps-${triple}";
-          version = "1.85.1-1.92.0-2.2.0";   # grpc-boost-hdf5
+          version = "1.85.1-2.2.0";   # grpc-hdf5
           src = depsRecipes;
           nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
           # Fixup's binutils strip silently skips foreign-target archives.
@@ -90,7 +88,7 @@
         probe = mkClosure {
           triple = "x86_64-linux-gnu";
           host = hostTools;
-          steps = "fetch-sources build-yaml-cpp build-gtest build-boost";
+          steps = "fetch-sources build-hdf5";
         };
 
         libcxx-deps-x86_64-linux-gnu = mkClosure { triple = "x86_64-linux-gnu"; host = hostTools; };
@@ -166,6 +164,9 @@
         "-Ddeps=${fetched.${triple}}"
         "-Ddeps-host=${fetched.host-tools}"
         "-Deigen=${eigenInclude}"
+        "-Dboost=${inputs.src-boost}"
+        "-Dyaml-cpp=${inputs.src-yaml-cpp}"
+        "-Dgoogletest=${inputs.src-googletest}"
         "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}"
       ];
 
@@ -551,6 +552,10 @@
           # mise.toml requires it: every task runs on these tools, never the host's.
           LXDYN_DEVSHELL = "1";
           XDYN_EIGEN = eigenInclude;
+          XDYN_BOOST = inputs.src-boost;
+          # Sources, which build.zig compiles: a bump needs no closure.
+          XDYN_YAML_CPP = inputs.src-yaml-cpp;
+          XDYN_GOOGLETEST = inputs.src-googletest;
           # Headers only, like Eigen: a path, so none of the package's Python lands in the shell.
           XDYN_PYBIND11 = "${pkgs.python3Packages.pybind11}/include";
           # The interpreter the tidy check passes, so `mise run tidy` reads the same Python headers.
@@ -591,8 +596,7 @@
         # gRPC turns BoringSSL's assembly off under Ninja when it finds no nasm, on every target,
         # though only Windows' is NASM syntax.
         deps = toolsShell.overrideAttrs (old: {
-          # curl: fetch-sources.sh downloads Boost. .bin, so none of curl's headers or libraries reach the shell.
-          nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.cmake pkgs.ninja pkgs.nasm pkgs.curl.bin ];
+          nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.cmake pkgs.ninja pkgs.nasm ];
           shellHook = old.shellHook + ''
             echo "  closure toolchain: $(cmake --version | head -1), ninja $(ninja --version)"
           '';
