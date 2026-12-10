@@ -1,7 +1,11 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
+
+// At most max_ulps representable values apart, and NaN equal to nothing.
+bool within_ulps(double a, double b, std::uint64_t max_ulps);
 
 template <class T>
 bool almost_equal(const T&, const T&, const double eps = 0)
