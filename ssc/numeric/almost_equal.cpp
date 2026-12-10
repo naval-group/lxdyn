@@ -1,16 +1,43 @@
 #include "ssc/numeric/almost_equal.hpp"
 
 #include <cmath>
+#include <cstdint>
+#include <cstring>
 
-#include <gtest/internal/gtest-internal.h>
+namespace {
+// Sign-and-magnitude bits mapped onto an unsigned scale, where +0 and -0 meet.
+template <class Bits, class Float>
+Bits biased(const Float x)
+{
+    Bits bits;
+    std::memcpy(&bits, &x, sizeof bits);
+    constexpr Bits sign = Bits{1} << (8 * sizeof(Bits) - 1);
+    return (bits & sign) ? ~bits + 1 : bits | sign;
+}
+
+template <class Bits, class Float>
+bool ulps_apart_at_most(const Float a, const Float b, const Bits max_ulps)
+{
+    if (std::isnan(a) or std::isnan(b))
+        return false;
+    const Bits x = biased<Bits>(a);
+    const Bits y = biased<Bits>(b);
+    return (x > y ? x - y : y - x) <= max_ulps;
+}
+}  // namespace
+
+bool within_ulps(const double a, const double b, const std::uint64_t max_ulps)
+{
+    return ulps_apart_at_most<std::uint64_t>(a, b, max_ulps);
+}
 
 template <>
 bool almost_equal(const double& t1, const double& t2, const double eps)
 {
     if (eps > 0)
         return fabs(t1 - t2) < eps;
-    const testing::internal::FloatingPoint<double> lhs(t1), rhs(t2);
-    return lhs.AlmostEquals(rhs);
+    // GoogleTest's EXPECT_DOUBLE_EQ rule.
+    return within_ulps(t1, t2, 4);
 }
 
 template <>
@@ -18,8 +45,7 @@ bool almost_equal(const float& t1, const float& t2, const double eps)
 {
     if (eps > 0)
         return fabs(t1 - t2) < eps;
-    const testing::internal::FloatingPoint<float> lhs(t1), rhs(t2);
-    return lhs.AlmostEquals(rhs);
+    return ulps_apart_at_most<std::uint32_t>(t1, t2, 4);
 }
 template <>
 bool almost_equal(const int& t1, const int& t2, const double)

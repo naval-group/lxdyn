@@ -1,41 +1,10 @@
 #include "xdyn/core/History.hpp"
 
 #include <cmath>
-#include <cstdint>
+
+#include "ssc/numeric/almost_equal.hpp"
 
 #include "xdyn/exceptions/InternalErrorException.hpp"
-
-union Double {
-    explicit Double(const double num) : f(num) {}
-    // Portable extraction of components.
-    bool negative() const
-    {
-        return i < 0;
-    }
-    int64_t i;
-    double f;
-};
-
-bool almost_equal(const double a, const double b, const int maxUlpsDiff = 4);
-bool almost_equal(const double a, const double b, const int maxUlpsDiff)
-{
-    const Double uA(a);
-    const Double uB(b);
-
-    // Different signs means they do not match.
-    if (uA.negative() != uB.negative()) {
-        // Check for equality to make sure +0==-0
-        if (a == b)
-            return true;
-        return false;
-    }
-
-    // Find the difference in ULPs.
-    if (std::abs(uA.i - uB.i) <= maxUlpsDiff)
-        return true;
-
-    return false;
-}
 
 History::History(const double Tmax_) : Tmax(Tmax_), oldest_recorded_instant(0) {}
 
@@ -158,7 +127,7 @@ void History::shift_oldest_recorded_instant_if_necessary()
         const double vmin = interpolate_value_in_interval(1, oldest_recorded_instant);
         const size_t idx = find_braketing_position(oldest_recorded_instant);
         L.erase(L.begin(), L.begin() + (long)(idx));
-        if (not(almost_equal(L.front().first, oldest_recorded_instant, 32))) {
+        if (not(within_ulps(L.front().first, oldest_recorded_instant, 32))) {
             L.insert(L.begin(), std::make_pair(oldest_recorded_instant, vmin));
         }
     }
