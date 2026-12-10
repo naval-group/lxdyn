@@ -1,10 +1,3 @@
-/*
- * KtKqForceModelTest.hpp
- *
- *  Created on: Jun 27, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

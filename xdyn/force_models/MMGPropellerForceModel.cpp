@@ -1,10 +1,3 @@
-/*
- * MMGPropellerForceModel.hpp
- *
- *  Created on: Oct 2, 2024
- *      Author: fbickert
- */
-
 #include "xdyn/force_models/MMGPropellerForceModel.hpp"
 
 #include "xdyn/exceptions/Diagnostic.hpp"

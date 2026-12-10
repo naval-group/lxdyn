@@ -1,10 +1,3 @@
-/*
- * SimpleTrackKeepingControllerTest.cpp
- *
- *  Created on: Jan 15, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/SimpleHeadingKeepingControllerTest.hpp"
 
 #include <cmath>

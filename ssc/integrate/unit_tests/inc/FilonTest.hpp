@@ -1,10 +1,3 @@
-/*
- * FilonTest.hpp
- *
- * \date Dec 10, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

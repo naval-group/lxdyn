@@ -1,10 +1,3 @@
-/*
- * ForceTests.cpp
- *
- *  Created on: Feb 16, 2015
- *      Author: cady
- */
-
 #include "xdyn/simulator_api/unit_tests/ForceTests.hpp"
 
 #include <gmock/gmock.h>

@@ -1,10 +1,3 @@
-/*
- * mesh_manipulationsTest.cpp
- *
- *  Created on: May 20, 2014
- *      Author: cady
- */
-
 #include "xdyn/mesh/unit_tests/mesh_manipulationsTest.hpp"
 
 #include "ssc/macros.hpp"

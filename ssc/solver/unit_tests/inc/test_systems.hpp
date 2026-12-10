@@ -1,10 +1,3 @@
-/*
- * test_systems.hpp
- *
- * \date 21 mars 2014
- *      Author: cec
- */
-
 #pragma once
 
 #include "ssc/solver/ContinuousSystem.hpp"

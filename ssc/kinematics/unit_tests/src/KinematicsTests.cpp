@@ -1,10 +1,3 @@
-/*
- * KinematicsTests.cpp
- *
- * \date 1 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/KinematicsTests.hpp"
 
 #include "ssc/kinematics/Kinematics.hpp"

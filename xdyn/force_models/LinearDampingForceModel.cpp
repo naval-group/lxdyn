@@ -1,10 +1,3 @@
-/*
- * LinearDampingForceModel.cpp
- *
- *  Created on: Oct 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/LinearDampingForceModel.hpp"
 
 #include <Eigen/Dense>

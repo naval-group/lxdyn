@@ -1,10 +1,3 @@
-/*
- * TypeCoercion.cpp
- *
- * \date 18 juin 2013, 16:49:02
- * \author cec
- */
-
 #include "ssc/data_source/TypeCoercion.hpp"
 
 using namespace ssc::data_source;

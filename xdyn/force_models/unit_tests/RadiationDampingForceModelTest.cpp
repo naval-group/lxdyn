@@ -1,10 +1,3 @@
-/*
- * RadiationDampingForceModelTest.cpp
- *
- *  Created on: Dec 1, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/RadiationDampingForceModelTest.hpp"
 
 #include <cmath>

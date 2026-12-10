@@ -1,15 +1,8 @@
-/*
- * EulerAngles.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 namespace ssc {
 namespace kinematics {
-/** \author cec
+/**
  *  \brief
  *  \details
  *  \ingroup

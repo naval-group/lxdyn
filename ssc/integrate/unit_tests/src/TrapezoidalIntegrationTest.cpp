@@ -1,10 +1,3 @@
-/*
- * TrapezoidalIntegrationTest.cpp
- *
- * \date 23 avr. 2013, 14:46:33
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/TrapezoidalIntegrationTest.hpp"
 
 #include "ssc/integrate/TrapezoidalIntegration.hpp"

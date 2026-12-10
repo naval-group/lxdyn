@@ -1,10 +1,3 @@
-/*
- * constant_step_stepper_arcitecture_tests.cpp
- *
- * \date 21 mars 2014
- *      Author: cec
- */
-
 #include "ssc/solver/unit_tests/inc/constant_step_stepper_architecture_tests.hpp"
 
 #include "ssc/solver/solve.hpp"

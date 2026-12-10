@@ -1,10 +1,3 @@
-/*
- * coriolis_and_centripetal.cpp
- *
- * \date Jun 3, 2014
- * \author cec
- */
-
 #include "ssc/kinematics/coriolis_and_centripetal.hpp"
 
 #include "ssc/kinematics/Point.hpp"

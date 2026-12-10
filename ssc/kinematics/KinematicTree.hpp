@@ -1,10 +1,3 @@
-/*
- * KinematicsTree.hpp
- *
- * \date 23 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
@@ -16,8 +9,7 @@ namespace ssc {
 namespace kinematics {
 using PathType = std::vector<std::pair<std::string, std::string>>;
 
-/** \author cec
- *  \date 23 avr. 2014, 14:50:11
+/**
  *  \brief Computes the shortest Transform path between two reference frames.
  *  \details Uses boost::graph's implementation of Dijkstra's algorithm. The tree is an undirected
  * graph.
@@ -30,8 +22,7 @@ using PathType = std::vector<std::pair<std::string, std::string>>;
 class KinematicTree {
 public:
     KinematicTree();
-    /**  \author cec
-     *  \date 23 avr. 2014, 14:53:58
+    /**
      *  \brief Adds a connection between two (existing or non-existing) nodes in the kinematic tree
      *  \snippet kinematics/unit_tests/src/KinematicTreeTest.cpp KinematicsTreeTest add_example
      */
@@ -40,8 +31,7 @@ public:
         const std::string& frame_B   //!< Second frame to connect
     );
 
-    /** \author cec
-     *  \date 23 avr. 2014, 15:10:30
+    /**
      *  \brief Computes the shortest path between two reference frames
      *  \details Uses Dijkstra's algorithm
      *  \returns Vector of links (pairs of nodes) from frame_A to frame_B.

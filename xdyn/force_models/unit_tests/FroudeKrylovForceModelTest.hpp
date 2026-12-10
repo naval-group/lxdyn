@@ -1,10 +1,3 @@
-/*
- * FroudeKrylovForceModelTest.hpp
- *
- *  Created on: Oct 3, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

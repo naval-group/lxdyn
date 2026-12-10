@@ -1,10 +1,3 @@
-/*
- * MMGRudderForceModel.cpp
- *
- *  Created on: Oct 7, 2024
- *      Author: fbickert
- */
-
 #include "xdyn/force_models/MMGRudderForceModel.hpp"
 
 #include "xdyn/core/yaml2eigen.hpp"

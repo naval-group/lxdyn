@@ -1,10 +1,3 @@
-/*
- * Controller.cpp
- *
- *  Created on: Fev, 15 2021
- *      Author: lincker
- */
-
 #include "xdyn/controllers/Controller.hpp"
 
 Controller::Controller(const double date_of_first_call_, const double dt, const std::string& name_)

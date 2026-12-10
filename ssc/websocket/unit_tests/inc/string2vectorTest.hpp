@@ -1,10 +1,3 @@
-/*
- * vector2stringTest.hpp
- *
- * \date May 5, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

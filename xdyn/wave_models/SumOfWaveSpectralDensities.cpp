@@ -1,10 +1,3 @@
-/*
- * SumOfWaveSpectralDensities.cpp
- *
- *  Created on: Sep 3, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/SumOfWaveSpectralDensities.hpp"
 
 #include <list>

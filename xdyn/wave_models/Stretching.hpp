@@ -1,16 +1,8 @@
-/*
- * Stretching.hpp
- *
- *  Created on: Dec 20, 2016
- *      Author: cady
- */
-
 #pragma once
 
 struct YamlStretching;
 
-/** \author cady
- *  \date Dec 20, 2016, 12:21 PM
+/**
  *  \brief Rescale the z-axis with delta stretching model (used to compute orbital velocities)
  *  \details Prevents non-physical orbital velocities above the mean surface level
  *           The function is \f$z\mapsto z$\f for \f$z>h_{\Delta}$\f and \f$z\mapsto

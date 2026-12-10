@@ -1,10 +1,3 @@
-/*
- * mesh_manipulations.cpp
- *
- *  Created on: Apr 29, 2014
- *      Author: cady
- */
-
 #include "xdyn/mesh/mesh_manipulations.hpp"
 
 #include <sstream>

@@ -1,10 +1,3 @@
-/*
- * GravityForceModelTest.cpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/GravityForceModelTest.hpp"
 
 #include <memory>

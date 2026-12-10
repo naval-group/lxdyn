@@ -1,10 +1,3 @@
-/*
- * GMForceModel.hpp
- *
- *  Created on: April 10, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

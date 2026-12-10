@@ -1,10 +1,3 @@
-/*
- * BurcherTest.cpp
- *
- * \date Dec 11, 2014
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/BurcherTest.hpp"
 
 #include <cmath>

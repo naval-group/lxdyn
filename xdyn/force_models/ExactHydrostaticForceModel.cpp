@@ -1,10 +1,3 @@
-/*
- * ExactHydrostaticForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/ExactHydrostaticForceModel.hpp"
 
 #include "xdyn/core/Body.hpp"

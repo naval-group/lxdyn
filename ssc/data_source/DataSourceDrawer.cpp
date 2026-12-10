@@ -1,10 +1,3 @@
-/*
- * DataSourceSerializer.cpp
- *
- * \date 29 oct. 2013, 08:38:28
- * \author cec
- */
-
 #include "ssc/data_source/DataSourceDrawer.hpp"
 
 #include <map>

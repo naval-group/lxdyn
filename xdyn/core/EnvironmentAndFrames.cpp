@@ -1,10 +1,3 @@
-/*
- * EnvironmentAndFrames.cpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/EnvironmentAndFrames.hpp"
 
 #include <memory>

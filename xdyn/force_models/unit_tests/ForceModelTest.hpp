@@ -1,10 +1,3 @@
-/*
- * ForceModelTest.hpp
- *
- *  Created on: May 11, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

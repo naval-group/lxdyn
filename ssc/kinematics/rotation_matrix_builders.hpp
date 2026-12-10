@@ -1,10 +1,3 @@
-/*
- * rotation_matrix_builders.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/kinematics/RotationMatrix.hpp"
@@ -13,7 +6,7 @@ namespace ssc {
 namespace kinematics {
 class EulerAngles;
 
-/** \author cec
+/**
  *  \brief 36 different rotation matrices
  *  \details Intrinsic/Extrinsic, axis/angle order convention, Proper Euler/Cardan
  *  \ingroup kinematics

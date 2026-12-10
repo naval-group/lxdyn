@@ -1,10 +1,3 @@
-/*
- * input_parsers.hpp
- *
- *  Created on: 15 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/input/YamlSimulatorInput.hpp"

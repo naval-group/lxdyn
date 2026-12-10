@@ -1,10 +1,3 @@
-/*
- * ODEMocks.hpp
- *
- * \date 19 mars 2014
- *      Author: cec
- */
-
 #pragma once
 
 #include <functional>

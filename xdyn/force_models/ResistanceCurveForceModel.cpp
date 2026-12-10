@@ -1,10 +1,3 @@
-/*
- * ResistanceCurveForceModel.cpp
- *
- *  Created on: Oct 24, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/ResistanceCurveForceModel.hpp"
 
 #include <sstream>

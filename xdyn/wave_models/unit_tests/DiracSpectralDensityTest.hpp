@@ -1,10 +1,3 @@
-/*
- * DiracSpectralDensityTest.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

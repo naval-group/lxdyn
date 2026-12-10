@@ -1,17 +1,10 @@
-/*
- * Simpson.hpp
- *
- * \date 23 avr. 2013, 15:39:50
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
 
 #include "ssc/integrate/Integrator.hpp"
 
-/** \author cec
+/**
  *  \ingroup quadpack
  *  \brief This class was created to
  *  \details It has the following responsibilities:

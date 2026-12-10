@@ -1,10 +1,3 @@
-/*
- * Cos2sDirectionalSpreading.cpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/Cos2sDirectionalSpreading.hpp"
 
 #include <cmath>

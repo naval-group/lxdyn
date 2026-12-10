@@ -1,10 +1,3 @@
-/*
- * parse_outputTest.hpp
- *
- *  Created on: Jan 13, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

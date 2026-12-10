@@ -1,10 +1,3 @@
-/*
- * SignalContainer.cpp
- *
- * \date 18 mars 2013, 17:52:42
- * \author cec
- */
-
 #include "ssc/data_source/SignalContainer.hpp"
 
 #include "ssc/data_source/PhysicalQuantity.hpp"
@@ -94,8 +87,7 @@ std::vector<std::string> SignalContainer::get_all_signal_names() const
     return ret;
 }
 
-/** \author cec
- *  \date 27 août 2013, 10:34:20
+/**
  *  \brief Get the number of signals.
  *  \returns Number of signals in container.
  *  \snippet data_source/unit_tests/src/SignalContainerTest.cpp SignalContainerTest

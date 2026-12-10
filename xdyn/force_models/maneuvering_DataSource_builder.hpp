@@ -1,10 +1,3 @@
-/*
- * maneuvering_DataSource_builder.hpp
- *
- *  Created on: Jan 27, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/data_source.hpp"

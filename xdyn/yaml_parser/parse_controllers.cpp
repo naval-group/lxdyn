@@ -1,10 +1,3 @@
-/*
- * parse_controllers.cpp
- *
- *  Created on: Fev 10, 2021
- *      Author: lincker
- */
-
 #include "xdyn/yaml_parser/parse_controllers.hpp"
 
 #include "xdyn/yaml_parser/input_parsers.hpp"

@@ -1,10 +1,3 @@
-/*
- * h5_interface_tests.hpp
- *
- *  Created on: Dec 15, 2014
- *      Author: jacquenot
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

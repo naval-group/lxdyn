@@ -1,10 +1,3 @@
-/*
- * pairwise_sumTest.hpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

@@ -1,10 +1,3 @@
-/*
- * ForceTester.cpp
- *
- *  Created on: Feb 16, 2015
- *      Author: cady
- */
-
 #include "xdyn/simulator_api/unit_tests/ForceTester.hpp"
 
 #include "xdyn/core/StateLayout.hpp"

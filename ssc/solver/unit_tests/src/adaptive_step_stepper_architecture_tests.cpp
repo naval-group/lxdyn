@@ -1,10 +1,3 @@
-/*
- * adaptive_step_stepper_architecture_tests.cpp
- *
- * \date 21 mars 2014
- *      Author: cec
- */
-
 #include "ssc/solver/unit_tests/inc/adaptive_step_stepper_architecture_tests.hpp"
 
 #include "ssc/solver/solve.hpp"

@@ -1,10 +1,3 @@
-/*
- * GZCurveTest.cpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/unit_tests/GZCurveTest.hpp"
 
 #include <cmath>

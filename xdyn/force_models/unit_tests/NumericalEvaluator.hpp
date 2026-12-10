@@ -1,10 +1,3 @@
-/*
- * NumericalEvalutator.hpp
- *
- *  Created on: Jan 26, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/maneuvering_grammar.hpp"

@@ -1,10 +1,3 @@
-/*
- * PiersonMoskowitzSpectrum.cpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/PiersonMoskowitzSpectrum.hpp"
 
 PiersonMoskowitzSpectrum::PiersonMoskowitzSpectrum(const double Hs_, const double Tp_)

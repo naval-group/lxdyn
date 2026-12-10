@@ -1,10 +1,3 @@
-/*
- * EverythingObserverTest.cpp
- *
- *  Created on: Jul 9, 2019
- *      Author: cady
- */
-
 #include "xdyn/simulator_api/unit_tests/EverythingObserverTest.hpp"
 
 #include <cmath>

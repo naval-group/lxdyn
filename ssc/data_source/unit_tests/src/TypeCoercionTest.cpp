@@ -1,10 +1,3 @@
-/*
- * TypeCoercionTest.cpp
- *
- * \date 17 juin 2013, 14:54:12
- * \author cec
- */
-
 #include "ssc/data_source/unit_tests/inc/TypeCoercionTest.hpp"
 
 #include "ssc/data_source/CoercionException.hpp"

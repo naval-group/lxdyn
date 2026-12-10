@@ -1,10 +1,3 @@
-/*
- * RandomEPointGenerator.cpp
- *
- *  Created on: Aug 22, 2014
- *      Author: cady
- */
-
 #include "ssc/random_data_generator.hpp"
 
 #include "xdyn/mesh/GeometricTypes3d.hpp"

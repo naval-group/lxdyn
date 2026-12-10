@@ -1,10 +1,3 @@
-/*
- * ODEintTests.cpp
- *
- * \date 7 mars 2014
- *      Author: cec
- */
-
 #include "ssc/solver/unit_tests/inc/ODEintTests.hpp"
 
 #include <boost/numeric/odeint/stepper/euler.hpp>

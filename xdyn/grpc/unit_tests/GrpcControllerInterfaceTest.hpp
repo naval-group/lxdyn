@@ -1,10 +1,3 @@
-/*
- * GrpcControllerInterfaceTest.hpp
- *
- *  Created on: Apr 20, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

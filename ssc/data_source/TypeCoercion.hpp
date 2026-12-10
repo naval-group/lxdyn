@@ -1,10 +1,3 @@
-/*
- * TypeCoercion.hpp
- *
- * \date 17 juin 2013, 14:50:54
- * \author cec
- */
-
 #pragma once
 
 #include <cstddef>
@@ -43,7 +36,7 @@ DECLARE_ARITHMETIC_TYPE(float);
 DECLARE_ARITHMETIC_TYPE(double);
 DECLARE_ARITHMETIC_TYPE(size_t);
 
-/** \author: cec
+/**
  *  \ingroup data_source
  *  \brief Converts type to list of doubles
  *  \snippet data_source/unit_tests/src/TypeCoercionTest.cpp example

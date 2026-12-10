@@ -1,10 +1,3 @@
-/*
- * FastHydrostaticForceModel.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/FastHydrostaticForceModel.hpp"
 
 #include "xdyn/core/Body.hpp"

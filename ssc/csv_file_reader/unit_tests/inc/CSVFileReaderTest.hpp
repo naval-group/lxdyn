@@ -1,10 +1,3 @@
-/*
- * CSVFileReaderTest.hpp
- *
- * \date 8 avr. 2012, 14:10:21
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

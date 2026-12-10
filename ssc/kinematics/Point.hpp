@@ -1,10 +1,3 @@
-/*
- * Point.hpp
- *
- * \date 7 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include <ostream>
@@ -14,7 +7,7 @@
 
 namespace ssc {
 namespace kinematics {
-/** \author cec
+/**
  *  \brief
  *  \details
  *  \ingroup kinematics

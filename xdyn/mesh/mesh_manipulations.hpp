@@ -1,17 +1,9 @@
-/*
- * mesh_manipulations.hpp
- *
- *  Created on: Apr 29, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/mesh/GeometricTypes3d.hpp"
 #include "xdyn/mesh/MeshIntersector.hpp"
 
-/**  \author cady
- *  \date May 20, 2014, 8:47:20 AM
+/**
  *  \brief Returns the polygon's unit normal vector
  *  \details Assumes the points are in the same plane & are given in direct order (right-hand rule)
  *  \returns A unit vector orthogonal to the plane in which the polygon lies, & oriented by the
@@ -22,8 +14,7 @@ Eigen::Vector3d unit_normal(
     const Matrix3x& polygon  //!< Polygon for which the unit normal vector is computed
 );
 
-/**  \author cady
- *  \date May 20, 2014, 8:47:20 AM
+/**
  *  \brief Returns the polygon's unit normal vector
  *  \details Assumes the points are in the same plane & are given in direct order (right-hand rule)
  *  \returns A unit vector orthogonal to the plane in which the polygon lies, & oriented by the
@@ -34,8 +25,7 @@ Eigen::Vector3d unit_normal(
     const Matrix3x& polygon,  //!< Polygon for which the unit normal vector is computed
     const std::vector<size_t>& vertex_index);
 
-/**  \author cady
- *  \date May 20, 2014, 8:47:20 AM
+/**
  *  \brief Computes the iso-braycenter of a list of points
  *  \returns The iso-barycenter of the points
  *  \snippet mesh/unit_tests/mesh_manipulationsTest.cpp mesh_manipulationsTest barycenter_example
@@ -57,8 +47,7 @@ Eigen::Vector3d barycenter(
     const VectorOfVectorOfPoints& points  //!< List of points
 );
 
-/**  \author cady
- *  \date May 20, 2014, 8:47:20 AM
+/**
  *  \brief Computes the area of a polygon.
  *  \details Decomposes the polygon in triangles & sums the areas
  *  \returns The area of the polygon
@@ -74,8 +63,7 @@ double area(
  */
 double area(const Matrix3x& points, const std::vector<size_t>& vertex_index);
 
-/**  \author cady
- *  \date May 21, 2014, 10:39:36 AM
+/**
  *  \brief Calculates the area of a triangle
  *  \snippet mesh/unit_tests/mesh_manipulationsTest.cpp mesh_manipulationsTest triangle_area_example
  */
@@ -86,8 +74,7 @@ double area(
     const int idxC           //!< Index of the column containing the third point
 );
 
-/**  \author cady
- *  \date May 20, 2014, 10:55:32 AM
+/**
  *  \brief Computes the position of the centre of gravity of a polygon
  *  \snippet mesh/unit_tests/mesh_manipulationsTest.cpp mesh_manipulationsTest
  * centre_of_gravity_example
@@ -148,8 +135,7 @@ Eigen::Matrix3d inertia_of_polygon(
     const Matrix3x& verticesInR1  //!< polygon with vertices expressed in inertia frame R1
 );
 
-/**  \author cady
- *  \date Apr 30, 2014, 10:10:40 AM
+/**
  *  \brief Computes average relative immersion of three points
  *  \details Needs the indices of those points & a vector of relative heights.
  *  \returns Average relative immersion

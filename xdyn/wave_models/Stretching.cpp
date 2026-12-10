@@ -1,10 +1,3 @@
-/*
- * Stretching.cpp
- *
- *  Created on: Dec 20, 2016
- *      Author: cady
- */
-
 #include "xdyn/wave_models/Stretching.hpp"
 
 #include <cmath>

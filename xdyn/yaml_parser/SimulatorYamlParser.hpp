@@ -1,10 +1,3 @@
-/*
- * SimulatorYamlParser.hpp
- *
- *  Created on: 15 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

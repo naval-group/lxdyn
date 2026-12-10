@@ -1,10 +1,3 @@
-/*
- * IntegrateOscillatoryTest.cpp
- *
- * \date Dec 9, 2014
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/ClenshawCurtisTest.hpp"
 
 #include <cmath>

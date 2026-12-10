@@ -1,10 +1,3 @@
-/*
- * BodyBuilder.hpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Body.hpp"
@@ -14,8 +7,7 @@ struct YamlAngle;
 struct YamlDynamics6x6Matrix;
 struct YamlRotation;
 
-/** \author cady
- *  \date Jun 17, 2014, 12:39:59 PM
+/**
  *  \brief Builds a Body object from the YAML & STL describing it
  *  \ingroup simulator
  *  \section ex1 Example

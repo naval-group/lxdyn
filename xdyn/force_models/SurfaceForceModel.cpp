@@ -1,10 +1,3 @@
-/*
- * SurfaceForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/SurfaceForceModel.hpp"
 
 #include "xdyn/core/BodyStates.hpp"

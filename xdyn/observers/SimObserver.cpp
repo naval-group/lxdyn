@@ -1,10 +1,3 @@
-/*
- * SimObserver.cpp
- *
- *  Created on: Jun 17, 2014
- *      Author: cady
- */
-
 #include "xdyn/observers/SimObserver.hpp"
 
 #include "xdyn/core/Sim.hpp"

@@ -1,10 +1,3 @@
-/*
- * hdb_to_ast.cpp
- *
- *  Created on: Nov 7, 2014
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/hdb_to_ast.hpp"
 
 #include "xdyn/hydro_db/hdb_grammar.hpp"

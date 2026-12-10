@@ -1,10 +1,3 @@
-/*
- * BodyStates.hpp
- *
- *  Created on: Jan 8, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

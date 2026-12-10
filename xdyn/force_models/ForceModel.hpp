@@ -1,10 +1,3 @@
-/*
- * ForceModel.hpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <map>

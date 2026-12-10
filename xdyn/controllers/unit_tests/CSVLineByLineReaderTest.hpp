@@ -1,10 +1,3 @@
-/*
- * CSVFileReaderTest.hpp
- *
- *  Created on: March 29, 2022
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

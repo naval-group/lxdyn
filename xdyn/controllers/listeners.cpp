@@ -1,10 +1,3 @@
-/*
- * listeners.cpp
- *
- *  Created on: Oct 21, 2014
- *      Author: cady
- */
-
 #include "xdyn/controllers/listeners.hpp"
 
 #include <memory>

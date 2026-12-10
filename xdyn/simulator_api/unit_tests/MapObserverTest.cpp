@@ -1,9 +1,3 @@
-/*
- * MapObserverTest.cpp
- *
- *  Created on: Apr 13, 2015
- *      Author: cady
- */
 #include "xdyn/simulator_api/unit_tests/MapObserverTest.hpp"
 
 #include "ssc/solver/solve.hpp"

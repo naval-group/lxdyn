@@ -1,10 +1,3 @@
-/*
- * DefaultSurfaceElevation.cpp
- *
- *  Created on: 22 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/DefaultSurfaceElevation.hpp"
 
 DefaultSurfaceElevation::DefaultSurfaceElevation(

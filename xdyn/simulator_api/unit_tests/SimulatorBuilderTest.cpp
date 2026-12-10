@@ -1,10 +1,3 @@
-/*
- * SimulatorBuilderTest.cpp
- *
- *  Created on: Jun 19, 2014
- *      Author: cady
- */
-
 #include "xdyn/simulator_api/unit_tests/SimulatorBuilderTest.hpp"
 
 #include <cmath>

@@ -1,16 +1,8 @@
-/*
- * DiracSpectralDensity.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/WaveSpectralDensity.hpp"
 
-/** \author cady
- *  \date Jul 31, 2014, 2:30:28 PM
+/**
  *  \brief Only one harmonic (cosine wave)
  *  \details
  *  \ingroup wave_models
@@ -29,8 +21,7 @@ public:
         const double Hs  //!< Significant wave height (in meters)
     );
 
-    /**  \author cady
-     *  \date Jul 31, 2014, 2:30:28 PM
+    /**
      *  \brief Computes the amplitude of the power spectrum at a given angular frequency
      *  \returns Amplitude of the power spectrum (in m^2 s)
      *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
@@ -40,8 +31,7 @@ public:
                                           //!< significant wave height
     ) const override;
 
-    /**  \author cady
-     *  \date Jul 31, 2014, 2:41:16 PM
+    /**
      *  \brief A vector containing only omega0 (in rad/s)
      *  \snippet wave_models/unit_tests/DiracSpectralDensityTest.cpp DiracSpectralDensityTest
      * get_omega0_example

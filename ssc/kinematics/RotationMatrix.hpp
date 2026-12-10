@@ -1,10 +1,3 @@
-/*
- * RotationMatrix.hpp
- *
- * \date 8 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include <Eigen/Dense>

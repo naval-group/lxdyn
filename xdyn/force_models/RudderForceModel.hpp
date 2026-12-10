@@ -1,10 +1,3 @@
-/*
- * RudderForceModel.hpp
- *
- *  Created on: Jan 30, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

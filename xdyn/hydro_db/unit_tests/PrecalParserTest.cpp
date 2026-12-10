@@ -1,10 +1,3 @@
-/*
- * PrecalParserTest.cpp
- *
- *  Created on: May 03, 2021
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/unit_tests/PrecalParserTest.hpp"
 
 #include <cmath>

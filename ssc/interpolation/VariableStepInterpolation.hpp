@@ -1,10 +1,3 @@
-/*
- * VariableStepInterpolation.hpp
- *
- * \date 10 sept. 2013, 11:55:03
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
@@ -14,7 +7,7 @@
 
 namespace ssc {
 namespace interpolation {
-/** \author cec
+/**
  *  \ingroup interpolation
  *  \brief Responsibility
  *  \details

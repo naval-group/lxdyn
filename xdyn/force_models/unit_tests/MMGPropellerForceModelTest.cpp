@@ -1,10 +1,3 @@
-/*
- * MMGPropellerTest.cpp
- *
- *  Created on: Oct 3, 2024
- *      Author: fbickert
- */
-
 #include "xdyn/force_models/unit_tests/MMGPropellerForceModelTest.hpp"
 
 #include <cmath>

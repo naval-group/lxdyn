@@ -1,10 +1,3 @@
-/*
- * Cos2sDirectionalSpreading.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/WaveDirectionalSpreading.hpp"

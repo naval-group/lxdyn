@@ -1,17 +1,10 @@
-/*
- * TrapezoidalIntegration.hpp
- *
- * \date 23 avr. 2013, 14:47:21
- * \author cec
- */
-
 #pragma once
 
 #include <memory>
 
 #include "ssc/integrate/Integrator.hpp"
 
-/** \author cec
+/**
  *  \brief This class was created to
  *  \ingroup quadpack
  *  \details It has the following responsibilities:

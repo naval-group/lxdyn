@@ -1,10 +1,3 @@
-/*
- * WaveSpectralDensityTest.cpp
- *
- *  Created on: Jun 12, 2015
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/WaveSpectralDensityTest.hpp"
 
 #include "xdyn/wave_models/WaveSpectralDensity.hpp"

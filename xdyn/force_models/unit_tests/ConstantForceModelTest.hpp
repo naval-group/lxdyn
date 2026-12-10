@@ -1,10 +1,3 @@
-/*
- * ConstantForceModelTest.hpp
- *
- *  Created on: Sept 7, 2018
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

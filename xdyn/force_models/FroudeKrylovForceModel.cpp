@@ -1,10 +1,3 @@
-/*
- * FroudeKrylovForceModel.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/FroudeKrylovForceModel.hpp"
 
 #include "ssc/exception_handling.hpp"

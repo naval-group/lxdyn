@@ -1,10 +1,3 @@
-/*
- * MMGPropellerForceModel.hpp
- *
- *  Created on: Oct 2, 2024
- *      Author: fbickert
- */
-
 #pragma once
 
 #include "xdyn/force_models/AbstractWageningen.hpp"

@@ -1,10 +1,3 @@
-/*
- * YamlEnvironmentalConstants.hpp
- *
- *  Created on: Jun 19, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <optional>

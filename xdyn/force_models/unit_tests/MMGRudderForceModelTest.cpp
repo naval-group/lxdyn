@@ -1,10 +1,3 @@
-/*
- * MMGMMGRudderForceModelTest.cpp
- *
- *  Created on: Oct 11, 2024
- *      Author: fbickert
- */
-
 #include "xdyn/force_models/unit_tests/MMGRudderForceModelTest.hpp"
 
 #include <cmath>

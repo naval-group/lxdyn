@@ -1,10 +1,3 @@
-/*
- * kahan_sum.hpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <iterator>

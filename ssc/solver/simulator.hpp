@@ -1,10 +1,3 @@
-/*
- * simulator_interface.hpp
- *
- * \date 4 mars 2014
- *      Author: cec
- */
-
 #pragma once
 
 #include "ssc/data_source/DataSource.hpp"

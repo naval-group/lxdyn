@@ -1,10 +1,3 @@
-/*
- * calculate_gz.hpp
- *
- *  Created on: Mar 26, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/kinematics.hpp"

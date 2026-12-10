@@ -1,9 +1,3 @@
-/*
- * SurfaceElevationFromGRPC.cpp
- *
- *  Created on: May 27, 2019
- *      Author: cady
- */
 #include "xdyn/grpc/SurfaceElevationFromGRPC.hpp"
 
 #include <algorithm>

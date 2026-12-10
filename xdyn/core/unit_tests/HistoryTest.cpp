@@ -1,10 +1,3 @@
-/*
- * HistoryTest.cpp
- *
- *  Created on: Nov 26, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/unit_tests/HistoryTest.hpp"
 
 #include <numeric>

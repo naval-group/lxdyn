@@ -1,10 +1,3 @@
-/*
- * steppers.hpp
- *
- * \date Jun 30, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <vector>

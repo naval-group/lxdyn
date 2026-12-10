@@ -1,10 +1,3 @@
-/*
- * random_kinematics.cpp
- *
- * \date 23 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/random_kinematics.hpp"
 
 #include <cmath>

@@ -1,10 +1,3 @@
-/*
- * run_all_tests.cpp
- *
- *  Created on: Aug 19, 2020
- *      Author: cady
- */
-
 #include <algorithm>
 #include <filesystem>
 #include <random>

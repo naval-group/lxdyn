@@ -1,10 +1,3 @@
-/*
- * DefaultWindModelTest.hpp
- *
- *  Created on: 23 nov. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

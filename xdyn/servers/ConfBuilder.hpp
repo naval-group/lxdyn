@@ -1,10 +1,3 @@
-/*
- * ConfBuilder.hpp
- *
- *  Created on: 22 oct. 2015
- *      Author: sirehna
- */
-
 #pragma once
 
 #include <string>

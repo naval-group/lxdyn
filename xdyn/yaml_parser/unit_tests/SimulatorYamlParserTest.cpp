@@ -1,10 +1,3 @@
-/*
- * SimulatorYamlParserTest.cpp
- *
- *  Created on: 15 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/unit_tests/SimulatorYamlParserTest.hpp"
 
 #include <boost/algorithm/string.hpp>

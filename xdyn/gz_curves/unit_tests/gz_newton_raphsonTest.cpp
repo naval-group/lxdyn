@@ -1,10 +1,3 @@
-/*
- * gz_newton_raphsonTest.cpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #include "xdyn/gz_curves/unit_tests/gz_newton_raphsonTest.hpp"
 
 #include "xdyn/gz_curves/gz_newton_raphson.hpp"

@@ -1,10 +1,3 @@
-/*
- * PIDController.cpp
- *
- *  Created on: Fev, 12 2021
- *      Author: lincker
- */
-
 #include "xdyn/controllers/PIDController.hpp"
 
 #include "xdyn/exceptions/InvalidInputException.hpp"

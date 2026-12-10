@@ -1,10 +1,3 @@
-/*
- * QuadPack.cpp
- *
- * \date 5 juil. 2013, 16:48:53
- * \author cec
- */
-
 #include "ssc/integrate/GaussKronrod.hpp"
 
 constexpr int LIMIT = 2500;

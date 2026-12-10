@@ -1,10 +1,3 @@
-/*
- * Filon.cpp
- *
- * \date Dec 10, 2014
- * \author cec
- */
-
 #include "ssc/integrate/Filon.hpp"
 
 #include <cmath>

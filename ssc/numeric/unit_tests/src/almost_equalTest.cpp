@@ -1,10 +1,3 @@
-/*
- * almost_equalTest.cpp
- *
- * \date 26 nov. 2013, 08:41:34
- * \author cec
- */
-
 #include "ssc/numeric/unit_tests/inc/almost_equalTest.hpp"
 
 #include <cmath>

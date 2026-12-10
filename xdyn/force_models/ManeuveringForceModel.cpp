@@ -1,10 +1,3 @@
-/*
- * ManeuveringForceModel.cpp
- *
- *  Created on: Jan 19, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/ManeuveringForceModel.hpp"
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

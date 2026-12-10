@@ -1,10 +1,3 @@
-/*
- * EnvironmentAndFramesTest.cpp
- *
- *  Created on: 17 déc. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/core/unit_tests/EnvironmentAndFramesTest.hpp"
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

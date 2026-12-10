@@ -1,10 +1,3 @@
-/*
- * mesh_manipulationsTest.hpp
- *
- *  Created on: May 20, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

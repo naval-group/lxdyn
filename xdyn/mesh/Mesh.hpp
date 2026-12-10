@@ -8,7 +8,6 @@
 #include "xdyn/mesh/GeometricTypes3d.hpp"
 
 /**
- * \author gj
  * \brief Contains a triangular mesh
  * \ingroup mesh
  */

@@ -1,10 +1,3 @@
-/*
- * FilonTest.cpp
- *
- * \date Dec 10, 2014
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/FilonTest.hpp"
 
 #include <cmath>

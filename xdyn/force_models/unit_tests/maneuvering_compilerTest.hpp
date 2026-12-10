@@ -1,10 +1,3 @@
-/*
- * maneuvering_compilerTest.hpp
- *
- *  Created on: Jan 23, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

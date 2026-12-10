@@ -1,10 +1,3 @@
-/*
- * H5InterfaceTest.cpp
- *
- *  Created on: Dec 15, 2014
- *      Author: jacquenot
- */
-
 #include "xdyn/hdf5/unit_tests/h5_interface_tests.hpp"
 
 #include <filesystem>

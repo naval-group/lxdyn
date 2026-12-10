@@ -1,10 +1,3 @@
-/*
- * DampingForceModelTest.cpp
- *
- *  Created on: Oct 2, 2014
- *      Author: jacquenot
- */
-
 #include "xdyn/force_models/unit_tests/QuadraticDampingForceModelTest.hpp"
 
 #include "ssc/kinematics.hpp"

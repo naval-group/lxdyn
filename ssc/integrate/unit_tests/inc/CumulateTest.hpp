@@ -1,10 +1,3 @@
-/*
- * CumulateTest.hpp
- *
- * \date 8 oct. 2013, 08:21:58
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

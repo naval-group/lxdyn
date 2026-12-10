@@ -1,10 +1,3 @@
-/*
- * 2DMeshDisplay.cpp
- *
- *  Created on: Mar 4, 2015
- *      Author: cady
- */
-
 #include "xdyn/mesh/2DMeshDisplay.hpp"
 
 XY<Range> get_min_max(const Eigen::Matrix3Xd& M)

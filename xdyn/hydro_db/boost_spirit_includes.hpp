@@ -1,10 +1,3 @@
-/*
- * boost_spirit_includes.hpp
- *
- *  Created on: Nov 7, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <boost/config/warning_disable.hpp>

@@ -1,10 +1,3 @@
-/*
- * WebSocketObserverException.hpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #pragma once
 
 #include "ssc/exception_handling/Exception.hpp"

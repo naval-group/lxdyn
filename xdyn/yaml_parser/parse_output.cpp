@@ -1,10 +1,3 @@
-/*
- * parse_output.cpp
- *
- *  Created on: Jan 13, 2015
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/parse_output.hpp"
 
 #include <boost/algorithm/string/predicate.hpp>

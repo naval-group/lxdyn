@@ -1,10 +1,3 @@
-/*
- * YamlCoordinates.hpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #pragma once
 
 struct YamlCoordinates {

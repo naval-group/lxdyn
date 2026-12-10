@@ -1,10 +1,3 @@
-/*
- * listeners.hpp
- *
- *  Created on: Oct 21, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "ssc/data_source.hpp"

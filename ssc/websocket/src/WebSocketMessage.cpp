@@ -1,10 +1,3 @@
-/*
- * WebSocketMessage.cpp
- *
- * \date May 4, 2015
- * \author cec
- */
-
 #include "ssc/websocket/WebSocketMessage.hpp"
 
 #include "ssc/websocket/inc/WebSocketMessageImpl.hpp"

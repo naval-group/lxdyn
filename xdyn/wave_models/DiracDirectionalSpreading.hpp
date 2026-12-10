@@ -1,10 +1,3 @@
-/*
- * DiracDirectionalSpreading.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/wave_models/WaveDirectionalSpreading.hpp"
@@ -24,8 +17,7 @@ public:
         const double psi0  //!< Primary wave direction (NED, "coming from") in radians
     );
 
-    /**  \author cady
-     *  \date Jul 31, 2014, 12:20:52 PM
+    /**
      *  \brief Wave density by direction.
      *  \details Equals one if psi=psi0 & 0 otherwise.
      *  \returns Density (between 0 and 1, no unit)
@@ -35,8 +27,7 @@ public:
 
     WaveDirectionalSpreading* clone() const override;
 
-    /**  \author cady
-     *  \date Jul 31, 2014, 12:20:52 PM
+    /**
      *  \details Returns a vector containing only psi0
      *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
      * get_omega0_example

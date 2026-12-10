@@ -1,10 +1,3 @@
-/*
- * SimpleStationKeepingController.hpp
- *
- *  Created on: Jan 29, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/ForceModel.hpp"

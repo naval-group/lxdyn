@@ -1,10 +1,3 @@
-/*
- * SignalContainerTypeLists.hpp
- *
- * \date 18 juin 2013, 10:39:54
- * \author cec
- */
-
 #pragma once
 
 #include <list>
@@ -85,7 +78,7 @@ using ConstSignalIterator = Signals::const_iterator;
         return l.iter_##t.end();                                 \
     }
 
-/** \author: cec
+/**
  *  \ingroup data_source
  *  \details This structure defines lists of values that are convertible
  *  to doubles. It is used e.g. when calling an integrator (we then need
@@ -134,8 +127,7 @@ DECLARE_TYPE_ACCESSORS(float)
 DECLARE_TYPE_ACCESSORS(double)
 DECLARE_TYPE_ACCESSORS(PhysicalQuantity)
 
-/** \author cec
- *  \date 18 juin 2013, 10:08:35
+/**
  *  \details When setting a value, we append an iterator to that value
  *  to a list containing all iterators of a given type (i.e. that can be
  *  casted into a given type). Then, when converting all signals to

@@ -1,9 +1,3 @@
-/*
- * ManeuveringForceModelTest.cpp
- *
- *  Created on: Jan 19, 2015
- *      Author: cady
- */
 #include "xdyn/force_models/unit_tests/ManeuveringForceModelTest.hpp"
 
 #include <cmath>

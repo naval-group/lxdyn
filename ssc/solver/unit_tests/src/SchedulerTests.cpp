@@ -1,10 +1,3 @@
-/*
- * SchedulerTests.cpp
- *
- * \date March 9 2021
- *      Author: LLI
- */
-
 #include "ssc/solver/unit_tests/inc/SchedulerTests.hpp"
 
 #include "ssc/solver/Scheduler.hpp"

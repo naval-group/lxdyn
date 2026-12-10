@@ -1,10 +1,3 @@
-/*
- * YamlPoint.cpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/input/YamlPoint.hpp"
 
 YamlPoint::YamlPoint() : name(""), frame("") {}

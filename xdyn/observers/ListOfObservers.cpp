@@ -1,10 +1,3 @@
-/*
- * ListOfObservers.cpp
- *
- *  Created on: Jan 12, 2015
- *      Author: cady
- */
-
 #include "xdyn/observers/ListOfObservers.hpp"
 
 #include <array>

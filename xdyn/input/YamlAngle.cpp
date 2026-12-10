@@ -1,10 +1,3 @@
-/*
- * YamlAngle.cpp
- *
- *  Created on: 16 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/input/YamlAngle.hpp"
 
 YamlAngle::YamlAngle() : phi(0), theta(0), psi(0) {}

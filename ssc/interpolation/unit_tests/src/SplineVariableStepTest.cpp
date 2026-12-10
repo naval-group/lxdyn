@@ -1,10 +1,3 @@
-/*
- * SplineVariableStepTest.cpp
- *
- * \date 9 sept. 2013, 10:46:50
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/SplineVariableStepTest.hpp"
 
 #include "ssc/interpolation/IndexFinder.hpp"

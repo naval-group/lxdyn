@@ -1,10 +1,3 @@
-/*
- * PowerLawWindVelocityProfile.hpp
- *
- *  Created on: 10 déc. 2020
- *      Author: mcharlou2016
- */
-
 #pragma once
 
 #include "xdyn/wind_models/WindMeanVelocityProfile.hpp"

@@ -1,10 +1,3 @@
-/*
- * EventHandler.hpp
- *
- * \date 21 mars 2014
- * \author cec
- */
-
 #pragma once
 
 namespace ssc {

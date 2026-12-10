@@ -1,11 +1,3 @@
-/*
- * Sim.hpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- *  Comments  : Apr 19, 2023
- *      Author: aba
- */
 /**   \addtogroup Model
           *  \brief This is the model
           *  \details It is this class' responsibility to deal with the model. This includes:

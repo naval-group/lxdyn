@@ -1,10 +1,3 @@
-/*
- * GZCurve.hpp
- *
- *  Created on: Feb 20, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

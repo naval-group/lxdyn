@@ -1,10 +1,3 @@
-/*
- * BodyTest.cpp
- *
- *  Created on: Jan 8, 2015
- *      Author: cady
- */
-
 #include "xdyn/core/unit_tests/BodyTest.hpp"
 
 #include <cmath>

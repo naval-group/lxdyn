@@ -1,10 +1,3 @@
-/*
- * ConstantForceModel.cpp
- *
- *  Created on: Sep 7, 2018
- *      Author: cady
- */
-
 #include "xdyn/force_models/ConstantForceModel.hpp"
 
 #include "ssc/kinematics.hpp"

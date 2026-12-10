@@ -1,10 +1,3 @@
-/*
- * almost_equalTest.hpp
- *
- * \date 26 nov. 2013, 08:41:26
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

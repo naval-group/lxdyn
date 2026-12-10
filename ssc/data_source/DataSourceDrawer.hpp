@@ -1,10 +1,3 @@
-/*
- * DataSourceDrawer.hpp
- *
- * \date 29 oct. 2013, 08:38:28
- * \author cec
- */
-
 #pragma once
 
 #include <map>
@@ -37,7 +30,7 @@ struct Connexion {
     std::string edge;
 };
 
-/** \author cec
+/**
  *  \ingroup data_source
  *  \brief Outputs the contents of a DataSource in a string
  *  \details

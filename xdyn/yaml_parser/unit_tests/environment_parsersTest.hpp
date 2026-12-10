@@ -1,10 +1,3 @@
-/*
- * environment_parsersTest.hpp
- *
- *  Created on: May 22, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

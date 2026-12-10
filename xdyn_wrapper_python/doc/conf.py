@@ -2,7 +2,7 @@ import xdyn
 
 project = "xdyn"
 author = "SIREHNA & Naval Group"
-copyright = "2015-%Y, SIREHNA & Naval Group"
+copyright = "2015-2022, SIREHNA & Naval Group; 2023-%Y, Naval Group"
 version = release = xdyn.__version__
 language = "en"
 

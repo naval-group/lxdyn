@@ -1,10 +1,3 @@
-/*
- * environment_parsers.cpp
- *
- *  Created on: May 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/environment_parsers.hpp"
 
 #include <exception>

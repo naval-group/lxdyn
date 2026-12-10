@@ -1,10 +1,3 @@
-/*
- * QuadPackTest.hpp
- *
- * \date 5 juil. 2013, 13:31:57
- * \author cec
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

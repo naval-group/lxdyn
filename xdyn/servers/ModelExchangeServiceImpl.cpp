@@ -1,9 +1,3 @@
-/*
- * ModelExchangeServiceImpl.cpp
- *
- *  Created on: Oct 20, 2020
- *      Author: cady
- */
 #include "xdyn/servers/ModelExchangeServiceImpl.hpp"
 
 #include "xdyn/core/BodyStates.hpp"

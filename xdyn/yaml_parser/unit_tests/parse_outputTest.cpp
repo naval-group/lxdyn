@@ -1,10 +1,3 @@
-/*
- * parse_outputTest.cpp
- *
- *  Created on: Jan 13, 2015
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/unit_tests/parse_outputTest.hpp"
 
 #include "xdyn/core/unit_tests/test_data.hpp"

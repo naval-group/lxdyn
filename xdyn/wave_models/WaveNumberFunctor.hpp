@@ -1,16 +1,8 @@
-/*
- * WaveNumberFunctor.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <tuple>
 
-/** \author cady
- *  \date Jul 31, 2014, 4:25:23 PM
+/**
  *  \brief This is the functor used to solve the dispersion relation to compute
  *         the wave number
  *  \details Provides the values of the function & its first & second derivatives.

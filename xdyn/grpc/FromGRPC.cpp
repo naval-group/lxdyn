@@ -1,10 +1,3 @@
-/*
- * FromGRPC.cpp
- *
- *  Created on: Jun 26, 2019
- *      Author: cady
- */
-
 #include "xdyn/grpc/FromGRPC.hpp"
 
 WaveRequest FromGRPC::to_wave_request(const RequiredWaveInformationResponse& response) const

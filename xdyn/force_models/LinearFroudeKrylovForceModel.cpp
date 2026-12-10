@@ -1,10 +1,3 @@
-/*
- * LinearFroudeKrylovForceModel.cpp
- *
- *  Created on: July 16, 2021
- *      Author: cady
- */
-
 #include "xdyn/force_models/LinearFroudeKrylovForceModel.hpp"
 
 LinearFroudeKrylovForceModel::LinearFroudeKrylovForceModel(

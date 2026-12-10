@@ -1,10 +1,3 @@
-/*
- * WrenchTest.cpp
- *
- * \date Apr 24, 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/WrenchTest.hpp"
 
 #include <cmath>

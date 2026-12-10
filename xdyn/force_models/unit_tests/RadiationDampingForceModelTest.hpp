@@ -1,10 +1,3 @@
-/*
- * RadiationDampingForceModelTest.hpp
- *
- *  Created on: Dec 1, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <memory>

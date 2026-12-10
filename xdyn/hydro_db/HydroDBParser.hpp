@@ -1,10 +1,3 @@
-/*
- * HydroDBParser.hpp
- *
- *  Created on: July 5, 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <array>

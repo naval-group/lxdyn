@@ -1,10 +1,3 @@
-/*
- * YamlRadiationDamping.hpp
- *
- *  Created on: Nov 27, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <string>

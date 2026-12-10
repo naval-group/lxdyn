@@ -1,10 +1,3 @@
-/*
- * GMForceModel.cpp
- *
- *  Created on: Apr 13, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/GMForceModel.hpp"
 
 #include "xdyn/core/Body.hpp"

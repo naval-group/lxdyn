@@ -1,10 +1,3 @@
-/*
- * WaveDirectionalSpreading.hpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include <cstdlib>
@@ -12,8 +5,7 @@
 
 class SumOfWaveDirectionalSpreadings;
 
-/** \author cady
- *  \date Jul 31, 2014, 11:59:52 AM
+/**
  *  \brief Distribution of the wave height by direction.
  *  \details Used with WaveSpectralDensity to construct a DirectionalWaveSpectrum
  *  \ingroup wave_models
@@ -39,8 +31,7 @@ public:
     );
     virtual ~WaveDirectionalSpreading() = default;
 
-    /** \author cady
-     * \date Jul 31, 2014, 12:03:19 PM
+    /**
      * \brief Wave density by direction.
      * \details Its integral should evaluate to one (because it is a probability density)
      *          The angle convention is "coming from" & the angles are expressed in the
@@ -55,8 +46,7 @@ public:
 
     virtual WaveDirectionalSpreading* clone() const = 0;
 
-    /**  \author cady
-     *  \date Jul 31, 2014, 12:03:19 PM
+    /**
      *  \details Returns n directions between 0 (included) and 2 pi (excluded)
      *  \snippet wave_models/unit_tests/WaveSpectralDensityTest.cpp WaveSpectralDensityTest
      * get_omega0_example

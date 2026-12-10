@@ -1,10 +1,3 @@
-/*
- * environment_parsersTest.cpp
- *
- *  Created on: May 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/yaml_parser/unit_tests/environment_parsersTest.hpp"
 
 #include <cmath>

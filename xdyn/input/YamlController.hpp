@@ -1,10 +1,3 @@
-/*
- * YamlController.hpp
- *
- *  Created on: Fev, 10 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <string>

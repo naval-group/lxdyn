@@ -1,10 +1,3 @@
-/*
- * Observers.hpp
- *
- * \date 21 mars 2014
- *      Author: cec
- */
-
 #pragma once
 
 #include <memory>

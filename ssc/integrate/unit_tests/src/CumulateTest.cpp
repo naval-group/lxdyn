@@ -1,10 +1,3 @@
-/*
- * CumulateTest.cpp
- *
- * \date 8 oct. 2013, 08:22:10
- * \author cec
- */
-
 #include "ssc/integrate/unit_tests/inc/CumulateTest.hpp"
 
 #include "ssc/integrate/Cumulate.hpp"

@@ -1,10 +1,3 @@
-/*
- * CSVFileReaderTest.cpp
- *
- * \date 8 avr. 2012, 14:10:34
- * \author cec
- */
-
 #include "ssc/csv_file_reader/unit_tests/inc/CSVFileReaderTest.hpp"
 
 #include <fstream>

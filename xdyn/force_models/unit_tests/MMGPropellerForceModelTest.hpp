@@ -1,10 +1,3 @@
-/*
- * MMGPropellerForceModelTest.hpp
- *
- *  Created on: Oct 3, 2024
- *      Author: fbickert
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

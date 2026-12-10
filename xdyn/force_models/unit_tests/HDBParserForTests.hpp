@@ -1,10 +1,3 @@
-/*
- * HDBParserForTests.hpp
- *
- *  Created on: Dec 2, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/hydro_db/HDBParser.hpp"

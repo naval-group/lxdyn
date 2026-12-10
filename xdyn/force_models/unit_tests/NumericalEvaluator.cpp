@@ -1,10 +1,3 @@
-/*
- * NumericalEvaluator.cpp
- *
- *  Created on: Jan 26, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/NumericalEvaluator.hpp"
 
 template <>

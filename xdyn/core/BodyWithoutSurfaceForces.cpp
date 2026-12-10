@@ -1,10 +1,3 @@
-/*
- * BodyWithoutSurfaceForces.cpp
- *
- *  Created on: Jan 9, 2015
- *      Author: cady
- */
-
 #include "xdyn/core/BodyWithoutSurfaceForces.hpp"
 
 BodyWithoutSurfaceForces::BodyWithoutSurfaceForces(

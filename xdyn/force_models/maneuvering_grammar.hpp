@@ -1,10 +1,3 @@
-/*
- * maneuvering_grammar.hpp
- *
- *  Created on: Jan 22, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <boost/version.hpp>

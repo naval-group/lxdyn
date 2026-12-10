@@ -1,10 +1,3 @@
-/*
- * ListOfObservers.hpp
- *
- *  Created on: Jan 12, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Observer.hpp"

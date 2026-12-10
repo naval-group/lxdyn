@@ -1,10 +1,3 @@
-/*
- * PIDControllerTest.cpp
- *
- *  Created on: Fev 12, 2021
- *      Author: lincker
- */
-
 #include "xdyn/controllers/unit_tests/PIDControllerTest.hpp"
 
 #include <cmath>

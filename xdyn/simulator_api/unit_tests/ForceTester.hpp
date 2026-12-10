@@ -1,10 +1,3 @@
-/*
- * ForceTester.hpp
- *
- *  Created on: Feb 16, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/Sim.hpp"

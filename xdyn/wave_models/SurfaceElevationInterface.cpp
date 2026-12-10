@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationInterface.cpp
- *
- *  Created on: 22 avr. 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/SurfaceElevationInterface.hpp"
 
 #include <memory>

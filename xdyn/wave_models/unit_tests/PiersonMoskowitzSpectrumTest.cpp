@@ -1,10 +1,3 @@
-/*
- * PiersonMoskowitzSpectrumTest.cpp
- *
- *  Created on: Jul 30, 2014
- *      Author: cady
- */
-
 #include <cmath>
 #define PI M_PI
 

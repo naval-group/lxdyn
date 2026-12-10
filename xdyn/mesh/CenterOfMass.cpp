@@ -1,10 +1,3 @@
-/*
- * CenterOfMass.cpp
- *
- *  Created on: Oct 14, 2014
- *      Author: cady
- */
-
 #include "xdyn/mesh/CenterOfMass.hpp"
 
 CenterOfMass::CenterOfMass(const EPoint& G_, const double v_)

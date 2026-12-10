@@ -1,10 +1,3 @@
-/*
- * vector2stringTest.cpp
- *
- * \date May 5, 2015
- * \author cec
- */
-
 #include "ssc/websocket/unit_tests/inc/string2vectorTest.hpp"
 
 #include "ssc/websocket/string2vector.hpp"

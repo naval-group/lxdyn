@@ -1,10 +1,3 @@
-/*
- * Interpolator.cpp
- *
- * \date 12 juin 2013, 15:26:56
- * \author cec
- */
-
 #include "ssc/interpolation/ConstantStepInterpolator.hpp"
 
 #include <algorithm>

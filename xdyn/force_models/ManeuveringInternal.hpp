@@ -1,10 +1,3 @@
-/*
- * ManeuveringInternal.hpp
- *
- *  Created on: Jan 21, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <functional>

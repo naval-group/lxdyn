@@ -1,10 +1,3 @@
-/*
- * DiffractionForceModelTest.cpp
- *
- *  Created on: Jan 8, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/DiffractionForceModelTest.hpp"
 
 #include <memory>

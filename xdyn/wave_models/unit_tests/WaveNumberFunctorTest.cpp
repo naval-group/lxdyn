@@ -1,10 +1,3 @@
-/*
- * WaveNumberFunctorTest.cpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/unit_tests/WaveNumberFunctorTest.hpp"
 
 #include <tuple>

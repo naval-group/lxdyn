@@ -1,10 +1,3 @@
-/*
- * pretty_print_hdb.hpp
- *
- *  Created on: Nov 13, 2014
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/hydro_db/hdb_parser_internal_data_structures.hpp"

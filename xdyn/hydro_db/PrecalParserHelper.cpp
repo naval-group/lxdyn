@@ -1,10 +1,3 @@
-/*
- * PrecalParser.cpp
- *
- *  Created on: May 03, 2021
- *      Author: cady
- */
-
 #include "xdyn/hydro_db/PrecalParserHelper.hpp"
 
 #include <cstdio>

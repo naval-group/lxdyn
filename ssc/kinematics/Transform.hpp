@@ -1,10 +1,3 @@
-/*
- * Transform.hpp
- *
- * \date 8 avr. 2014
- * \author cec
- */
-
 #pragma once
 
 #include <ostream>
@@ -16,7 +9,7 @@
 
 namespace ssc {
 namespace kinematics {
-/** \author cec
+/**
  *  \brief Can express positions, speeds & wrenches in a different frame of reference.
  *  \details
  *  \ingroup kinematics
@@ -48,8 +41,7 @@ public:
     Transform inverse() const;
     Point get_point() const;
     RotationMatrix get_rot() const;
-    /**  \author cec
-     *  \date Jul 3, 2014, 9:33:16 AM
+    /**
      *  \brief Swaps the "to" and "from" frames
      *  \details This quickfix is done because we need to distinguish
      *  between reference frame change (same object expressed in a different

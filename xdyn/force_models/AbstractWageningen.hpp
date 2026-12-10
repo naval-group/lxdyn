@@ -1,10 +1,3 @@
-/*
- * AbstractWageningen.hpp
- *
- *  Created on: Jun 28, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/ForceModel.hpp"

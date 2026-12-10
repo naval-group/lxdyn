@@ -1,10 +1,3 @@
-/*
- * UnsafeWrench.cpp
- *
- * \date May 19, 2014
- * \author cec
- */
-
 #include "ssc/kinematics/UnsafeWrench.hpp"
 
 using namespace ssc::kinematics;

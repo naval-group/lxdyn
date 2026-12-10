@@ -1,10 +1,3 @@
-/*
- * BlockedDOFTest.cpp
- *
- *  Created on: Aug 19, 2015
- *      Author: cady
- */
-
 // Local
 #include "xdyn/core/unit_tests/BlockedDOFTest.hpp"
 

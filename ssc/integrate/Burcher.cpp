@@ -1,10 +1,3 @@
-/*
- * Burcher.cpp
- *
- * \date Dec 11, 2014
- * \author cec
- */
-
 #include "ssc/integrate/Burcher.hpp"
 
 #include <cmath>

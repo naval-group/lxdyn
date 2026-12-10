@@ -1,10 +1,3 @@
-/*
- * almost_equal.hpp
- *
- * \date 26 nov. 2013, 08:40:25
- * \author cec
- */
-
 #pragma once
 
 #include <string>

@@ -1,10 +1,3 @@
-/*
- * SignalContainerTypeLists.cpp
- *
- * \date 18 juin 2013, 10:42:29
- * \author cec
- */
-
 #include "ssc/data_source/SignalContainerTypeLists.hpp"
 
 #include <ostream>

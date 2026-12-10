@@ -1,10 +1,3 @@
-/*
- * WageningenControlledForceModel.cpp
- *
- *  Created on: Oct 22, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/WageningenControlledForceModel.hpp"
 
 #include <sstream>

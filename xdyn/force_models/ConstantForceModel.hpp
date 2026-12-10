@@ -1,10 +1,3 @@
-/*
- * ConstantForceModel.hpp
- *
- *  Created on: Sep 7, 2018
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

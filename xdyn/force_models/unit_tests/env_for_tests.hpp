@@ -1,10 +1,3 @@
-/*
- * env_for_tests.hpp
- *
- *  Created on: Feb 3, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

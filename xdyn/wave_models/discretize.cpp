@@ -1,9 +1,3 @@
-/*
- * discretize.cpp
- *
- *  Created on: Aug 1, 2014
- *      Author: cady
- */
 #include "xdyn/wave_models/discretize.hpp"
 
 #include <cmath>
@@ -104,8 +98,7 @@ DiscreteDirectionalWaveSpectrum discretize(
     return ret;
 }
 
-/**  \author cady
- *  \date Aug 1, 2014, 5:04:24 PM
+/**
  *  \brief Discretize a wave spectrum
  *  \details Finite depth hypothesis (for the wave number)
  *  \snippet wave_models/unit_tests/discretizeTest.cpp discretizeTest discretize_example

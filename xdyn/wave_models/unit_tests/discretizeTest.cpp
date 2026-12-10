@@ -1,10 +1,3 @@
-/*
- * DirectionalWaveSpectrumTest.cpp
- *
- *  Created on: Jul 31, 2014
- *      Author: cady
- */
-
 #include <cmath>
 #define PI M_PI
 constexpr double EPS = 1E-10;

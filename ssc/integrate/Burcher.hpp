@@ -1,10 +1,3 @@
-/*
- * Burcher.hpp
- *
- * \date Dec 11, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <cstddef>

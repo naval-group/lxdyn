@@ -1,10 +1,3 @@
-/*
- * GRPCForceModel.cpp
- *
- *  Created on: Jun 17, 2019
- *      Author: cady
- */
-
 #include "xdyn/grpc/GRPCForceModel.hpp"
 
 #include <memory>

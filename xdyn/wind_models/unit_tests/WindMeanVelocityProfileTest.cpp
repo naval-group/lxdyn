@@ -1,10 +1,3 @@
-/*
- * WindMeanVelocityProfileTest.cpp
- *
- *  Created on: 7 déc. 2020
- *      Author: mcharlou2016
- */
-
 #include "xdyn/wind_models/unit_tests/WindMeanVelocityProfileTest.hpp"
 
 #include <cmath>

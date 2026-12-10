@@ -1,10 +1,3 @@
-/*
- * VelocityTest.cpp
- *
- * \date 9 avr. 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/VelocityTest.hpp"
 
 #include "ssc/kinematics/KinematicsException.hpp"

@@ -1,10 +1,3 @@
-/*
- * SumOfWaveDirectionalSpreadings.cpp
- *
- *  Created on: Sep 3, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/SumOfWaveDirectionalSpreadings.hpp"
 
 #include <list>

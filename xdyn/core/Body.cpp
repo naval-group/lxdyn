@@ -1,10 +1,3 @@
-/*
- * Body.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
-
 #include "xdyn/core/Body.hpp"
 
 #include <cmath>

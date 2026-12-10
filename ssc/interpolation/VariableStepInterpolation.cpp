@@ -1,10 +1,3 @@
-/*
- * VariableStepInterpolation.cpp
- *
- * \date 10 sept. 2013, 11:55:04
- * \author cec
- */
-
 #include "ssc/interpolation/VariableStepInterpolation.hpp"
 
 #include <memory>

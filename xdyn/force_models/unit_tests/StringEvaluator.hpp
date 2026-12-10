@@ -1,10 +1,3 @@
-/*
- * StringEvaluator.hpp
- *
- *  Created on: Jan 26, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <sstream>

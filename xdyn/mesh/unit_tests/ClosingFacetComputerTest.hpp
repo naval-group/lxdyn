@@ -1,10 +1,3 @@
-/*
- * ClosingFacetComputerTest.hpp
- *
- *  Created on: Feb 27, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include <gtest/gtest.h>

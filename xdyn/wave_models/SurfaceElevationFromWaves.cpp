@@ -1,10 +1,3 @@
-/*
- * SurfaceElevationFromWaves.cpp
- *
- *  Created on: Aug 7, 2014
- *      Author: cady
- */
-
 #include "xdyn/wave_models/SurfaceElevationFromWaves.hpp"
 
 #include "ssc/exception_handling.hpp"

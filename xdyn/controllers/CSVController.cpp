@@ -1,10 +1,3 @@
-/*
- * CSVController.cpp
- *
- *  Created on: Mar, 16 2022
- *      Author: cady
- */
-
 #include "xdyn/controllers/CSVController.hpp"
 
 #include "xdyn/exceptions/InvalidInputException.hpp"

@@ -1,10 +1,3 @@
-/*
- * maneuvering_compiler.hpp
- *
- *  Created on: Jan 22, 2015
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/force_models/ManeuveringInternal.hpp"

@@ -1,10 +1,3 @@
-/*
- * SimServerInputs.hpp
- *
- *  Created on: Nov 15, 2018
- *      Author: cady
- */
-
 #pragma once
 
 struct YamlSimServerInputs;

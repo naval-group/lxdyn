@@ -1,10 +1,3 @@
-/*
- * PrecalParser.hpp
- *
- *  Created on: Jun 8, 2021
- *      Author: cady
- */
-
 #pragma once
 
 #include <boost/variant.hpp>

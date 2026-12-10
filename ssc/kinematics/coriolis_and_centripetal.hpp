@@ -1,10 +1,3 @@
-/*
- * coriolis_and_centripetal.hpp
- *
- * \date Jun 3, 2014
- * \author cec
- */
-
 #pragma once
 
 #include <Eigen/Dense>
@@ -18,8 +11,7 @@ namespace ssc {
 namespace kinematics {
 class Point;
 
-/**  \author cec
-  *  \date Jun 4, 2014, 8:36:11 AM
+/**
   *  \brief Computes the Coriolis & centripetal forces.
   *  \details These are the forces due to the fact that the equation of Newton's
   *  second law of motion is written in a non-Gallilean frame: hence its speed

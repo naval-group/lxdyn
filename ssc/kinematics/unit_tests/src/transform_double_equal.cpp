@@ -1,10 +1,3 @@
-/*
- * transform_double_equal.cpp
- *
- * \date Apr 28, 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/transform_double_equal.hpp"
 
 #include <iostream>

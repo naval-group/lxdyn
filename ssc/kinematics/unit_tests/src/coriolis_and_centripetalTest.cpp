@@ -1,10 +1,3 @@
-/*
- * coriolis_and_centripetalTest.cpp
- *
- * \date Jun 3, 2014
- * \author cec
- */
-
 #include "ssc/kinematics/unit_tests/inc/coriolis_and_centripetalTest.hpp"
 
 #include "ssc/kinematics/coriolis_and_centripetal.hpp"

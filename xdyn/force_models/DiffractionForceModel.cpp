@@ -1,10 +1,3 @@
-/*
- * DiffractionForceModel.cpp
- *
- *  Created on: Oct 24, 2014
- *      Author: cady
- */
-
 #include "xdyn/force_models/DiffractionForceModel.hpp"
 
 DiffractionForceModel::DiffractionForceModel(

@@ -1,10 +1,3 @@
-/*
- * connection_metadata.hpp
- *
- * \date Apr 30, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <list>

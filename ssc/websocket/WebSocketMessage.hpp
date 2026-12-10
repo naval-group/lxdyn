@@ -1,10 +1,3 @@
-/*
- * WebSocketMessage.hpp
- *
- * \date May 4, 2015
- * \author cec
- */
-
 #pragma once
 
 #include <memory>

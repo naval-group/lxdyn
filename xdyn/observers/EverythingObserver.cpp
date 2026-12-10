@@ -1,10 +1,3 @@
-/*
- * EverythingObserver.cpp
- *
- *  Created on: Jul 9, 2019
- *      Author: cady
- */
-
 #include "xdyn/observers/EverythingObserver.hpp"
 
 #include "xdyn/core/Sim.hpp"

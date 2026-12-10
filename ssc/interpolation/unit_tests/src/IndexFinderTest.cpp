@@ -1,10 +1,3 @@
-/*
- * IndexFinderTest.cpp
- *
- * \date 10 sept. 2013, 10:15:24
- * \author cec
- */
-
 #include "ssc/interpolation/unit_tests/inc/IndexFinderTest.hpp"
 
 #include "ssc/interpolation/IndexFinder.hpp"

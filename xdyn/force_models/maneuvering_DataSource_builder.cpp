@@ -1,10 +1,3 @@
-/*
- * maneuvering_DataSource_builder.cpp
- *
- *  Created on: Jan 27, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/maneuvering_DataSource_builder.hpp"
 
 namespace maneuvering {

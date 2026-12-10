@@ -1,10 +1,3 @@
-/*
- * GRPCForceModel.hpp
- *
- *  Created on: Jun 17, 2019
- *      Author: cady
- */
-
 #pragma once
 
 #include "xdyn/core/EnvironmentAndFrames.hpp"

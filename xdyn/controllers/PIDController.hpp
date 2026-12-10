@@ -1,10 +1,3 @@
-/*
- * PIDController.hpp
- *
- *  Created on: Fev, 12 2021
- *      Author: lincker
- */
-
 #pragma once
 
 #include <string>

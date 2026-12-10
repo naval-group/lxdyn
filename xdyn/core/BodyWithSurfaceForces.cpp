@@ -1,9 +1,3 @@
-/*
- * BodyWithSurfaceForces.cpp
- *
- *  Created on: Jan 9, 2015
- *      Author: cady
- */
 #include "xdyn/core/BodyWithSurfaceForces.hpp"
 
 #include "ssc/exception_handling.hpp"

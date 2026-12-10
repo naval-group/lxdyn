@@ -1,10 +1,3 @@
-/*
- * SimpleStationKeepingControllerTest.cpp
- *
- *  Created on: Jan 29, 2015
- *      Author: cady
- */
-
 #include "xdyn/force_models/unit_tests/SimpleStationKeepingControllerTest.hpp"
 
 #include <cmath>

@@ -1,9 +1,3 @@
-/*
- * SimTest.cpp
- *
- *  Created on: Jun 16, 2014
- *      Author: cady
- */
 #include "xdyn/simulator_api/unit_tests/SimTest.hpp"
 
 #include <cmath>
