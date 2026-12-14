@@ -11,12 +11,12 @@ pub const Stubs = struct {
 
 pub fn addStubs(b: *std.Build) Stubs {
     // A host protoc even when cross-compiling: the generated C++ is arch-independent.
-    const host = deps.resolveHost(b);
+    const host = deps.fromClosures(b, "host-tools");
     const bin = b.pathJoin(&.{ host orelse "", "install", "bin" });
     const protoc = b.pathJoin(&.{ bin, "protoc" });
     const gen = b.addSystemCommand(&.{protoc});
     if (host == null) {
-        deps.fail(b, &gen.step, "no host tools: enter `nix develop`, or pass -Ddeps-host=<path>");
+        deps.fail(b, &gen.step, "no host tools: enter `nix develop`, or set $XDYN_CLOSURES");
     } else std.Io.Dir.cwd().access(b.graph.io, protoc, .{}) catch
         deps.fail(b, &gen.step, b.fmt("no protoc under '{s}'", .{bin}));
 
