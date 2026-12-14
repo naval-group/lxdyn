@@ -56,7 +56,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 
 ## The dependency closure
 
-C++ dependencies are prebuilt per target triple and published as release assets that `tools/deps/assets.sha256` names. The devShell sets `$XDYN_CLOSURES` to a folder holding one closure per triple and `host-tools/` (protoc, grpc_cpp_plugin); `-Ddeps=` and `-Ddeps-host=` override it. `zig build` never builds a closure: `.#built` and `.#built-cross` do, from the recipes in `tools/deps/`.
+C++ dependencies are prebuilt per target triple and published as release assets that `tools/deps/assets.sha256` names. The devShell sets `$XDYN_CLOSURES` to a folder holding one closure per triple and `host-tools/` (protoc, grpc_cpp_plugin), and the pinned trees in `$XDYN_EIGEN`, `$XDYN_BOOST`, `$XDYN_YAML_CPP` and `$XDYN_GOOGLETEST`; the flake's derivations set the same variables. `zig build` never builds a closure: `.#built` and `.#built-cross` do, from the recipes in `tools/deps/`.
 
 ```sh
 nix develop               # the native closure, published

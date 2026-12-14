@@ -4,16 +4,13 @@ const root = @import("../build.zig");
 
 pub fn add(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) void {
     const b = ctx.b;
-    const step = b.step("python", "Build the pybind11 extension module (needs -Dpython and -Dpybind11)");
-    const pybind11 = b.option([]const u8, "pybind11", "pybind11's include directory (default: $XDYN_PYBIND11, set by the devShell)") orelse
-        b.graph.environ_map.get("XDYN_PYBIND11") orelse {
-        step.dependOn(&b.addFail("no pybind11 headers: pass -Dpybind11=<include dir> or set $XDYN_PYBIND11 (`nix develop` does).").step);
+    const step = b.step("python", "Build the pybind11 extension module for $XDYN_PYTHON");
+    const pybind11 = b.graph.environ_map.get("XDYN_PYBIND11") orelse {
+        step.dependOn(&b.addFail("no pybind11 headers: set $XDYN_PYBIND11 (`nix develop` does).").step);
         return;
     };
     const env = resolvePython(b) orelse {
-        step.dependOn(&b.addFail(
-            "no usable interpreter: pass -Dpython=<python> or set $XDYN_PYTHON (`nix develop` does).",
-        ).step);
+        step.dependOn(&b.addFail("no usable interpreter: set $XDYN_PYTHON (`nix develop` does).").step);
         return;
     };
 
@@ -44,8 +41,7 @@ const PythonEnv = struct {
 };
 
 fn resolvePython(b: *std.Build) ?PythonEnv {
-    const exe = b.option([]const u8, "python", "Interpreter to build the extension module for (default: $XDYN_PYTHON, set by the devShell)") orelse
-        b.graph.environ_map.get("XDYN_PYTHON") orelse return null;
+    const exe = b.graph.environ_map.get("XDYN_PYTHON") orelse return null;
 
     const probe =
         \\import sysconfig

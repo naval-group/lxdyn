@@ -1,4 +1,5 @@
-// Options: -Dtarget -Ddeps -Ddeps-host -Deigen -Dboost -Dyaml-cpp -Dgoogletest -Ddebug -Dcommit (`zig build --help` lists all).
+// Options: -Dtarget -Ddebug -Dtests -Dcommit (`zig build --help` lists all). The trees it builds against
+// come from $XDYN_CLOSURES, $XDYN_EIGEN, $XDYN_BOOST, $XDYN_YAML_CPP and $XDYN_GOOGLETEST, which `nix develop` sets.
 // Each component's build lives beside its sources; this file resolves what they share.
 const std = @import("std");
 const builtin = @import("builtin");
@@ -27,8 +28,8 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
         .deps_root = deps.resolveRoot(b, target, codegen.step),
-        .eigen_include = pinnedDir(b, "eigen", "XDYN_EIGEN", "Eigen 3 include directory", codegen.step),
-        .boost_root = pinnedDir(b, "boost", "XDYN_BOOST", "Boost release tree, whose boost/ holds the headers", codegen.step),
+        .eigen_include = pinnedDir(b, "XDYN_EIGEN", "Eigen 3 include directory", codegen.step),
+        .boost_root = pinnedDir(b, "XDYN_BOOST", "Boost release tree, whose boost/ holds the headers", codegen.step),
         .yaml_cpp = addYamlCpp(b, target, optimize, codegen.step),
         .googletest = addGoogletest(b, target, optimize, codegen.step),
         .debug = b.option(bool, "debug", "Build xdyn -O0 -g for gdb (deps stay optimized)") orelse false,
@@ -155,10 +156,9 @@ fn addCodegen(b: *std.Build) Codegen {
 }
 
 // A tree the flake pins, headers or sources: one copy serves every target, and a bump needs no closure.
-fn pinnedDir(b: *std.Build, name: []const u8, env: []const u8, what: []const u8, codegen: *std.Build.Step) []const u8 {
-    return b.option([]const u8, name, b.fmt("{s} (default: ${s}, set by `nix develop`)", .{ what, env })) orelse
-        b.graph.environ_map.get(env) orelse {
-        deps.fail(b, codegen, b.fmt("no {s}: enter `nix develop`, or pass -D{s}=<dir>", .{ name, name }));
+fn pinnedDir(b: *std.Build, env: []const u8, what: []const u8, codegen: *std.Build.Step) []const u8 {
+    return b.graph.environ_map.get(env) orelse {
+        deps.fail(b, codegen, b.fmt("no ${s}, the {s}: enter `nix develop`", .{ env, what }));
         return "";
     };
 }
@@ -176,7 +176,7 @@ fn upstreamModule(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std
 
 // Its contrib/ is left out: xdyn uses none of it.
 fn addYamlCpp(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, codegen: *std.Build.Step) Upstream {
-    const dir = pinnedDir(b, "yaml-cpp", "XDYN_YAML_CPP", "yaml-cpp source tree", codegen);
+    const dir = pinnedDir(b, "XDYN_YAML_CPP", "yaml-cpp source tree", codegen);
     const include = b.pathJoin(&.{ dir, "include" });
     const src = b.pathJoin(&.{ dir, "src" });
     const m = upstreamModule(b, target, optimize);
@@ -189,7 +189,7 @@ fn addYamlCpp(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.bui
 
 // gtest and gmock, each from its one amalgamated source.
 fn addGoogletest(b: *std.Build, target: std.Build.ResolvedTarget, optimize: std.builtin.OptimizeMode, codegen: *std.Build.Step) Upstream {
-    const dir = pinnedDir(b, "googletest", "XDYN_GOOGLETEST", "googletest source tree", codegen);
+    const dir = pinnedDir(b, "XDYN_GOOGLETEST", "googletest source tree", codegen);
     const includes = b.allocator.dupe([]const u8, &.{
         b.pathJoin(&.{ dir, "googletest/include" }),
         b.pathJoin(&.{ dir, "googlemock/include" }),

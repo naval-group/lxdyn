@@ -7,7 +7,7 @@ FLAVOR=${1:-x86_64-linux-gnu}
 
 # The only step that needs the host tools: gRPC generates C++ from its own .proto files during
 # its build and has to *run* protoc to do it. common.sh puts them on PATH; the check belongs here
-# rather than there, because fetch-sources.sh and build-host-tools.sh both source common.sh
+# rather than there, because copy-sources.sh and build-host-tools.sh both source common.sh
 # before these exist -- the second one in order to produce them.
 [ -x "$NATIVE_BIN/protoc" ] || {
   echo "$FLAVOR needs the host tools first: no protoc under $NATIVE_BIN" >&2

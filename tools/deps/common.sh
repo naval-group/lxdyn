@@ -109,7 +109,7 @@ if [ -n "$CMAKE_SYSTEM" ]; then
   # glibc build host; the host tools are static and per-machine, so it no longer does either.
   NATIVE_BIN=${XDYN_DEPS_HOST:-$REPO/host-tools}/install/bin
   # Prepended, never asserted here. Two callers source this file before the tools exist --
-  # fetch-sources.sh, which does not need them, and build-host-tools.sh, which exists to create
+  # copy-sources.sh, which does not need them, and build-host-tools.sh, which exists to create
   # them -- so an assertion at this point fails the bootstrap on its way to bootstrapping.
   # build-grpc.sh is the only step that needs them, and checks there.
   PATH=$NATIVE_BIN:$PATH
