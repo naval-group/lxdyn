@@ -40,7 +40,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 | `proto/`, `xdyn_grpc/` | the gRPC API, and the Python package for writing models against it, with its `examples/` and the scenarios that run them against xdyn |
 | `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` | the pybind11 module and the FMU |
 | `integration_tests/` | xdyn as a black box: the CLI's pytest script, the JSON cosimulation and the deploy image |
-| `tools/deps/` | closure build scripts and `assets.sha256` |
+| `deps/` | closure build scripts and `assets.sha256` |
 
 `build.zig` globs its sources, so a new `.cpp` under `xdyn/<module>/` or `xdyn/<module>/unit_tests/` needs no registration. Each component has its own `build.zig` next to its sources. Each Python folder, `xdyn_wrapper_python/`, `xdyn_wrapper_fmi/` and `xdyn_grpc/`, is a uv project of its own with a `dev` group; a standalone script declares its dependencies in a PEP 723 header and runs with `uv run --script`. `zig build gen` writes the gRPC stubs and SSC's umbrella headers into the zig cache, so never commit generated files.
 
@@ -56,7 +56,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 
 ## The dependency closure
 
-C++ dependencies are prebuilt per target triple and published as release assets that `tools/deps/assets.sha256` names. The devShell sets `$XDYN_CLOSURES` to a folder holding one closure per triple and `host-tools/` (protoc, grpc_cpp_plugin), and the pinned trees in `$XDYN_EIGEN`, `$XDYN_BOOST`, `$XDYN_YAML_CPP` and `$XDYN_GOOGLETEST`; the flake's derivations set the same variables. `zig build` never builds a closure: `.#built` and `.#built-cross` do, from the recipes in `tools/deps/`.
+C++ dependencies are prebuilt per target triple and published as release assets that `deps/assets.sha256` names. The devShell sets `$XDYN_CLOSURES` to a folder holding one closure per triple and `host-tools/` (protoc, grpc_cpp_plugin), and the pinned trees in `$XDYN_EIGEN`, `$XDYN_BOOST`, `$XDYN_YAML_CPP` and `$XDYN_GOOGLETEST`; the flake's derivations set the same variables. `zig build` never builds a closure: `.#built` and `.#built-cross` do, from the recipes in `deps/`.
 
 ```sh
 nix develop               # the native closure, published

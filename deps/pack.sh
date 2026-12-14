@@ -2,8 +2,8 @@
 # Pack a built closure into the release asset the flake fetches, and print the line to
 # paste into assets.sha256.
 #
-#   tools/deps/pack.sh x86_64-linux-gnu  ->  build/scratch/deps-assets/lxdyn-deps-x86_64-linux-gnu.tar.zst
-#   tools/deps/pack.sh host-tools        ->  build/scratch/deps-assets/lxdyn-deps-host-tools-x86_64-linux.tar.zst
+#   deps/pack.sh x86_64-linux-gnu  ->  build/scratch/deps-assets/lxdyn-deps-x86_64-linux-gnu.tar.zst
+#   deps/pack.sh host-tools        ->  build/scratch/deps-assets/lxdyn-deps-host-tools-x86_64-linux.tar.zst
 #
 # What goes in is what a consumer reads, and nothing else. A closure is what gets linked:
 #
@@ -27,7 +27,7 @@ if [ -n "${XDYN_CLOSURES:-}" ]; then
     XDYN_DEPS=${XDYN_DEPS:-$XDYN_CLOSURES/$FLAVOR}
 elif [ "$FLAVOR" = host-tools ]; then
     _here=$(cd "$(dirname "$0")" && pwd)
-    XDYN_DEPS=${XDYN_DEPS:-${XDYN_DEPS_HOST:-$(cd "$_here/../.." && pwd)/host-tools}}
+    XDYN_DEPS=${XDYN_DEPS:-${XDYN_DEPS_HOST:-$(cd "$_here/.." && pwd)/host-tools}}
 fi
 . "$(dirname "$0")/common.sh"
 
@@ -140,5 +140,5 @@ fi
 tar -C "$STAGE" -cf - . | zstd ${XDYN_PACK_ZSTD:--19} -T0 -q -f -o "$ASSET"
 
 echo "$FLAVOR: $(du -h "$ASSET" | cut -f1) -> $ASSET"
-echo "paste into tools/deps/assets.sha256:"
+echo "paste into deps/assets.sha256:"
 ( cd "$OUT" && sha256sum "$NAME" )

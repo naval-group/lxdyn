@@ -62,7 +62,7 @@ zig build test       # the unit tests
 
 - One toolchain: [Zig](https://ziglang.org/)'s `zig cc`, clang with libc++, compiles xdyn and every C++ dependency, and `build.zig` replaces CMake.
 - Four targets from one Linux machine: `x86_64-linux-gnu` (glibc 2.28 and newer), `x86_64-linux-musl`, `aarch64-linux-musl` and `x86_64-windows-gnu`.
-- The dependencies are built here: gRPC and HDF5 are rebuilt against libc++ from recipes in [`tools/deps/`](tools/deps/) and published prebuilt as release assets; `build.zig` compiles yaml-cpp and GoogleTest, and reads Boost's headers, from trees the flake pins.
+- The dependencies are built here: gRPC and HDF5 are rebuilt against libc++ from recipes in [`deps/`](deps/) and published prebuilt as release assets; `build.zig` compiles yaml-cpp and GoogleTest, and reads Boost's headers, from trees the flake pins.
 - SSC and the gRPC interfaces are part of the project: they were separate repositories upstream, and live in [`ssc/`](ssc/), [`proto/`](proto/) and [`xdyn_grpc/`](xdyn_grpc/).
 
 ## The repository
@@ -80,7 +80,8 @@ zig build test       # the unit tests
 | [`test_data/`](test_data/) | every input the tests read, and the tutorials |
 | [`integration_tests/`](integration_tests/) | xdyn as a black box: the CLI, the JSON cosimulation and the deploy image |
 | [`validation/`](validation/) | a test ship and model-test data to compare xdyn against: turning circles, roll and pitch decay |
-| [`tools/`](tools/) | the dependency recipes, the lint and format scripts |
+| [`deps/`](deps/) | the recipes that build the gRPC and HDF5 closures, and the hashes of the published ones |
+| [`tools/`](tools/) | the lint, format, tidy and gdb scripts |
 
 ## Contributing
 

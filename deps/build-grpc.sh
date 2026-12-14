@@ -11,7 +11,7 @@ FLAVOR=${1:-x86_64-linux-gnu}
 # before these exist -- the second one in order to produce them.
 [ -x "$NATIVE_BIN/protoc" ] || {
   echo "$FLAVOR needs the host tools first: no protoc under $NATIVE_BIN" >&2
-  echo "run 'tools/deps/build-host-tools.sh'" >&2
+  echo "run 'deps/build-host-tools.sh'" >&2
   exit 1
 }
 
