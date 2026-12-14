@@ -368,8 +368,8 @@
           grep -q documentation/licenses/THIRD-PARTY-LICENSES.md ship.list
           touch $out
         '';
-        lint = pkgs.runCommandLocal "xdyn-lint" { src = xdynTestSource; nativeBuildInputs = [ pkgs.zig clangPinned ]; } ''
-          cp -r $src/. . && sh tools/lint.sh && touch $out
+        lint = pkgs.runCommandLocal "xdyn-lint" { src = xdynTestSource; nativeBuildInputs = [ pkgs.zig clangPinned pkgs.python3 ]; } ''
+          cp -r $src/. . && python3 tools/lint.py && touch $out
         '';
       };
 

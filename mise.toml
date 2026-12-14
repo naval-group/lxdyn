@@ -267,4 +267,4 @@ run = ["sh tools/format.sh -i", "zig fmt build.zig build.zig.zon xdyn ssc proto 
 
 [tasks.lint]
 description = "Check for tabs and clang-format in the C and C++, and zig fmt the Zig"
-run = "sh tools/lint.sh"
+run = "uv run --quiet --script tools/lint.py"
