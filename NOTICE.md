@@ -53,3 +53,4 @@ Eclipse Public License 2.0, in [`LICENSE.md`](LICENSE.md).
 
 - `ssc/` is SIREHNA's SSC library, under the EPL-2.0; its notices are `ssc/Copyright.txt`, `ssc/copyright_notice.txt` and `ssc/contributors`, and its origin is in `ssc/PROVENANCE.md`.
 - Each tree under `external/` keeps its own license file.
+- `THIRD-PARTY-LICENSES.md`, beside this file in the binaries, the `lxdyn` wheels, the FMU and the image, holds the licenses of the libraries compiled into them.
