@@ -1,0 +1,3 @@
+#!/bin/sh
+: "${ZIG_TARGET:?not set -- drive these wrappers through deps/}"
+exec zig c++ -target "$ZIG_TARGET" "$@" $DEPS_NOWARN

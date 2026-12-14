@@ -14,7 +14,7 @@
 # is the reason a system protoc cannot be used here.
 set -e
 _here=$(cd "$(dirname "$0")" && pwd)
-XDYN_DEPS_HOST=${XDYN_DEPS_HOST:-$(cd "$_here/../.." && pwd)/host-tools}
+XDYN_DEPS_HOST=${XDYN_DEPS_HOST:-$(cd "$_here/.." && pwd)/host-tools}
 export XDYN_DEPS_HOST
 
 # Idempotent, like copy-sources.sh's copies: build-all.sh lists this step for the standalone

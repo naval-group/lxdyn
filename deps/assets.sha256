@@ -3,7 +3,8 @@
 #
 # To publish a new set:
 #   1. nix develop .#built-cross, and test against the closures it builds from this commit
-#   2. tools/deps/pack.sh <triple> in that shell, for each triple and for host-tools
+#   2. mise run deps:pack <triple>, for each triple and for host-tools, in nix develop .#deps
+#      with XDYN_CLOSURES set to .#built-cross's: pack.sh needs that shell's cmake
 #   3. bump the tag, paste the lines below
 #   4. gh release create <tag> build/scratch/deps-assets/lxdyn-deps-*.tar.zst
 #
