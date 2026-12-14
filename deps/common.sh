@@ -1,6 +1,6 @@
 # Sourced by the recipes; does nothing on its own. The caller sets FLAVOR first.
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$HERE/../.." && pwd)
+REPO=$(cd "$HERE/.." && pwd)
 
 FLAVOR=${FLAVOR:-x86_64-linux-gnu}
 
@@ -86,7 +86,7 @@ mkdir -p "$SRC" "$BUILD" "$DEPS/install/lib" "$DEPS/install/include"
 # depends on belongs here, or the assertion fails five steps in.
 for tool in cmake ninja zig llvm-nm; do
   command -v "$tool" > /dev/null 2>&1 || {
-    echo "tools/deps needs '$tool', which this shell does not provide." >&2
+    echo "the closure recipes need '$tool', which this shell does not provide." >&2
     echo "Building a closure needs:  nix develop .#deps" >&2
     exit 1
   }

@@ -144,7 +144,7 @@ jobs:
         run: "! git ls-files --eol | grep -E '^i/(crlf|mixed)'"
       - uses: cachix/install-nix-action@v31
 
-      # `nix develop` brings the closures, hash-verified against tools/deps/assets.sha256.
+      # `nix develop` brings the closures, hash-verified against deps/assets.sha256.
       # A step of its own so a compile failure is attributable.
       - name: Build
         run: nix develop --command mise run zig:build

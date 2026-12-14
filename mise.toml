@@ -6,7 +6,7 @@ UV_LOCKED = "1"
 
 [tasks."deps:pack"]
 description = "Pack a built closure, or the host tools, into a release asset: mise run deps:pack x86_64-linux-gnu | host-tools"
-run = "sh tools/deps/pack.sh"
+run = "sh deps/pack.sh"
 
 # -fqemu/-fwine, or the host's binfmt_misc would run the suites without either.
 [tasks."cross:aarch64-linux-musl"]
@@ -263,7 +263,7 @@ run = "rm -rf build xdyn_wrapper_python/.venv xdyn_wrapper_fmi/.venv xdyn_grpc/.
 
 [tasks.format]
 description = "Reformat the first-party C and C++ with the pinned clang-format, and the Zig with zig fmt"
-run = ["sh tools/format.sh -i", "zig fmt build.zig build.zig.zon xdyn ssc proto external tools xdyn_wrapper_python xdyn_wrapper_fmi"]
+run = ["sh tools/format.sh -i", "zig fmt build.zig build.zig.zon xdyn ssc proto deps external tools xdyn_wrapper_python xdyn_wrapper_fmi"]
 
 [tasks.lint]
 description = "Check for tabs and clang-format in the C and C++, and zig fmt the Zig"

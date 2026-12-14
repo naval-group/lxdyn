@@ -1,7 +1,7 @@
 // The gRPC stubs: proto/*.proto through a host protoc, compiled into whichever module serves them.
 const std = @import("std");
 const root = @import("../build.zig");
-const deps = @import("../tools/deps/build.zig");
+const deps = @import("../deps/build.zig");
 
 pub const Stubs = struct {
     step: *std.Build.Step,
