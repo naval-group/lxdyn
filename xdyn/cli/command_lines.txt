@@ -310,7 +310,7 @@ xdyn serve-me tutorial_01_falling_ball.yml --grpc -p 9002
     server.grpc=true
     server.debug=false
 
-# CONTRIBUTING.md
+# .github/CONTRIBUTING.md
 xdyn tutorial_01_falling_ball.yml --dt 0.1 --tend 10 -o out.csv
     yaml_filenames=tutorial_01_falling_ball.yml
     solver=rk4
