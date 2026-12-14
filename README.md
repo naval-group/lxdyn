@@ -56,7 +56,7 @@ mise run zig:build   # xdyn in build/x86_64-linux-gnu/bin
 zig build test       # the unit tests
 ```
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) has the other tests, cross-compiling and debugging.
+[`CONTRIBUTING.md`](.github/CONTRIBUTING.md) has the other tests, cross-compiling and debugging.
 
 ## What lxdyn changes from xdyn
 
@@ -84,7 +84,7 @@ zig build test       # the unit tests
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change and how to build and test lxdyn. See also [GOVERNANCE.md](GOVERNANCE.md), the [code of conduct](CODE_OF_CONDUCT.md) and the [contributors](https://github.com/naval-group/lxdyn/graphs/contributors).
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) explains how to propose a change and how to build and test lxdyn. See also [GOVERNANCE.md](GOVERNANCE.md), the [code of conduct](.github/CODE_OF_CONDUCT.md) and the [contributors](https://github.com/naval-group/lxdyn/graphs/contributors).
 
 lxdyn follows [CalVer](https://calver.org/), `YY.MM.MICRO`: `26.8` is the August 2026 release. See the [tags](https://github.com/naval-group/lxdyn/tags).
 
