@@ -26,6 +26,9 @@
         aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; runner = "ubuntu-24.04-arm"; };
         x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; runner = "windows-latest"; };
       };
+      # The targets a closure is published for: the release targets, and gnu for the native build,
+      # the wheels and the Linux FMU.
+      triples = [ "x86_64-linux-gnu" "x86_64-linux-musl" "aarch64-linux-musl" "x86_64-windows-gnu" ];
 
       # A flake sees no git tags, so the version comes from build.zig.zon.
       version = builtins.head (builtins.match
@@ -61,9 +64,7 @@
           '';
         };
 
-      fetched = pkgs.lib.genAttrs
-        [ "x86_64-linux-gnu" "x86_64-linux-musl" "aarch64-linux-musl" "x86_64-windows-gnu" ]
-        (triple: fetchAsset triple "lxdyn-deps-${triple}.tar.zst")
+      fetched = pkgs.lib.genAttrs triples (triple: fetchAsset triple "lxdyn-deps-${triple}.tar.zst")
         // { host-tools = fetchAsset "host-tools" "lxdyn-deps-host-tools-x86_64-linux.tar.zst"; };
 
       # eigen_5 clears a -Werror=uninitialized.
@@ -80,14 +81,17 @@
         "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}"
       ];
 
-      # Deny-list, so a docs or CI edit doesn't rebuild xdyn.
+      # Deny-list, so a docs, CI or Nix edit doesn't rebuild xdyn: the build reads the flake's trees
+      # through the environment, never its files.
       xdynTestSource = pkgs.lib.cleanSourceWith {
         name = "xdyn-test-source";
         src = self;
         filter = path: _type:
           let rel = pkgs.lib.removePrefix "${self}/" path; in
           !(pkgs.lib.hasPrefix ".github" rel)
-          && !(pkgs.lib.hasSuffix ".md" rel);
+          && !(pkgs.lib.hasSuffix ".md" rel)
+          && !(pkgs.lib.hasSuffix ".nix" rel)
+          && rel != "flake.lock";
       };
       # What ships is built from a tree without the tests, so it cannot come to depend on them.
       xdynSource = pkgs.lib.cleanSourceWith {
@@ -99,9 +103,29 @@
           && baseNameOf path != "unit_tests";
       };
 
-      prepareXdyn = ''
-        export HOME=$TMPDIR/home ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
-        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
+      # Every derivation that runs zig. A sandbox has no writable HOME or zig cache, and fixup's
+      # binutils strip silently skips foreign-target files.
+      zigBuild = { name, src, tools ? [ ], build, install ? "", meta ? { } }: pkgs.stdenvNoCC.mkDerivation {
+        inherit name src meta;
+        nativeBuildInputs = [ pkgs.zig ] ++ tools;
+        dontFixup = true;
+        buildPhase = ''
+          export HOME=$TMPDIR/home ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
+          mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
+          ${build}
+        '';
+        installPhase = install;
+        dontInstall = install == "";
+      };
+
+      # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
+      zipDir = zip: dir: ''
+        ${pkgs.python3}/bin/python3 -c '
+        import pathlib, sys, zipfile
+        with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
+            for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
+                z.write(f)
+        ' ${zip} ${dir}
       '';
 
       # The wheels, the image and the binaries leave Nix, so every store path in them goes, including
@@ -110,21 +134,13 @@
 
       # Static binaries: no loader or closure at runtime, so the musl ones run on any Linux and FROM scratch.
       # The binaries lose every symbol; the libraries keep theirs, which linking against them needs.
-      mkXdynStatic = triple: let windows = pkgs.lib.hasInfix "-windows-" triple; libs = if windows then "$out/lib/*.lib" else "$out/lib/*.a"; in pkgs.stdenvNoCC.mkDerivation {
-        pname = "xdyn-static-${triple}";
-        inherit version;
+      mkXdynStatic = triple: let windows = pkgs.lib.hasInfix "-windows-" triple; libs = if windows then "$out/lib/*.lib" else "$out/lib/*.a"; in zigBuild {
+        name = "xdyn-static-${triple}-${version}";
         src = xdynSource;
-        nativeBuildInputs = [ pkgs.zig pkgs.llvm ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${prepareXdyn}
-          zig build -Dtarget=${triple} -Dtests=false ${zigFlags triple} --prefix $out
-          runHook postBuild
-        '';
-        installPhase = "runHook preInstall; runHook postInstall";
+        tools = [ pkgs.llvm ];
+        build = "zig build -Dtarget=${triple} -Dtests=false ${zigFlags triple} --prefix $out";
         # The PDB is the Windows debug file, which nothing ships.
-        postInstall = pkgs.lib.optionalString windows ''
+        install = pkgs.lib.optionalString windows ''
           rm $out/bin/*.pdb
         '' + ''
           llvm-strip --strip-all $out/bin/*
@@ -135,33 +151,10 @@
             ! llvm-readelf -l -d $b | grep -qE 'INTERP|NEEDED' || { echo "$b is dynamically linked" >&2; exit 1; }
           done
         '';
+        meta.description = "the xdyn binary and libxdyn, static ${triple}";
       };
-      xdynStatic = mkXdynStatic "x86_64-linux-musl";
-
-      # Selections from one build, so xdyn compiles once for both.
-      pickXdyn = { pname, binaries, libraries ? false, description }:
-        pkgs.runCommandLocal "${pname}-${version}" {
-          inherit version;
-          passthru = { inherit release revision; };
-          meta.description = description;
-        } ''
-          mkdir -p $out/bin
-          ${pkgs.lib.concatMapStrings (b: "cp ${xdynStatic}/bin/${b} $out/bin/\n") binaries}
-          ${pkgs.lib.optionalString libraries "cp -r ${xdynStatic}/lib $out/"}
-        '';
-      # For consumers such as LOTUSim: the binary, and libxdyn beside it.
-      xdyn = pickXdyn {
-        pname = "xdyn";
-        binaries = [ "xdyn" ];
-        libraries = true;
-        description = "the xdyn binary and libxdyn, libc++, static x86_64-linux-musl";
-      };
-      # The deploy image's: the binary alone.
-      xdyn-deploy = pickXdyn {
-        pname = "xdyn-deploy";
-        binaries = [ "xdyn" ];
-        description = "the binary the deploy image ships, static x86_64-linux-musl";
-      };
+      # For consumers such as LOTUSim, and the image: the binary, and libxdyn beside it.
+      xdyn = mkXdynStatic "x86_64-linux-musl";
 
       # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
       binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
@@ -175,15 +168,7 @@
           cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
           cp ${./LICENSE.md} ${name}/LICENSE.md
           cp ${./NOTICE.md} ${name}/NOTICE.md
-        '' + (if windows then ''
-          # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
-          ${pkgs.python3}/bin/python3 -c '
-          import pathlib, sys, zipfile
-          with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
-              for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
-                  z.write(f)
-          ' $out/${name}.zip ${name}
-        '' else ''
+        '' + (if windows then zipDir "$out/${name}.zip" name else ''
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -c ${name} | gzip -9n > $out/${name}.tar.gz
         ''));
       binaryArchives = pkgs.lib.mapAttrs (triple: _: mkBinaryArchive triple) releaseTargets;
@@ -196,7 +181,7 @@
         includeStorePaths = false;
         extraCommands = ''
           mkdir -p usr/bin usr/share/doc/lxdyn data
-          cp ${xdyn-deploy}/bin/* usr/bin/
+          cp ${xdyn}/bin/* usr/bin/
           cp ${./LICENSE.md} usr/share/doc/lxdyn/LICENSE.md
           cp ${./NOTICE.md} usr/share/doc/lxdyn/NOTICE.md
         '';
@@ -218,23 +203,14 @@
 
       # An importer dlopens the FMU library, so it is a shared object for the importer's libc:
       # glibc on Linux, where xdyn's binaries are static musl.
-      mkFmu = { pname, triple, platform, target ? triple }: pkgs.stdenvNoCC.mkDerivation {
-        inherit pname;
-        inherit version;
+      mkFmu = { pname, triple, platform, target ? triple }: zigBuild {
+        name = "${pname}-${version}";
         src = xdynSource;
-        nativeBuildInputs = [ pkgs.zig pkgs.removeReferencesTo ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${prepareXdyn}
-          zig build fmu -Dtarget=${target} -Dtests=false ${zigFlags triple} --prefix $TMPDIR/prefix
-          runHook postBuild
-        '';
-        installPhase = ''
-          runHook preInstall
+        tools = [ pkgs.removeReferencesTo ];
+        build = "zig build fmu -Dtarget=${target} -Dtests=false ${zigFlags triple} --prefix $TMPDIR/prefix";
+        install = ''
           install -Dm755 -t $out/lib $TMPDIR/prefix/fmu/*
           remove-references-to -t ${fetched.${triple}} $out/lib/*
-          runHook postInstall
         '';
         meta.description = "xdyn as an FMI 2.0 library, ${platform}";
       };
@@ -266,37 +242,23 @@
         cp ${xdyn-fmu}/lib/xdyn_fmu.so $dir/linux64/
         cp ${xdyn-fmu-win64}/lib/xdyn_fmu.dll $dir/win64/
         cp ${xdyn-fmu}/share/xdyn-fmu/{make_fmu.py,LICENSE.md,NOTICE.md} $dir/
-        # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
-        ${pkgs.python3}/bin/python3 -c '
-        import pathlib, sys, zipfile
-        with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
-            for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
-                z.write(f)
-        ' $out/$dir.zip $dir
+        ${zipDir "$out/$dir.zip" "$dir"}
       '';
 
       # One wheel per CPython upstream still supports. libxdyn compiles once; only the bindings
       # rebuild per interpreter, against its Python.h.
       wheelPythons = [ pkgs.python311 pkgs.python312 pkgs.python313 pkgs.python314 pkgs.python315 ];
-      lxdyn-wheels = pkgs.stdenvNoCC.mkDerivation {
-        pname = "lxdyn-wheels";
-        version = release;
+      lxdyn-wheels = zigBuild {
+        name = "lxdyn-wheels-${release}";
         src = xdynSource;
         # python3 by path only: its setup hook would point every interpreter at its own sysconfig.
-        nativeBuildInputs = [ pkgs.zig pkgs.llvm ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${prepareXdyn}
-          ${pkgs.lib.concatMapStrings (py: ''
-            zig build python -Dtarget=x86_64-linux-gnu.2.28 -Dtests=false ${zigFlags "x86_64-linux-gnu"} \
-              -Dpython=${py.interpreter} -Dpybind11=${pkgs.python3Packages.pybind11}/include \
-              --prefix $TMPDIR/prefix
-          '') wheelPythons}
-          runHook postBuild
-        '';
-        installPhase = ''
-          runHook preInstall
+        tools = [ pkgs.llvm ];
+        build = pkgs.lib.concatMapStrings (py: ''
+          zig build python -Dtarget=x86_64-linux-gnu.2.28 -Dtests=false ${zigFlags "x86_64-linux-gnu"} \
+            -Dpython=${py.interpreter} -Dpybind11=${pkgs.python3Packages.pybind11}/include \
+            --prefix $TMPDIR/prefix
+        '') wheelPythons;
+        install = ''
           # Under its own name: a store path's basename carries the hash.
           cp ${./LICENSE.md} LICENSE.md
           cp ${./NOTICE.md} NOTICE.md
@@ -313,7 +275,6 @@
               --readme ${./xdyn_wrapper_python/README.md} --license LICENSE.md --license NOTICE.md
           done
           [ "$(ls $out/*.whl | wc -l)" = ${toString (builtins.length wheelPythons)} ]
-          runHook postInstall
         '';
         meta.description = "the lxdyn Python wheels, one per CPython, manylinux_2_28 x86_64";
       };
@@ -332,21 +293,12 @@
         '';
 
       # Hermetic unit suites from a cold cache: what CI trusts, too slow for the edit-test loop.
-      mkUnitCheck = { name ? "xdyn-unit-${triple}", triple, tools ? [ ], test }:
-        pkgs.stdenvNoCC.mkDerivation {
-          inherit name;
-          src = xdynTestSource;
-          nativeBuildInputs = [ pkgs.zig ] ++ tools;
-          dontFixup = true;
-          buildPhase = ''
-            runHook preBuild
-            ${prepareXdyn}
-            export WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all
-            ${test}
-            runHook postBuild
-          '';
-          installPhase = "touch $out";
-        };
+      mkUnitCheck = { name ? "xdyn-unit-${triple}", triple, tools ? [ ], test }: zigBuild {
+        inherit name tools;
+        src = xdynTestSource;
+        build = test;
+        install = "touch $out";
+      };
 
       checks = {
         # The suite wants /lib64/ld-linux-x86-64.so.2, which the sandbox lacks: run it via nixpkgs' loader.
@@ -411,24 +363,18 @@
           "unit-${triple}" = mkUnitCheck {
             inherit triple;
             inherit (t) tools;
-            test = "zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
+            test = "WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
           };
         }) releaseTargets;
 
       # A target's unit suites, built here for its CI runner, which points XDYN_TEST_DATA_DIR at a
       # checkout's test_data/.
-      mkTestRunners = triple: pkgs.stdenvNoCC.mkDerivation {
+      mkTestRunners = triple: zigBuild {
         name = "xdyn-test-runners-${triple}";
         src = xdynTestSource;
-        nativeBuildInputs = [ pkgs.zig pkgs.llvm ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${prepareXdyn}
-          zig build install -Dtarget=${triple} ${zigFlags triple} --prefix $TMPDIR/prefix
-          runHook postBuild
-        '';
-        installPhase = ''
+        tools = [ pkgs.llvm ];
+        build = "zig build install -Dtarget=${triple} ${zigFlags triple} --prefix $TMPDIR/prefix";
+        install = ''
           mkdir -p $out/bin
           cp $TMPDIR/prefix/bin/run_* $out/bin/
           # The PDB is the Windows debug file, which the runner has no use for.
@@ -447,12 +393,9 @@
           ./tools/deps/assets.sha256 ./tools/deps/pack.sh
         ]);
       };
-      sandboxPrelude = ''
-        export HOME=$TMPDIR/home
-        export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
-        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
-
-        # Copied writable, since the recipes build inside $SRC.
+      closureTools = [ pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
+      # Copied writable, since the recipes build inside $SRC.
+      copySources = ''
         export XDYN_DEPS_SRC=$TMPDIR/src
         mkdir -p $XDYN_DEPS_SRC
         cp -r ${inputs.src-hdf5}       $XDYN_DEPS_SRC/hdf5
@@ -462,63 +405,36 @@
 
       # Static protoc and grpc_cpp_plugin: a closure's own are dynamic, which a sandbox can't run.
       # Built here to build the closures, to be packed, and for `.#built`; xdyn builds with the fetched asset.
-      hostTools = pkgs.stdenvNoCC.mkDerivation {
-        pname = "lxdyn-deps-host-tools";
-        version = "1.86.0";
+      hostTools = zigBuild {
+        name = "lxdyn-deps-host-tools";
         src = depsRecipes;
-        nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${sandboxPrelude}
+        tools = closureTools;
+        build = ''
+          ${copySources}
           export XDYN_DEPS=$out XDYN_DEPS_HOST=$out
           sh ./fetch-sources.sh
           sh ./build-host-tools.sh
-          runHook postBuild
         '';
-        installPhase = "runHook preInstall; runHook postInstall";
         meta.description = "protoc and grpc_cpp_plugin for the build machine, static";
       };
 
-      mkClosure = { triple, host ? null, steps ? null }:
-        pkgs.stdenvNoCC.mkDerivation {
-          pname = "libcxx-deps-${triple}";
-          version = "1.86.0-2.3.0";   # grpc-hdf5
-          src = depsRecipes;
-          nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
-          # Fixup's binutils strip silently skips foreign-target archives.
-          dontFixup = true;
-          buildPhase = ''
-            runHook preBuild
-            ${sandboxPrelude}
-            export XDYN_DEPS=$out
-            ${if host == null then "" else "export XDYN_DEPS_HOST=${host}"}
-            ${if steps == null then "" else "export XDYN_DEPS_STEPS='${steps}'"}
-            sh ./build-all.sh ${triple}
-            runHook postBuild
-          '';
-          installPhase = "runHook preInstall; runHook postInstall";
-          meta.description = "xdyn C++ dependency closure, libc++, ${triple}";
-        };
-
-      closures = {
-        host-tools = hostTools;
-
-        # Sandbox smoke test: gRPC (the hours) is left out.
-        probe = mkClosure {
-          triple = "x86_64-linux-gnu";
-          host = hostTools;
-          steps = "fetch-sources build-hdf5";
-        };
-
-        libcxx-deps-x86_64-linux-gnu = mkClosure { triple = "x86_64-linux-gnu"; host = hostTools; };
-        libcxx-deps-x86_64-linux-musl = mkClosure { triple = "x86_64-linux-musl"; host = hostTools; };
-        libcxx-deps-aarch64-linux-musl = mkClosure { triple = "aarch64-linux-musl"; host = hostTools; };
-        libcxx-deps-x86_64-windows-gnu = mkClosure { triple = "x86_64-windows-gnu"; host = hostTools; };
+      mkClosure = triple: zigBuild {
+        name = "libcxx-deps-${triple}";
+        src = depsRecipes;
+        tools = closureTools;
+        build = ''
+          ${copySources}
+          export XDYN_DEPS=$out XDYN_DEPS_HOST=${hostTools}
+          sh ./build-all.sh ${triple}
+        '';
+        meta.description = "xdyn C++ dependency closure, libc++, ${triple}";
       };
 
+      closures = { host-tools = hostTools; }
+        // pkgs.lib.listToAttrs (map (triple: pkgs.lib.nameValuePair "libcxx-deps-${triple}" (mkClosure triple)) triples);
+
     in {
-      packages.${system} = closures // { inherit xdyn xdyn-deploy xdyn-image xdyn-fmu xdyn-fmu-win64 xdyn-fmu-zip lxdyn-wheels; }
+      packages.${system} = closures // { inherit xdyn xdyn-image xdyn-fmu xdyn-fmu-win64 xdyn-fmu-zip lxdyn-wheels; }
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "lxdyn-binary-${triple}" drv) binaryArchives
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "deps-${triple}" drv) fetched
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "test-runners-${triple}" drv) testRunners
@@ -587,15 +503,14 @@
         });
 
         native = [ "x86_64-linux-gnu" ];
-        crossTriples = [ "x86_64-linux-gnu" "x86_64-linux-musl" "aarch64-linux-musl" "x86_64-windows-gnu" ];
         published = triples: withClosures { host = fetched.host-tools; closure = t: fetched.${t}; inherit triples; };
         # From this commit's recipes and pins, to prepare a closure set before it is published.
         fromRecipes = triples: withClosures { host = hostTools; closure = t: closures."libcxx-deps-${t}"; inherit triples; };
       in {
         default = published native toolsShell;
-        cross = published crossTriples (withRunners toolsShell);
+        cross = published triples (withRunners toolsShell);
         built = fromRecipes native toolsShell;
-        built-cross = fromRecipes crossTriples (withRunners toolsShell);
+        built-cross = fromRecipes triples (withRunners toolsShell);
 
         # cmake, ninja and nasm exist only to build a closure on the host, so no closure is set.
         # gRPC turns BoringSSL's assembly off under Ninja when it finds no nasm, on every target,
