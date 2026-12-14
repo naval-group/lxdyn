@@ -67,7 +67,7 @@ bodies: # All bodies have NED as parent frame
     external forces:
       - model: grpc
         name: filtered force model
-        url: force-model:9002
+        url: localhost:9002
 output:
    - format: csv
      filename: filtered_states.csv

@@ -70,6 +70,6 @@ bodies: # All bodies have NED as parent frame
     external forces:
       - name: parametric oscillator
         model: grpc
-        url: force-model:9002
+        url: localhost:9002
         k: 60
         c: 1

@@ -144,4 +144,4 @@ controllers:
         Kp: 1.
         Ki: 0.1
         Kd: 0.3
-    url: python-controller:9002
+    url: localhost:9002
