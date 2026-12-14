@@ -19,83 +19,25 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
 
-      # Closures wrap tools/deps/ rather than reimplement it. stdenvNoCC keeps every compiler but
-      # zig out; src is the recipes alone, so neither an xdyn edit nor a new asset hash invalidates them.
-      depsRecipes = pkgs.lib.fileset.toSource {
-        root = ./tools/deps;
-        fileset = pkgs.lib.fileset.difference ./tools/deps (pkgs.lib.fileset.unions [
-          ./tools/deps/assets.sha256 ./tools/deps/pack.sh
-        ]);
-      };
-      sandboxPrelude = ''
-        export HOME=$TMPDIR/home
-        export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
-        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
-
-        # Copied writable, since the recipes build inside $SRC.
-        export XDYN_DEPS_SRC=$TMPDIR/src
-        mkdir -p $XDYN_DEPS_SRC
-        cp -r ${inputs.src-hdf5}       $XDYN_DEPS_SRC/hdf5
-        cp -r ${inputs.src-grpc}       $XDYN_DEPS_SRC/grpc
-        chmod -R u+w $XDYN_DEPS_SRC
-      '';
-
-      # Static protoc and grpc_cpp_plugin: a closure's own are dynamic, which a sandbox can't run.
-      # Built here to build the closures, to be packed, and for `.#built`; xdyn builds with the fetched asset.
-      hostTools = pkgs.stdenvNoCC.mkDerivation {
-        pname = "lxdyn-deps-host-tools";
-        version = "1.86.0";
-        src = depsRecipes;
-        nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
-        dontFixup = true;
-        buildPhase = ''
-          runHook preBuild
-          ${sandboxPrelude}
-          export XDYN_DEPS=$out XDYN_DEPS_HOST=$out
-          sh ./fetch-sources.sh
-          sh ./build-host-tools.sh
-          runHook postBuild
-        '';
-        installPhase = "runHook preInstall; runHook postInstall";
-        meta.description = "protoc and grpc_cpp_plugin for the build machine, static";
+      # The targets a release ships xdyn for, what runs their binaries on this machine, and the CI
+      # runner that tests them where they ship.
+      releaseTargets = {
+        x86_64-linux-musl = { runner = "ubuntu-latest"; };
+        aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; runner = "ubuntu-24.04-arm"; };
+        x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; runner = "windows-latest"; };
       };
 
-      mkClosure = { triple, host ? null, steps ? null }:
-        pkgs.stdenvNoCC.mkDerivation {
-          pname = "libcxx-deps-${triple}";
-          version = "1.86.0-2.3.0";   # grpc-hdf5
-          src = depsRecipes;
-          nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
-          # Fixup's binutils strip silently skips foreign-target archives.
-          dontFixup = true;
-          buildPhase = ''
-            runHook preBuild
-            ${sandboxPrelude}
-            export XDYN_DEPS=$out
-            ${if host == null then "" else "export XDYN_DEPS_HOST=${host}"}
-            ${if steps == null then "" else "export XDYN_DEPS_STEPS='${steps}'"}
-            sh ./build-all.sh ${triple}
-            runHook postBuild
-          '';
-          installPhase = "runHook preInstall; runHook postInstall";
-          meta.description = "xdyn C++ dependency closure, libc++, ${triple}";
-        };
+      # A flake sees no git tags, so the version comes from build.zig.zon.
+      version = builtins.head (builtins.match
+        ".*\\.version = \"([^\"]+)\".*" (builtins.readFile ./build.zig.zon));
+      # CalVer is YY.M[.P]: build.zig.zon's 26.11.0 is the release 26.11.
+      release = let m = builtins.match "([0-9]+\\.[0-9]+)\\.0" version;
+        in if m == null then version else builtins.head m;
+      revision = self.rev or self.dirtyRev or "unknown";
 
-      closures = {
-        host-tools = hostTools;
-
-        # Sandbox smoke test: gRPC (the hours) is left out.
-        probe = mkClosure {
-          triple = "x86_64-linux-gnu";
-          host = hostTools;
-          steps = "fetch-sources build-hdf5";
-        };
-
-        libcxx-deps-x86_64-linux-gnu = mkClosure { triple = "x86_64-linux-gnu"; host = hostTools; };
-        libcxx-deps-x86_64-linux-musl = mkClosure { triple = "x86_64-linux-musl"; host = hostTools; };
-        libcxx-deps-aarch64-linux-musl = mkClosure { triple = "aarch64-linux-musl"; host = hostTools; };
-        libcxx-deps-x86_64-windows-gnu = mkClosure { triple = "x86_64-windows-gnu"; host = hostTools; };
-      };
+      # lastModifiedDate is YYYYMMDDHHMMSS; dockerTools defaults to the epoch.
+      commitDate = let d = self.lastModifiedDate; s = start: builtins.substring start; in
+        "${s 0 4 d}-${s 4 2 d}-${s 6 2 d}T${s 8 2 d}:${s 10 2 d}:${s 12 2 d}Z";
 
       # The published closures, by the tag and hashes in assets.sha256.
       assetLines = pkgs.lib.splitString "\n" (builtins.readFile ./tools/deps/assets.sha256);
@@ -124,6 +66,20 @@
         (triple: fetchAsset triple "lxdyn-deps-${triple}.tar.zst")
         // { host-tools = fetchAsset "host-tools" "lxdyn-deps-host-tools-x86_64-linux.tar.zst"; };
 
+      # eigen_5 clears a -Werror=uninitialized.
+      eigenInclude = "${pkgs.eigen_5}/include/eigen3";
+
+      # What the devShell sets as variables, which a derivation does not see.
+      zigFlags = triple: pkgs.lib.concatStringsSep " " [
+        "-Ddeps=${fetched.${triple}}"
+        "-Ddeps-host=${fetched.host-tools}"
+        "-Deigen=${eigenInclude}"
+        "-Dboost=${inputs.src-boost}"
+        "-Dyaml-cpp=${inputs.src-yaml-cpp}"
+        "-Dgoogletest=${inputs.src-googletest}"
+        "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}"
+      ];
+
       # Deny-list, so a docs or CI edit doesn't rebuild xdyn.
       xdynTestSource = pkgs.lib.cleanSourceWith {
         name = "xdyn-test-source";
@@ -147,28 +103,6 @@
         export HOME=$TMPDIR/home ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
         mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
       '';
-
-      # A flake sees no git tags, so the version comes from build.zig.zon.
-      version = builtins.head (builtins.match
-        ".*\\.version = \"([^\"]+)\".*" (builtins.readFile ./build.zig.zon));
-      # CalVer is YY.M[.P]: build.zig.zon's 26.11.0 is the release 26.11.
-      release = let m = builtins.match "([0-9]+\\.[0-9]+)\\.0" version;
-        in if m == null then version else builtins.head m;
-      revision = self.rev or self.dirtyRev or "unknown";
-
-      # eigen_5 clears a -Werror=uninitialized.
-      eigenInclude = "${pkgs.eigen_5}/include/eigen3";
-
-      # What the devShell sets as variables, which a derivation does not see.
-      zigFlags = triple: pkgs.lib.concatStringsSep " " [
-        "-Ddeps=${fetched.${triple}}"
-        "-Ddeps-host=${fetched.host-tools}"
-        "-Deigen=${eigenInclude}"
-        "-Dboost=${inputs.src-boost}"
-        "-Dyaml-cpp=${inputs.src-yaml-cpp}"
-        "-Dgoogletest=${inputs.src-googletest}"
-        "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}"
-      ];
 
       # The wheels, the image and the binaries leave Nix, so every store path in them goes, including
       # the closure's build prefix HDF5 bakes in.
@@ -204,51 +138,6 @@
       };
       xdynStatic = mkXdynStatic "x86_64-linux-musl";
 
-      # The targets a release ships xdyn for, what runs their binaries on this machine, and the CI
-      # runner that tests them where they ship.
-      releaseTargets = {
-        x86_64-linux-musl = { runner = "ubuntu-latest"; };
-        aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; runner = "ubuntu-24.04-arm"; };
-        x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; runner = "windows-latest"; };
-      };
-      # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
-      binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
-      # What a release attaches per target, for users without Nix or a container: xdyn, its license and notices.
-      mkBinaryArchive = triple:
-        let
-          name = binaryName triple;
-          windows = pkgs.lib.hasInfix "-windows-" triple;
-        in pkgs.runCommandLocal name { } (''
-          mkdir -p $out ${name}
-          cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
-          cp ${./LICENSE.md} ${name}/LICENSE.md
-          cp ${./NOTICE.md} ${name}/NOTICE.md
-        '' + (if windows then ''
-          # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
-          ${pkgs.python3}/bin/python3 -c '
-          import pathlib, sys, zipfile
-          with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
-              for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
-                  z.write(f)
-          ' $out/${name}.zip ${name}
-        '' else ''
-          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -c ${name} | gzip -9n > $out/${name}.tar.gz
-        ''));
-      binaryArchives = pkgs.lib.mapAttrs (triple: _: mkBinaryArchive triple) releaseTargets;
-
-      # zig's own clang: one major off, clang-tidy fails on zig's headers and clang-format output drifts.
-      zigClang = pkgs.lib.findFirst (p: (p.pname or "") == "clang") (throw "zig has no clang input") pkgs.zig.buildInputs;
-      clangTools = pkgs."llvmPackages_${pkgs.lib.versions.major zigClang.version}".clang-tools;
-      # Unwrapped: the wrappers put nixpkgs' glibc and libstdc++ headers on CPLUS_INCLUDE_PATH.
-      clangPinned = assert clangTools.version == zigClang.version;
-        pkgs.runCommandLocal "clang-pinned-${clangTools.version}" { } ''
-          mkdir -p $out/bin
-          for tool in clang-tidy clang-apply-replacements clangd clang-format; do
-            ln -s ${clangTools}/bin/$tool-unwrapped $out/bin/$tool
-          done
-          ln -s ${clangTools}/bin/run-clang-tidy $out/bin/run-clang-tidy
-        '';
-
       # Selections from one build, so xdyn compiles once for both.
       pickXdyn = { pname, binaries, libraries ? false, description }:
         pkgs.runCommandLocal "${pname}-${version}" {
@@ -274,9 +163,31 @@
         description = "the binary the deploy image ships, static x86_64-linux-musl";
       };
 
-      # lastModifiedDate is YYYYMMDDHHMMSS; dockerTools defaults to the epoch.
-      commitDate = let d = self.lastModifiedDate; s = start: builtins.substring start; in
-        "${s 0 4 d}-${s 4 2 d}-${s 6 2 d}T${s 8 2 d}:${s 10 2 d}:${s 12 2 d}Z";
+      # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
+      binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
+      # What a release attaches per target, for users without Nix or a container: xdyn, its license and notices.
+      mkBinaryArchive = triple:
+        let
+          name = binaryName triple;
+          windows = pkgs.lib.hasInfix "-windows-" triple;
+        in pkgs.runCommandLocal name { } (''
+          mkdir -p $out ${name}
+          cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
+          cp ${./LICENSE.md} ${name}/LICENSE.md
+          cp ${./NOTICE.md} ${name}/NOTICE.md
+        '' + (if windows then ''
+          # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
+          ${pkgs.python3}/bin/python3 -c '
+          import pathlib, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
+              for f in sorted(pathlib.Path(sys.argv[2]).rglob("*")):
+                  z.write(f)
+          ' $out/${name}.zip ${name}
+        '' else ''
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -c ${name} | gzip -9n > $out/${name}.tar.gz
+        ''));
+      binaryArchives = pkgs.lib.mapAttrs (triple: _: mkBinaryArchive triple) releaseTargets;
+
       # Copied rather than linked from the store, so the image has no /nix and the binaries stay in /usr/bin.
       xdyn-image = pkgs.dockerTools.buildLayeredImage {
         name = "localhost/lxdyn";
@@ -407,20 +318,17 @@
         meta.description = "the lxdyn Python wheels, one per CPython, manylinux_2_28 x86_64";
       };
 
-      # A release archive as a user gets it: unpacked, asked its version, and run on a tutorial.
-      # Its output is the archive, so what gets uploaded is what ran.
-      mkBinaryCheck = triple: { tools ? [ ], run ? "", ... }:
-        pkgs.runCommandLocal "xdyn-binary-${triple}" { nativeBuildInputs = tools; } ''
-          export HOME=$TMPDIR WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all
-          for a in ${binaryArchives.${triple}}/*; do
-            case $a in *.zip) unzip -q $a ;; *) tar -xzf $a ;; esac
+      # zig's own clang: one major off, clang-tidy fails on zig's headers and clang-format output drifts.
+      zigClang = pkgs.lib.findFirst (p: (p.pname or "") == "clang") (throw "zig has no clang input") pkgs.zig.buildInputs;
+      clangTools = pkgs."llvmPackages_${pkgs.lib.versions.major zigClang.version}".clang-tools;
+      # Unwrapped: the wrappers put nixpkgs' glibc and libstdc++ headers on CPLUS_INCLUDE_PATH.
+      clangPinned = assert clangTools.version == zigClang.version;
+        pkgs.runCommandLocal "clang-pinned-${clangTools.version}" { } ''
+          mkdir -p $out/bin
+          for tool in clang-tidy clang-apply-replacements clangd clang-format; do
+            ln -s ${clangTools}/bin/$tool-unwrapped $out/bin/$tool
           done
-          cd ${binaryName triple}
-          ${run} ./xdyn* --version | grep -q "^xdyn ${release} "
-          cp ${./test_data/tutorials/tutorial_01_falling_ball.yml} ball.yml
-          ${run} ./xdyn* ball.yml --dt 0.1 --tend 1 -o out.csv
-          [ "$(wc -l < out.csv)" -gt 1 ]
-          mkdir $out && cp ${binaryArchives.${triple}}/* $out/
+          ln -s ${clangTools}/bin/run-clang-tidy $out/bin/run-clang-tidy
         '';
 
       # Hermetic unit suites from a cold cache: what CI trusts, too slow for the edit-test loop.
@@ -478,6 +386,35 @@
         '';
       };
 
+      # A release archive as a user gets it: unpacked, asked its version, and run on a tutorial.
+      # Its output is the archive, so what gets uploaded is what ran.
+      mkBinaryCheck = triple: { tools ? [ ], run ? "", ... }:
+        pkgs.runCommandLocal "xdyn-binary-${triple}" { nativeBuildInputs = tools; } ''
+          export HOME=$TMPDIR WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all
+          for a in ${binaryArchives.${triple}}/*; do
+            case $a in *.zip) unzip -q $a ;; *) tar -xzf $a ;; esac
+          done
+          cd ${binaryName triple}
+          ${run} ./xdyn* --version | grep -q "^xdyn ${release} "
+          cp ${./test_data/tutorials/tutorial_01_falling_ball.yml} ball.yml
+          ${run} ./xdyn* ball.yml --dt 0.1 --tend 1 -o out.csv
+          [ "$(wc -l < out.csv)" -gt 1 ]
+          mkdir $out && cp ${binaryArchives.${triple}}/* $out/
+        '';
+
+      # Every release target on this machine: its archive run as a user would, and the unit suites of those
+      # that need an emulator. Local only: CI tests each target on its own runner.
+      crossChecks =
+        pkgs.lib.mapAttrs' (triple: t: pkgs.lib.nameValuePair "binary-${triple}" (mkBinaryCheck triple t)) releaseTargets
+        // pkgs.lib.concatMapAttrs (triple: t: pkgs.lib.optionalAttrs (t ? emulator) {
+          # -fqemu/-fwine, or the host's binfmt_misc would run the suite without either.
+          "unit-${triple}" = mkUnitCheck {
+            inherit triple;
+            inherit (t) tools;
+            test = "zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
+          };
+        }) releaseTargets;
+
       # A target's unit suites, built here for its CI runner, which points XDYN_TEST_DATA_DIR at a
       # checkout's test_data/.
       mkTestRunners = triple: pkgs.stdenvNoCC.mkDerivation {
@@ -502,18 +439,84 @@
       };
       testRunners = pkgs.lib.mapAttrs (triple: _: mkTestRunners triple) releaseTargets;
 
-      # Every release target on this machine: its archive run as a user would, and the unit suites of those
-      # that need an emulator. Local only: CI tests each target on its own runner.
-      crossChecks =
-        pkgs.lib.mapAttrs' (triple: t: pkgs.lib.nameValuePair "binary-${triple}" (mkBinaryCheck triple t)) releaseTargets
-        // pkgs.lib.concatMapAttrs (triple: t: pkgs.lib.optionalAttrs (t ? emulator) {
-          # -fqemu/-fwine, or the host's binfmt_misc would run the suite without either.
-          "unit-${triple}" = mkUnitCheck {
-            inherit triple;
-            inherit (t) tools;
-            test = "zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
-          };
-        }) releaseTargets;
+      # Closures wrap tools/deps/ rather than reimplement it. stdenvNoCC keeps every compiler but
+      # zig out; src is the recipes alone, so neither an xdyn edit nor a new asset hash invalidates them.
+      depsRecipes = pkgs.lib.fileset.toSource {
+        root = ./tools/deps;
+        fileset = pkgs.lib.fileset.difference ./tools/deps (pkgs.lib.fileset.unions [
+          ./tools/deps/assets.sha256 ./tools/deps/pack.sh
+        ]);
+      };
+      sandboxPrelude = ''
+        export HOME=$TMPDIR/home
+        export ZIG_GLOBAL_CACHE_DIR=$TMPDIR/zig XDG_CACHE_HOME=$TMPDIR/cache
+        mkdir -p $HOME $ZIG_GLOBAL_CACHE_DIR $XDG_CACHE_HOME
+
+        # Copied writable, since the recipes build inside $SRC.
+        export XDYN_DEPS_SRC=$TMPDIR/src
+        mkdir -p $XDYN_DEPS_SRC
+        cp -r ${inputs.src-hdf5}       $XDYN_DEPS_SRC/hdf5
+        cp -r ${inputs.src-grpc}       $XDYN_DEPS_SRC/grpc
+        chmod -R u+w $XDYN_DEPS_SRC
+      '';
+
+      # Static protoc and grpc_cpp_plugin: a closure's own are dynamic, which a sandbox can't run.
+      # Built here to build the closures, to be packed, and for `.#built`; xdyn builds with the fetched asset.
+      hostTools = pkgs.stdenvNoCC.mkDerivation {
+        pname = "lxdyn-deps-host-tools";
+        version = "1.86.0";
+        src = depsRecipes;
+        nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
+        dontFixup = true;
+        buildPhase = ''
+          runHook preBuild
+          ${sandboxPrelude}
+          export XDYN_DEPS=$out XDYN_DEPS_HOST=$out
+          sh ./fetch-sources.sh
+          sh ./build-host-tools.sh
+          runHook postBuild
+        '';
+        installPhase = "runHook preInstall; runHook postInstall";
+        meta.description = "protoc and grpc_cpp_plugin for the build machine, static";
+      };
+
+      mkClosure = { triple, host ? null, steps ? null }:
+        pkgs.stdenvNoCC.mkDerivation {
+          pname = "libcxx-deps-${triple}";
+          version = "1.86.0-2.3.0";   # grpc-hdf5
+          src = depsRecipes;
+          nativeBuildInputs = [ pkgs.zig pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
+          # Fixup's binutils strip silently skips foreign-target archives.
+          dontFixup = true;
+          buildPhase = ''
+            runHook preBuild
+            ${sandboxPrelude}
+            export XDYN_DEPS=$out
+            ${if host == null then "" else "export XDYN_DEPS_HOST=${host}"}
+            ${if steps == null then "" else "export XDYN_DEPS_STEPS='${steps}'"}
+            sh ./build-all.sh ${triple}
+            runHook postBuild
+          '';
+          installPhase = "runHook preInstall; runHook postInstall";
+          meta.description = "xdyn C++ dependency closure, libc++, ${triple}";
+        };
+
+      closures = {
+        host-tools = hostTools;
+
+        # Sandbox smoke test: gRPC (the hours) is left out.
+        probe = mkClosure {
+          triple = "x86_64-linux-gnu";
+          host = hostTools;
+          steps = "fetch-sources build-hdf5";
+        };
+
+        libcxx-deps-x86_64-linux-gnu = mkClosure { triple = "x86_64-linux-gnu"; host = hostTools; };
+        libcxx-deps-x86_64-linux-musl = mkClosure { triple = "x86_64-linux-musl"; host = hostTools; };
+        libcxx-deps-aarch64-linux-musl = mkClosure { triple = "aarch64-linux-musl"; host = hostTools; };
+        libcxx-deps-x86_64-windows-gnu = mkClosure { triple = "x86_64-windows-gnu"; host = hostTools; };
+      };
+
     in {
       packages.${system} = closures // { inherit xdyn xdyn-deploy xdyn-image xdyn-fmu xdyn-fmu-win64 xdyn-fmu-zip lxdyn-wheels; }
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "lxdyn-binary-${triple}" drv) binaryArchives
