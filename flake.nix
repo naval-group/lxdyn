@@ -112,6 +112,53 @@
       # the closure's build prefix HDF5 bakes in.
       scrubStore = files: "sed -i -E 's|${builtins.storeDir}/[0-9a-z]{32}|${builtins.storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g' ${files}";
 
+      # The licenses of every library compiled into a release artifact, one file shipped in each.
+      thirdPartyLicenses = let
+        lock = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes;
+        pinned = input: let o = lock.${input}.original; in
+          if o.type == "github" then "https://github.com/${o.owner}/${o.repo}/tree/${o.ref}"
+          else if o ? ref then "${o.url}/tree/${pkgs.lib.removePrefix "refs/tags/" o.ref}"
+          else o.url;
+        fromNixpkgs = p: "${p.meta.homepage}, ${p.version}";
+        grpc = inputs.src-grpc;
+        inGrpc = dir: "`${dir}` in ${pinned "src-grpc"}";
+        zigLibc = "${pkgs.zig}/lib/zig/libc";
+        libraries = [
+          { name = "gRPC"; license = "Apache-2.0"; source = pinned "src-grpc"; files = [ "${grpc}/LICENSE" "${grpc}/NOTICE.txt" ]; }
+          { name = "address_sorting"; license = "Apache-2.0"; source = inGrpc "third_party/address_sorting"; files = [ "${grpc}/third_party/address_sorting/LICENSE" ]; }
+          { name = "Abseil"; license = "Apache-2.0"; source = inGrpc "third_party/abseil-cpp"; files = [ "${grpc}/third_party/abseil-cpp/LICENSE" ]; }
+          { name = "BoringSSL"; license = "Apache-2.0"; source = inGrpc "third_party/boringssl-with-bazel"; files = [ "${grpc}/third_party/boringssl-with-bazel/LICENSE" ]; }
+          { name = "Protocol Buffers, with upb"; license = "BSD-3-Clause"; source = inGrpc "third_party/protobuf"; files = [ "${grpc}/third_party/protobuf/LICENSE" ]; }
+          { name = "utf8_range"; license = "MIT"; source = inGrpc "third_party/utf8_range"; files = [ "${grpc}/third_party/utf8_range/LICENSE" ]; }
+          { name = "RE2"; license = "BSD-3-Clause"; source = inGrpc "third_party/re2"; files = [ "${grpc}/third_party/re2/LICENSE" ]; }
+          { name = "c-ares"; license = "MIT"; source = inGrpc "third_party/cares/cares"; files = [ "${grpc}/third_party/cares/cares/LICENSE.md" ]; }
+          { name = "xxHash"; license = "BSD-2-Clause"; source = inGrpc "third_party/xxhash"; files = [ "${grpc}/third_party/xxhash/LICENSE" ]; }
+          { name = "zlib"; license = "Zlib"; source = inGrpc "third_party/zlib"; files = [ "${grpc}/third_party/zlib/LICENSE" ]; }
+          { name = "HDF5"; license = "BSD-3-Clause"; source = pinned "src-hdf5"; files = [ "${inputs.src-hdf5}/LICENSE" ]; }
+          { name = "Boost"; license = "BSL-1.0"; source = pinned "src-boost"; files = [ "${inputs.src-boost}/LICENSE_1_0.txt" ]; }
+          { name = "yaml-cpp"; license = "MIT"; source = pinned "src-yaml-cpp"; files = [ "${inputs.src-yaml-cpp}/LICENSE" ]; }
+          { name = "Eigen"; license = "MPL-2.0"; source = fromNixpkgs pkgs.eigen_5; files = [ "${pkgs.eigen_5.src}/COPYING.MPL2" ]; }
+          { name = "RapidJSON"; license = "MIT"; source = "https://github.com/Tencent/rapidjson"; files = [ ./external/rapidjson/license.txt ]; }
+          { name = "stb"; license = "MIT OR Unlicense"; source = "https://github.com/nothings/stb"; files = [ ./external/stb/LICENSE ]; }
+          { name = "WebSocket++"; license = "BSD-3-Clause"; source = "https://github.com/LocutusOfBorg/websocketpp"; files = [ ./external/websocketpp/COPYING ]; }
+          { name = "base91x"; license = "Zlib"; source = "https://github.com/r-lyeh/base91x"; files = [ ./external/thirdparty/base91x/LICENSE ]; }
+          { name = "eigen3-hdf5"; license = "MIT"; source = "https://github.com/garrison/eigen3-hdf5"; files = [ ./external/thirdparty/eigen3-hdf5/LICENSE ]; }
+          { name = "FMI 2 headers"; license = "BSD-2-Clause"; only = "the FMU"; source = "https://github.com/modelica/fmi-standard"; files = [ ./external/fmi2/LICENSE.txt ]; }
+          { name = "pybind11"; license = "BSD-3-Clause"; only = "the lxdyn wheels"; source = fromNixpkgs pkgs.python3Packages.pybind11; files = [ "${pkgs.python3Packages.pybind11.src}/LICENSE" ]; }
+          { name = "Zig's compiler_rt"; license = "MIT"; source = fromNixpkgs pkgs.zig; files = [ "${pkgs.zig.src}/LICENSE" ]; }
+          { name = "musl"; license = "MIT"; only = "the Linux binaries and the image"; source = "https://musl.libc.org, through zig ${pkgs.zig.version}"; files = [ "${zigLibc}/musl/COPYRIGHT" ]; }
+          { name = "mingw-w64"; license = "ZPL-2.1"; only = "the Windows binary and FMU"; source = "https://www.mingw-w64.org, through zig ${pkgs.zig.version}"; files = [ "${zigLibc}/mingw/COPYING" ]; }
+        ];
+        section = l: ''
+          { printf '\n## %s\n\n%s, from %s.%s\n' ${pkgs.lib.escapeShellArgs [ l.name l.license l.source (if l ? only then " In ${l.only} only." else "") ]}
+            for f in ${pkgs.lib.concatMapStringsSep " " (f: "${f}") l.files}; do printf '\n```text\n'; sed -e '$a\' $f; printf '```\n'; done
+          } >> $out
+        '';
+      in pkgs.runCommandLocal "THIRD-PARTY-LICENSES.md" { } ''
+        printf '# Third-party licenses\n\nThe libraries compiled into lxdyn'"'"'s release artifacts, and their licenses.\n' > $out
+        ${pkgs.lib.concatMapStrings section libraries}
+      '';
+
       # Static binaries: no loader or closure at runtime, so the musl ones run on any Linux and FROM scratch.
       # The binaries lose every symbol; the libraries keep theirs, which linking against them needs.
       mkXdynStatic = triple: let windows = pkgs.lib.hasInfix "-windows-" triple; libs = if windows then "$out/lib/*.lib" else "$out/lib/*.a"; in zigBuild {
@@ -149,6 +196,7 @@
           cp ${mkXdynStatic triple}/bin/xdyn${pkgs.lib.optionalString windows ".exe"} ${name}/
           cp ${./LICENSE.md} ${name}/LICENSE.md
           cp ${./NOTICE.md} ${name}/NOTICE.md
+          cp ${thirdPartyLicenses} ${name}/THIRD-PARTY-LICENSES.md
         '' + (if windows then zipDir "$out/${name}.zip" name else ''
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -c ${name} | gzip -9n > $out/${name}.tar.gz
         ''));
@@ -165,6 +213,7 @@
           cp ${xdyn}/bin/* usr/bin/
           cp ${./LICENSE.md} usr/share/doc/lxdyn/LICENSE.md
           cp ${./NOTICE.md} usr/share/doc/lxdyn/NOTICE.md
+          cp ${thirdPartyLicenses} usr/share/doc/lxdyn/THIRD-PARTY-LICENSES.md
         '';
         config = {
           Entrypoint = [ "/usr/bin/xdyn" ];
@@ -211,6 +260,7 @@
         install -Dm644 ${./xdyn_wrapper_fmi/make_fmu.py} $out/share/xdyn-fmu/make_fmu.py
         install -Dm644 ${./LICENSE.md} $out/share/xdyn-fmu/LICENSE.md
         install -Dm644 ${./NOTICE.md} $out/share/xdyn-fmu/NOTICE.md
+        install -Dm644 ${thirdPartyLicenses} $out/share/xdyn-fmu/THIRD-PARTY-LICENSES.md
         makeWrapper ${pkgs.python3}/bin/python3 $out/bin/xdyn-make-fmu \
           --add-flags "$out/share/xdyn-fmu/make_fmu.py --library $out/lib/xdyn_fmu.so"
       '';
@@ -223,7 +273,7 @@
         mkdir -p $dir/linux64 $dir/win64 $out
         cp ${xdyn-fmu}/lib/xdyn_fmu.so $dir/linux64/
         cp ${xdyn-fmu-win64}/lib/xdyn_fmu.dll $dir/win64/
-        cp ${xdyn-fmu}/share/xdyn-fmu/{make_fmu.py,LICENSE.md,NOTICE.md} $dir/
+        cp ${xdyn-fmu}/share/xdyn-fmu/{make_fmu.py,LICENSE.md,NOTICE.md,THIRD-PARTY-LICENSES.md} $dir/
         ${zipDir "$out/$dir.zip" "$dir"}
       '';
 
@@ -245,6 +295,7 @@
           # Under its own name: a store path's basename carries the hash.
           cp ${./LICENSE.md} LICENSE.md
           cp ${./NOTICE.md} NOTICE.md
+          cp ${thirdPartyLicenses} THIRD-PARTY-LICENSES.md
           for so in $TMPDIR/prefix/python/*.so; do
             llvm-strip --strip-debug $so
             ${scrubStore "$so"}
@@ -255,7 +306,7 @@
             ! llvm-readelf -d $so | grep -qiE 'rpath|runpath' || { echo "$so carries an RPATH" >&2; exit 1; }
             ${pkgs.python3.interpreter} xdyn_wrapper_python/make_wheel.py $so --version ${release} --out $out \
               --pyproject xdyn_wrapper_python/pyproject.toml \
-              --readme ${./xdyn_wrapper_python/README.md} --license LICENSE.md --license NOTICE.md
+              --readme ${./xdyn_wrapper_python/README.md} --license LICENSE.md --license NOTICE.md --license THIRD-PARTY-LICENSES.md
           done
           [ "$(ls $out/*.whl | wc -l)" = ${toString (builtins.length wheelPythons)} ]
         '';
@@ -314,6 +365,7 @@
           grep -q modelDescription.xml ship.list
           grep -q binaries/linux64/xdyn_fmu.so ship.list
           grep -q documentation/licenses/NOTICE.md ship.list
+          grep -q documentation/licenses/THIRD-PARTY-LICENSES.md ship.list
           touch $out
         '';
         lint = pkgs.runCommandLocal "xdyn-lint" { src = xdynTestSource; nativeBuildInputs = [ pkgs.zig clangPinned ]; } ''

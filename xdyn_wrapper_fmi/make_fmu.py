@@ -10,7 +10,8 @@ its command line. resources/ is the asset root the FMU builds the model against:
 is copied there from --assets-root under the relative path the YAML names it by.
 
 documentation/licenses/ holds lxdyn's LICENSE.md and NOTICE.md, found beside this script or one
-folder up, as in the release zip and in the repository.
+folder up, as in the release zip and in the repository, and THIRD-PARTY-LICENSES.md, which a
+release writes beside the script.
 
 modelDescription.xml comes from the library itself (xdyn_fmu_model_description), so the
 variables are those xdyn finds in the model. --library must therefore run here; --binary adds
@@ -37,7 +38,8 @@ def notices():
         if path is None:
             sys.exit(f"make_fmu: no {name} in {HERE} or its parent")
         found.append(path)
-    return found
+    third_party = HERE / "THIRD-PARTY-LICENSES.md"
+    return [*found, third_party] if third_party.is_file() else found
 
 
 def host_platform():
