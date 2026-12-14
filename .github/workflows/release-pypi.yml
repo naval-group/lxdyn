@@ -20,8 +20,8 @@ jobs:
   wheel:
     runs-on: ubuntu-latest
     # PyPI trusted publishing exchanges this token for an upload credential -- no secret is
-    # stored in the repository. Configure the trusted publisher on pypi.org against this
-    # workflow filename and the "pypi" environment below before the first tag push.
+    # stored in the repository. lxdyn and lxdyn-grpc both register this workflow filename and
+    # the "pypi" environment below as their trusted publisher on pypi.org.
     environment:
       name: pypi
       url: https://pypi.org/project/lxdyn/
@@ -39,6 +39,9 @@ jobs:
       # One wheel per CPython, each installed and tested in a clean venv before any is published.
       - name: Build and check the wheels
         run: nix develop --command mise run wrapper:wheels
+      # After wrapper:wheels, which empties build/dist; published by the same step.
+      - name: Build and check the lxdyn-grpc wheel
+        run: nix develop --command mise run grpc:wheel
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

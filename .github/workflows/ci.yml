@@ -92,7 +92,8 @@ jobs:
       - name: Protocol integration tests
         run: nix develop --command mise run grpc:test
 
-  # ruff and ty, then the five wheels built by Nix, each with its 285 binding tests in a clean venv.
+  # ruff and ty, then the five wheels built by Nix, each with its 285 binding tests in a clean venv,
+  # then lxdyn-grpc's at its dependency floors and at their latest.
   python:
     runs-on: ubuntu-latest
     steps:
@@ -103,6 +104,9 @@ jobs:
         run: nix develop --command mise run python:lint
       - name: Wheels, tested on 3.11 to 3.15
         run: nix develop --command mise run wrapper:wheels
+      # After wrapper:wheels, which empties build/dist.
+      - name: lxdyn-grpc wheel, tested at its floors and latest
+        run: nix develop --command mise run grpc:wheel
       - uses: actions/upload-artifact@v7
         with:
           name: lxdyn-wheels
