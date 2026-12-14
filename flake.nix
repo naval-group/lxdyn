@@ -213,12 +213,14 @@
       };
       xdynStatic = mkXdynStatic "x86_64-linux-musl";
 
-      # The targets a release ships xdyn for, and what runs their binaries on this machine.
+      # The targets a release ships xdyn for, what runs their binaries on this machine, and the CI
+      # runner that runs them natively.
       releaseTargets = {
         x86_64-linux-musl = { };
-        aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; };
-        x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; };
+        aarch64-linux-musl = { emulator = "qemu"; run = "qemu-aarch64"; tools = [ pkgs.qemu ]; runner = "ubuntu-24.04-arm"; };
+        x86_64-windows-gnu = { emulator = "wine"; run = "wine"; tools = [ pkgs.wine64 pkgs.unzip ]; runner = "windows-latest"; };
       };
+      nativeTargets = pkgs.lib.filterAttrs (_: t: t ? runner) releaseTargets;
       # There is one build per platform, so its asset name drops the ABI: x86_64-linux, not x86_64-linux-musl.
       binaryName = triple: "lxdyn-${release}-${pkgs.lib.concatStringsSep "-" (pkgs.lib.take 2 (pkgs.lib.splitString "-" triple))}";
       # What a release attaches per target, for users without Nix or a container: xdyn, its license and notices.
@@ -486,6 +488,30 @@
         '';
       };
 
+      # The unit suites of a target this machine cannot run, built here for its own runner, which points
+      # XDYN_TEST_DATA_DIR at a checkout's test_data/.
+      mkTestRunners = triple: pkgs.stdenvNoCC.mkDerivation {
+        name = "xdyn-test-runners-${triple}";
+        src = xdynTestSource;
+        nativeBuildInputs = [ pkgs.zig pkgs.llvm ];
+        dontFixup = true;
+        buildPhase = ''
+          runHook preBuild
+          ${prepareXdyn}
+          zig build install -Dtarget=${triple} ${zigFlags triple} --prefix $TMPDIR/prefix
+          runHook postBuild
+        '';
+        installPhase = ''
+          mkdir -p $out/bin
+          cp $TMPDIR/prefix/bin/run_* $out/bin/
+          # The PDB is the Windows debug file, which the runner has no use for.
+          rm -f $out/bin/*.pdb
+          # The symbols stay for a readable crash; the DWARF goes, 256 MB to 39 MB for run_all_tests.
+          llvm-strip --strip-debug $out/bin/*
+        '';
+      };
+      testRunners = pkgs.lib.mapAttrs (triple: _: mkTestRunners triple) nativeTargets;
+
       # Every release target: its archive run as a user would, and the unit suites of those that need an emulator.
       crossChecks =
         pkgs.lib.mapAttrs' (triple: t: pkgs.lib.nameValuePair "binary-${triple}" (mkBinaryCheck triple t)) releaseTargets
@@ -501,6 +527,7 @@
       packages.${system} = closures // { inherit xdyn xdyn-deploy xdyn-image xdyn-fmu xdyn-fmu-win64 xdyn-fmu-zip lxdyn-wheels; }
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "lxdyn-binary-${triple}" drv) binaryArchives
         // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "deps-${triple}" drv) fetched
+        // pkgs.lib.mapAttrs' (triple: drv: pkgs.lib.nameValuePair "test-runners-${triple}" drv) testRunners
         # `nix build .#cross-checks` builds them all, `.#cross-checks.<name>` one.
         // { cross-checks = pkgs.linkFarmFromDrvs "cross-checks" (builtins.attrValues crossChecks) // crossChecks; };
       # The native target only, so a local run stays one build however many targets a release ships.
@@ -508,7 +535,9 @@
       # The jobs CI runs, one per name.
       legacyPackages.${system}.ci = {
         checks = builtins.attrNames checks;
-        cross-checks = builtins.attrNames crossChecks;
+        # The emulated suites stay local (`mise run cross`): CI runs them on their own OS and CPU.
+        cross-checks = builtins.filter (n: !(pkgs.lib.hasPrefix "unit-" n)) (builtins.attrNames crossChecks);
+        native = pkgs.lib.mapAttrsToList (triple: t: { inherit triple; inherit (t) runner; }) nativeTargets;
         release-targets = builtins.attrNames releaseTargets;
       };
 

@@ -23,6 +23,7 @@ jobs:
     outputs:
       checks: ${{ steps.list.outputs.checks }}
       cross: ${{ steps.list.outputs.cross }}
+      native: ${{ steps.list.outputs.native }}
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
@@ -30,6 +31,7 @@ jobs:
         run: |
           echo "checks=$(nix eval --json .#ci.checks)" >> "$GITHUB_OUTPUT"
           echo "cross=$(nix eval --json .#ci.cross-checks)" >> "$GITHUB_OUTPUT"
+          echo "native=$(nix eval --json .#ci.native)" >> "$GITHUB_OUTPUT"
 
   # One job per check: a runner's ~14 GB fits one unpacked closure plus a zig cache, and the failure names the check.
   checks:
@@ -72,6 +74,73 @@ jobs:
           path: result/*
           if-no-files-found: error
           retention-days: 7
+
+  # The suites of each target this runner cannot run, built here: Nix runs on neither of their runners.
+  native-build:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.list.outputs.native) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v17
+        with:
+          name: naval-group
+      - run: nix build ".#test-runners-${{ matrix.target.triple }}" --print-build-logs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-runners-${{ matrix.target.triple }}
+          path: result/bin/*
+          if-no-files-found: error
+          retention-days: 7
+
+  # Those suites and the release archive, on the OS and CPU they ship for.
+  native-run:
+    needs: [list, native-build, cross-checks]
+    runs-on: ${{ matrix.target.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.list.outputs.native) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      XDYN_TEST_DATA_DIR: ${{ github.workspace }}/test_data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-runners-${{ matrix.target.triple }}
+          path: build/tests
+      - uses: actions/download-artifact@v8
+        with:
+          name: lxdyn-binary-${{ matrix.target.triple }}
+          path: build/archive
+      - name: Unit suites
+        # An artifact loses the executable bit.
+        run: |
+          chmod +x build/tests/*
+          mkdir -p build/scratch && cd build/scratch
+          for suite in run_all_tests run_cli_tests run_ssc_tests; do
+            echo "--- $suite"
+            ../tests/$suite
+          done
+      - name: Release archive, as a user runs it
+        run: |
+          cd build/archive
+          for a in *; do
+            case $a in *.zip) python -m zipfile -e "$a" . ;; *) tar -xzf "$a" ;; esac
+          done
+          cd lxdyn-*/
+          chmod +x xdyn*
+          ./xdyn* --version
+          cp "$GITHUB_WORKSPACE/test_data/tutorials/tutorial_01_falling_ball.yml" ball.yml
+          ./xdyn* ball.yml --dt 0.1 --tend 1 -o out.csv
+          [ "$(wc -l < out.csv)" -gt 1 ]
 
   # Against a build tree mise installs: stateful, so not a check.
   native:

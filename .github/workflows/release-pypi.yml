@@ -47,3 +47,5 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: build/dist
+          # A re-run after a partial upload publishes only the files PyPI lacks.
+          skip-existing: true
