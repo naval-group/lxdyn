@@ -5,7 +5,7 @@ import unittest
 import grpc
 import pytest
 
-from xdyngrpc.cosimulation import CosimulationEuler, CosimulationRequestEuler
+from xdyn_grpc.cosimulation import CosimulationEuler, CosimulationRequestEuler
 
 EPS = 1E-6
 

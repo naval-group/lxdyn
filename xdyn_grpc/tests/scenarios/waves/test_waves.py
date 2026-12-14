@@ -5,14 +5,14 @@ import sys
 
 import pytest
 
-from xdyngrpc.cosimulation import CosimulationEuler
+from xdyn_grpc.cosimulation import CosimulationEuler
 
 XDYN_SERVER_URL = "localhost:9002"
 
 
 @pytest.fixture(autouse=True)
 def servers(serve, xdyn, examples):
-    # airy_server.py rather than `-m xdyngrpc.waves.server.airy`: the packaged model draws its
+    # airy_server.py rather than `-m xdyn_grpc.waves.server.airy`: the packaged model draws its
     # wave phases unseeded, which diverges this scenario about one run in five.
     serve("waves_server", sys.executable, examples / "waves/airy_server.py", port=50051)
     serve("xdyn", *xdyn, "serve-cs", "tutorial_09_gRPC_wave_model.yml", "-g", "--dt", "1", "-p", "9002", port=9002)

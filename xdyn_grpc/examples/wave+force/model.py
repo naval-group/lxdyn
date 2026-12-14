@@ -3,7 +3,7 @@
 import logging
 from typing import Any
 
-from xdyngrpc.forces import force
+from xdyn_grpc.forces import force
 
 SERVICE_NAME = "model.py"
 

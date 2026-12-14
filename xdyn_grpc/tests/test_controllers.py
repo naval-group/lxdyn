@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 import yaml
 
-from xdyngrpc.controllers import controller, pid_controller, state_feedback_controller
+from xdyn_grpc.controllers import controller, pid_controller, state_feedback_controller
 
 
 def get_yaml_pid(dt: float) -> str:

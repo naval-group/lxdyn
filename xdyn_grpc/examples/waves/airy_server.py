@@ -2,14 +2,14 @@
 
 import numpy as np
 
-from xdyngrpc.waves.server import serve
-from xdyngrpc.waves.server.airy import Airy
+from xdyn_grpc.waves.server import serve
+from xdyn_grpc.waves.server.airy import Airy
 
 SEED = 0
 
 
 class SeededAiry(Airy):
-    """xdyngrpc's Airy model, with the ray phases drawn reproducibly.
+    """xdyn_grpc's Airy model, with the ray phases drawn reproducibly.
 
     Airy.set_parameters draws its phases from the global numpy RNG, which nothing seeds.
     About one draw in five puts this scenario's cube into a state xdyn cannot integrate at

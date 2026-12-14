@@ -5,7 +5,7 @@ from typing import Any
 
 import numpy as np
 
-from xdyngrpc.forces import force
+from xdyn_grpc.forces import force
 
 SERVICE_NAME = "grpc-force"
 
