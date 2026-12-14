@@ -5,8 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # The trees build.zig reads, Boost's headers and the yaml-cpp and googletest it compiles, then the
-    # closure sources, kept in sync with tools/deps/fetch-sources.sh. `refs/tags/` is spelled out
-    # because a bare ref resolves as a branch.
+    # closure sources. `refs/tags/` is spelled out because a bare ref resolves as a branch.
     src-boost      = { url = "tarball+https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz"; flake = false; };
     src-yaml-cpp   = { url = "github:jbeder/yaml-cpp/yaml-cpp-0.9.0"; flake = false; };
     src-googletest = { url = "github:google/googletest/v1.18.0";      flake = false; };
@@ -67,19 +66,26 @@
       fetched = pkgs.lib.genAttrs triples (triple: fetchAsset triple "lxdyn-deps-${triple}.tar.zst")
         // { host-tools = fetchAsset "host-tools" "lxdyn-deps-host-tools-x86_64-linux.tar.zst"; };
 
-      # eigen_5 clears a -Werror=uninitialized.
-      eigenInclude = "${pkgs.eigen_5}/include/eigen3";
+      # One closure per target and the host tools, in the layout build.zig and pack.sh read $XDYN_CLOSURES in.
+      closuresFor = { host, closure, triples }:
+        pkgs.linkFarm "xdyn-closures" (pkgs.lib.genAttrs triples closure // { host-tools = host; });
+      publishedClosures = triples: closuresFor { host = fetched.host-tools; closure = t: fetched.${t}; inherit triples; };
 
-      # What the devShell sets as variables, which a derivation does not see.
-      zigFlags = triple: pkgs.lib.concatStringsSep " " [
-        "-Ddeps=${fetched.${triple}}"
-        "-Ddeps-host=${fetched.host-tools}"
-        "-Deigen=${eigenInclude}"
-        "-Dboost=${inputs.src-boost}"
-        "-Dyaml-cpp=${inputs.src-yaml-cpp}"
-        "-Dgoogletest=${inputs.src-googletest}"
-        "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}"
-      ];
+      # The trees build.zig reads, by the variables it reads them from: the devShell sets them, and so
+      # does every derivation that runs it. Each is a path, so a bump of any needs no closure.
+      pinnedTrees = {
+        # eigen_5 clears a -Werror=uninitialized.
+        XDYN_EIGEN = "${pkgs.eigen_5}/include/eigen3";
+        XDYN_BOOST = inputs.src-boost;
+        XDYN_YAML_CPP = inputs.src-yaml-cpp;
+        XDYN_GOOGLETEST = inputs.src-googletest;
+      };
+      # The Python module's, which tidy lints too: pybind11's headers, and the interpreter they build for.
+      pythonTrees = {
+        XDYN_PYBIND11 = "${pkgs.python3Packages.pybind11}/include";
+        XDYN_PYTHON = pkgs.python3.interpreter;
+      };
+      commitFlag = "-Dcommit=${self.shortRev or self.dirtyShortRev or "unknown"}";
 
       # Deny-list, so a docs, CI or Nix edit doesn't rebuild xdyn: the build reads the flake's trees
       # through the environment, never its files.
@@ -105,7 +111,7 @@
 
       # Every derivation that runs zig. A sandbox has no writable HOME or zig cache, and fixup's
       # binutils strip silently skips foreign-target files.
-      zigBuild = { name, src, tools ? [ ], build, install ? "", meta ? { } }: pkgs.stdenvNoCC.mkDerivation {
+      zigBuild = { name, src, triple ? null, env ? { }, tools ? [ ], build, install ? "", meta ? { } }: pkgs.stdenvNoCC.mkDerivation ({
         inherit name src meta;
         nativeBuildInputs = [ pkgs.zig ] ++ tools;
         dontFixup = true;
@@ -116,7 +122,7 @@
         '';
         installPhase = install;
         dontInstall = install == "";
-      };
+      } // pkgs.lib.optionalAttrs (triple != null) (pinnedTrees // { XDYN_CLOSURES = publishedClosures [ triple ]; }) // env);
 
       # Store files are dated 1970, which zip cannot hold: strict_timestamps=False clamps them to 1980.
       zipDir = zip: dir: ''
@@ -136,9 +142,10 @@
       # The binaries lose every symbol; the libraries keep theirs, which linking against them needs.
       mkXdynStatic = triple: let windows = pkgs.lib.hasInfix "-windows-" triple; libs = if windows then "$out/lib/*.lib" else "$out/lib/*.a"; in zigBuild {
         name = "xdyn-static-${triple}-${version}";
+        inherit triple;
         src = xdynSource;
         tools = [ pkgs.llvm ];
-        build = "zig build -Dtarget=${triple} -Dtests=false ${zigFlags triple} --prefix $out";
+        build = "zig build -Dtarget=${triple} -Dtests=false ${commitFlag} --prefix $out";
         # The PDB is the Windows debug file, which nothing ships.
         install = pkgs.lib.optionalString windows ''
           rm $out/bin/*.pdb
@@ -205,12 +212,13 @@
       # glibc on Linux, where xdyn's binaries are static musl.
       mkFmu = { pname, triple, platform, target ? triple }: zigBuild {
         name = "${pname}-${version}";
+        inherit triple;
         src = xdynSource;
         tools = [ pkgs.removeReferencesTo ];
-        build = "zig build fmu -Dtarget=${target} -Dtests=false ${zigFlags triple} --prefix $TMPDIR/prefix";
+        build = "zig build fmu -Dtarget=${target} -Dtests=false ${commitFlag} --prefix $TMPDIR/prefix";
         install = ''
           install -Dm755 -t $out/lib $TMPDIR/prefix/fmu/*
-          remove-references-to -t ${fetched.${triple}} $out/lib/*
+          remove-references-to -t $XDYN_CLOSURES $out/lib/*
         '';
         meta.description = "xdyn as an FMI 2.0 library, ${platform}";
       };
@@ -250,12 +258,13 @@
       wheelPythons = [ pkgs.python311 pkgs.python312 pkgs.python313 pkgs.python314 pkgs.python315 ];
       lxdyn-wheels = zigBuild {
         name = "lxdyn-wheels-${release}";
+        triple = "x86_64-linux-gnu";
+        env = pythonTrees;
         src = xdynSource;
         # python3 by path only: its setup hook would point every interpreter at its own sysconfig.
         tools = [ pkgs.llvm ];
         build = pkgs.lib.concatMapStrings (py: ''
-          zig build python -Dtarget=x86_64-linux-gnu.2.28 -Dtests=false ${zigFlags "x86_64-linux-gnu"} \
-            -Dpython=${py.interpreter} -Dpybind11=${pkgs.python3Packages.pybind11}/include \
+          XDYN_PYTHON=${py.interpreter} zig build python -Dtarget=x86_64-linux-gnu.2.28 -Dtests=false ${commitFlag} \
             --prefix $TMPDIR/prefix
         '') wheelPythons;
         install = ''
@@ -293,8 +302,8 @@
         '';
 
       # Hermetic unit suites from a cold cache: what CI trusts, too slow for the edit-test loop.
-      mkUnitCheck = { name ? "xdyn-unit-${triple}", triple, tools ? [ ], test }: zigBuild {
-        inherit name tools;
+      mkUnitCheck = { name ? "xdyn-unit-${triple}", triple, env ? { }, tools ? [ ], test }: zigBuild {
+        inherit name triple env tools;
         src = xdynTestSource;
         build = test;
         install = "touch $out";
@@ -305,7 +314,7 @@
         unit-x86_64-linux-gnu = mkUnitCheck {
           triple = "x86_64-linux-gnu";
           test = ''
-            zig build ${zigFlags "x86_64-linux-gnu"} --prefix $TMPDIR/prefix
+            zig build ${commitFlag} --prefix $TMPDIR/prefix
             mkdir $TMPDIR/scratch && cd $TMPDIR/scratch
             for suite in run_all_tests run_cli_tests run_ssc_tests; do
               ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 --library-path ${pkgs.glibc}/lib \
@@ -317,10 +326,10 @@
         tidy = mkUnitCheck {
           name = "xdyn-tidy";
           triple = "x86_64-linux-gnu";
+          env = pythonTrees;
           tools = [ clangPinned ];
           test = ''
-            zig build tidy ${zigFlags "x86_64-linux-gnu"} \
-              -Dpython=${pkgs.python3.interpreter} -Dpybind11=${pkgs.python3Packages.pybind11}/include
+            zig build tidy
             sh tools/tidy/run.sh
           '';
         };
@@ -363,7 +372,7 @@
           "unit-${triple}" = mkUnitCheck {
             inherit triple;
             inherit (t) tools;
-            test = "WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all zig build test -Dtarget=${triple} -f${t.emulator} ${zigFlags triple}";
+            test = "WINEPREFIX=$TMPDIR/wine WINEDEBUG=-all zig build test -Dtarget=${triple} -f${t.emulator} ${commitFlag}";
           };
         }) releaseTargets;
 
@@ -371,9 +380,10 @@
       # checkout's test_data/.
       mkTestRunners = triple: zigBuild {
         name = "xdyn-test-runners-${triple}";
+        inherit triple;
         src = xdynTestSource;
         tools = [ pkgs.llvm ];
-        build = "zig build install -Dtarget=${triple} ${zigFlags triple} --prefix $TMPDIR/prefix";
+        build = "zig build install -Dtarget=${triple} ${commitFlag} --prefix $TMPDIR/prefix";
         install = ''
           mkdir -p $out/bin
           cp $TMPDIR/prefix/bin/run_* $out/bin/
@@ -394,25 +404,19 @@
         ]);
       };
       closureTools = [ pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
-      # Copied writable, since the recipes build inside $SRC.
-      copySources = ''
-        export XDYN_DEPS_SRC=$TMPDIR/src
-        mkdir -p $XDYN_DEPS_SRC
-        cp -r ${inputs.src-hdf5}       $XDYN_DEPS_SRC/hdf5
-        cp -r ${inputs.src-grpc}       $XDYN_DEPS_SRC/grpc
-        chmod -R u+w $XDYN_DEPS_SRC
-      '';
+      # What copy-sources.sh copies into the recipes' $SRC.
+      closureSources = { XDYN_SRC_HDF5 = inputs.src-hdf5; XDYN_SRC_GRPC = inputs.src-grpc; };
 
       # Static protoc and grpc_cpp_plugin: a closure's own are dynamic, which a sandbox can't run.
       # Built here to build the closures, to be packed, and for `.#built`; xdyn builds with the fetched asset.
       hostTools = zigBuild {
         name = "lxdyn-deps-host-tools";
         src = depsRecipes;
+        env = closureSources;
         tools = closureTools;
         build = ''
-          ${copySources}
-          export XDYN_DEPS=$out XDYN_DEPS_HOST=$out
-          sh ./fetch-sources.sh
+          export XDYN_DEPS_SRC=$TMPDIR/src XDYN_DEPS=$out XDYN_DEPS_HOST=$out
+          sh ./copy-sources.sh
           sh ./build-host-tools.sh
         '';
         meta.description = "protoc and grpc_cpp_plugin for the build machine, static";
@@ -421,10 +425,10 @@
       mkClosure = triple: zigBuild {
         name = "libcxx-deps-${triple}";
         src = depsRecipes;
+        env = closureSources;
         tools = closureTools;
         build = ''
-          ${copySources}
-          export XDYN_DEPS=$out XDYN_DEPS_HOST=${hostTools}
+          export XDYN_DEPS_SRC=$TMPDIR/src XDYN_DEPS=$out XDYN_DEPS_HOST=${hostTools}
           sh ./build-all.sh ${triple}
         '';
         meta.description = "xdyn C++ dependency closure, libc++, ${triple}";
@@ -458,7 +462,7 @@
       # No pkgs.binutils: its wrapped ld breaks uv's host cc. See decisions.md.
       devShells.${system} = let
         # mkShellNoCC: mkShell's cc-wrapper exports CPATH, which zig cc honours.
-        toolsShell = pkgs.mkShellNoCC {
+        toolsShell = pkgs.mkShellNoCC ({
           packages = [
             pkgs.zig
             pkgs.mise
@@ -472,19 +476,10 @@
           ];
           # mise.toml requires it: every task runs on these tools, never the host's.
           LXDYN_DEVSHELL = "1";
-          XDYN_EIGEN = eigenInclude;
-          XDYN_BOOST = inputs.src-boost;
-          # Sources, which build.zig compiles: a bump needs no closure.
-          XDYN_YAML_CPP = inputs.src-yaml-cpp;
-          XDYN_GOOGLETEST = inputs.src-googletest;
-          # Headers only, like Eigen: a path, so none of the package's Python lands in the shell.
-          XDYN_PYBIND11 = "${pkgs.python3Packages.pybind11}/include";
-          # The interpreter the tidy check passes, so `mise run tidy` reads the same Python headers.
-          XDYN_PYTHON = pkgs.python3.interpreter;
           shellHook = ''
             echo "xdyn devShell: $(zig version), $(uv --version)"
           '';
-        };
+        } // pinnedTrees // pythonTrees);
 
         # qemu and wine only run the cross suites; wine alone is bigger than everything above.
         withRunners = shell: shell.overrideAttrs (old: {
@@ -494,18 +489,17 @@
           '';
         });
 
-        # build.zig and pack.sh read $XDYN_CLOSURES/<triple> and $XDYN_CLOSURES/host-tools.
-        withClosures = { host, closure, triples }: shell: shell.overrideAttrs (old: {
-          XDYN_CLOSURES = pkgs.linkFarm "xdyn-closures" (pkgs.lib.genAttrs triples closure // { host-tools = host; });
+        withClosures = farm: triples: shell: shell.overrideAttrs (old: {
+          XDYN_CLOSURES = farm;
           shellHook = old.shellHook + ''
             echo "  closures: ${pkgs.lib.concatStringsSep ", " triples}"
           '';
         });
 
         native = [ "x86_64-linux-gnu" ];
-        published = triples: withClosures { host = fetched.host-tools; closure = t: fetched.${t}; inherit triples; };
+        published = triples: withClosures (publishedClosures triples) triples;
         # From this commit's recipes and pins, to prepare a closure set before it is published.
-        fromRecipes = triples: withClosures { host = hostTools; closure = t: closures."libcxx-deps-${t}"; inherit triples; };
+        fromRecipes = triples: withClosures (closuresFor { host = hostTools; closure = t: closures."libcxx-deps-${t}"; inherit triples; }) triples;
       in {
         default = published native toolsShell;
         cross = published triples (withRunners toolsShell);
@@ -520,7 +514,7 @@
           shellHook = old.shellHook + ''
             echo "  closure toolchain: $(cmake --version | head -1), ninja $(ninja --version)"
           '';
-        });
+        } // closureSources);
       };
     };
 }

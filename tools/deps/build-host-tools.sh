@@ -17,7 +17,7 @@ _here=$(cd "$(dirname "$0")" && pwd)
 XDYN_DEPS_HOST=${XDYN_DEPS_HOST:-$(cd "$_here/../.." && pwd)/host-tools}
 export XDYN_DEPS_HOST
 
-# Idempotent, like fetch-sources.sh's clones: build-all.sh lists this step for the standalone
+# Idempotent, like copy-sources.sh's copies: build-all.sh lists this step for the standalone
 # path, where nothing else would produce it, while under Nix it is its own derivation and
 # $XDYN_DEPS_HOST already names a finished one. Same script, both ways, no branch in the caller.
 if [ -x "$XDYN_DEPS_HOST/install/bin/protoc" ]; then

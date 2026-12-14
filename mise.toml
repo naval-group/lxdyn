@@ -165,7 +165,7 @@ run = "sh integration_tests/deploy/run.sh"
 description = "Build the pybind11 extension module -> build/<triple>/python/"
 run = '''
 PY=$(uv run --project xdyn_wrapper_python python -c 'import sys; print(sys.executable)')
-zig build python -Dpython="$PY" --prefix "$(sh tools/build-dir.sh)"
+XDYN_PYTHON="$PY" zig build python --prefix "$(sh tools/build-dir.sh)"
 SO_DIR=$(sh tools/build-dir.sh)/python
 SO=$SO_DIR/xdyn$("$PY" -c 'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"))')
 [ -f "$SO" ] || { echo "expected $SO, got:"; ls "$SO_DIR"; exit 1; }
