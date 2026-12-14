@@ -38,29 +38,11 @@ def examples() -> Path:
     return REPO / "xdyn_grpc/examples"
 
 
-# Some tutorials name their gRPC peers as docker-compose services did.
-COMPOSE_PEERS = {
-    "waves-server:50051": "localhost:50051",
-    "force-model:9002": "localhost:9002",
-    "python-controller:9002": "localhost:9002",
-    "pid:9002": "localhost:9002",
-}
-
-
-def localize(path: Path) -> None:
-    text = path.read_text()
-    for peer, local in COMPOSE_PEERS.items():
-        text = text.replace(peer, local)
-    path.write_text(text)
-
-
 @pytest.fixture
 def work(tmp_path: Path, request: pytest.FixtureRequest) -> Path:
     shutil.copytree(REPO / "test_data/tutorials", tmp_path, dirs_exist_ok=True)
     for yml in request.path.parent.glob("*.yml"):
         shutil.copy(yml, tmp_path)
-    for yml in tmp_path.glob("*.yml"):
-        localize(yml)
     return tmp_path
 
 

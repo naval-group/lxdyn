@@ -98,4 +98,4 @@ bodies: # All bodies have NED as parent frame
     controlled forces:
       - name: test-model
         model: grpc
-        url: force-model:9002
+        url: localhost:9002

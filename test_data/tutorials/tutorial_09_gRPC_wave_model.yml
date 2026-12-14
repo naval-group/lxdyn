@@ -6,7 +6,7 @@ environmental constants:
     nu: {value: 1.18e-6, unit: m^2/s}
 environment models:
   - model: grpc
-    url: waves-server:50051
+    url: localhost:50051
     Hs: 1.5
     Tp: 10
     gamma: 1.2

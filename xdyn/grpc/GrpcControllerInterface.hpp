@@ -38,7 +38,7 @@ class GrpcControllerInterface {
 public:
     virtual ~GrpcControllerInterface();
     struct Input {
-        /// URL at which the gRPC controller may be reached, e.g. pid:9002
+        /// URL at which the gRPC controller may be reached, e.g. localhost:9002
         std::string url;
         /// Name used to disambiguate commands created by the controller
         std::string name;
