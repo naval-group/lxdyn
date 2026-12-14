@@ -1,4 +1,4 @@
-"""Python force models that xdyn calls over gRPC. xdyngrpc binds them to 9002, so xdyn's own
+"""Python force models that xdyn calls over gRPC. xdyn_grpc binds them to 9002, so xdyn's own
 cosimulation server takes 9003."""
 
 import logging
@@ -19,7 +19,7 @@ LOGGER = logging.getLogger(__name__)
 LOGGER.setLevel(logging.INFO)
 
 XDYN_SERVER_URL = "ws://localhost:9003"
-HARMONIC_OSCILLATOR = (sys.executable, "-m", "xdyngrpc.forces.harmonic_oscillator")
+HARMONIC_OSCILLATOR = (sys.executable, "-m", "xdyn_grpc.forces.harmonic_oscillator")
 
 
 @pytest.fixture

@@ -7,7 +7,7 @@ import grpc
 import numpy as np
 import pytest
 
-from xdyngrpc.waves.client import LOGGER, Waves
+from xdyn_grpc.waves.client import LOGGER, Waves
 
 WAVES_SERVER_URL = "localhost:50051"
 

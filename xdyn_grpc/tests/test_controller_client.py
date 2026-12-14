@@ -3,10 +3,10 @@
 import grpc
 import pytest
 
-from xdyngrpc.controllers import controller
-from xdyngrpc.controllers.controller import StatesEuler
-from xdyngrpc.controllers.grpc_controller_client import Controller
-from xdyngrpc.controllers.pid_controller import PIDController
+from xdyn_grpc.controllers import controller
+from xdyn_grpc.controllers.controller import StatesEuler
+from xdyn_grpc.controllers.grpc_controller_client import Controller
+from xdyn_grpc.controllers.pid_controller import PIDController
 
 
 @pytest.fixture(scope="module")

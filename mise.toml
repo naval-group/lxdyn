@@ -69,23 +69,23 @@ uv run --quiet --script integration_tests/json_cosim/test_json_cosim.py
 """
 
 [tasks."grpc:stubs"]
-description = "Generate xdyngrpc's protobuf stubs from proto/ -> xdyn_grpc/xdyngrpc/_proto/"
+description = "Generate lxdyn-grpc's protobuf stubs from proto/ -> xdyn_grpc/xdyn_grpc/_proto/"
 run = '''
-mkdir -p xdyn_grpc/xdyngrpc/_proto
-touch xdyn_grpc/xdyngrpc/_proto/__init__.py
+mkdir -p xdyn_grpc/xdyn_grpc/_proto
+touch xdyn_grpc/xdyn_grpc/_proto/__init__.py
 uv run --project xdyn_grpc python -m grpc_tools.protoc \
     -I proto \
-    --python_out=xdyn_grpc/xdyngrpc/_proto \
-    --grpc_python_out=xdyn_grpc/xdyngrpc/_proto \
+    --python_out=xdyn_grpc/xdyn_grpc/_proto \
+    --grpc_python_out=xdyn_grpc/xdyn_grpc/_proto \
     proto/*.proto
 # protoc imports a sibling stub by bare name; inside the package it has to be relative.
-for f in xdyn_grpc/xdyngrpc/_proto/*.py; do
+for f in xdyn_grpc/xdyn_grpc/_proto/*.py; do
     sed -E 's/^import.*_pb2/from . &/' "$f" > "$f.rel" && mv "$f.rel" "$f"
 done
 '''
 
 [tasks."grpc:test"]
-description = "Run xdyngrpc's unit tests and its scenarios against xdyn"
+description = "Run lxdyn-grpc's unit tests and its scenarios against xdyn"
 depends = ["zig:build", "grpc:stubs"]
 run = "uv run --directory xdyn_grpc pytest -q"
 

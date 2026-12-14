@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from xdyngrpc.cosimulation import CosimulationEuler
+from xdyn_grpc.cosimulation import CosimulationEuler
 
 SERVICE_NAME = "xdyn-client"
 
@@ -26,7 +26,7 @@ XDYN_SERVER_URL = "localhost:9003"
 @pytest.fixture(autouse=True)
 def servers(serve, xdyn, examples):
     serve("force_model", sys.executable, examples / "wave+force/model.py", port=9002)
-    # xdyngrpc binds force models to 9002, so xdyn's cosimulation server takes 9003.
+    # xdyn_grpc binds force models to 9002, so xdyn's cosimulation server takes 9003.
     serve("xdyn", *xdyn, "serve-cs", "xdyn.yml", "--dt", "0.1", "-g", "-p", "9003", port=9003)
 
 

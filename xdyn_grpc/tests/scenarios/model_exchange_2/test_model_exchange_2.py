@@ -8,7 +8,7 @@ import unittest
 
 import pytest
 
-from xdyngrpc.modelexchange import ModelExchangeEuler
+from xdyn_grpc.modelexchange import ModelExchangeEuler
 
 SERVICE_NAME = "xdyn-test-client"
 

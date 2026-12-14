@@ -34,7 +34,7 @@ USERNS=
 IMAGE=${IMAGE:-localhost/lxdyn}
 NAME=lxdyn-deploy-smoke-$$
 
-# The host client is xdyngrpc, run in its own project.
+# The host client is lxdyn-grpc, run in its own project.
 py() { uv run --quiet --project "$REPO/xdyn_grpc" python "$@"; }
 
 # `kill` first: xdyn ignores SIGTERM, so `rm -f` alone waits out the 10 s stop timeout.
@@ -115,7 +115,7 @@ no_proxy=${no_proxy:-localhost,127.0.0.1}; export no_proxy
 # The falling ball at rest: every derivative is 0 except dw/dt, which is g.
 py - <<'PY' || { echo "model-exchange call failed. Server log:"; "$CONTAINER" logs "$NAME" 2>&1 | tail -20; exit 1; }
 import math, sys
-from xdyngrpc.modelexchange import ModelExchangeEuler
+from xdyn_grpc.modelexchange import ModelExchangeEuler
 
 state = dict(t=0, x=0, y=0, z=0, u=0, v=0, w=0, p=0, q=0, r=0, phi=0, theta=0, psi=0)
 d_dt = ModelExchangeEuler("localhost:9002").dx_dt(state, [])

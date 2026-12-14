@@ -4,7 +4,7 @@ import logging
 
 import yaml
 
-from xdyngrpc.controllers.controller import AbstractControllerModel, StatesEuler, serve
+from xdyn_grpc.controllers.controller import AbstractControllerModel, StatesEuler, serve
 
 SERVICE_NAME = "pid-controller"
 
