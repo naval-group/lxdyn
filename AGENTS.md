@@ -28,7 +28,7 @@ Run one test with `zig build test -- --gtest_filter='Gravity*'`, or skip the lon
 
 | Path | What |
 |---|---|
-| `xdyn/` | one folder per module; [`xdyn/README.md`](xdyn/README.md) says what each holds, and the table in `tools/lint.sh` what each may include |
+| `xdyn/` | one folder per module; [`xdyn/README.md`](xdyn/README.md) says what each holds, and the table in `tools/lint.py` what each may include |
 | `xdyn/force_models/` | one class per force model, with a static `model_name()` that is its YAML key |
 | `xdyn/force_models/force_model_table.cpp` | every force model a YAML file can name but `grpc`; a new force model is one line here |
 | `xdyn/{wind,current,wave}_models/*_model_table.cpp` | every wind, current and wave model a YAML file can name but `grpc`, and the wave spectra and spreadings; a new one is one line in its folder's table |
