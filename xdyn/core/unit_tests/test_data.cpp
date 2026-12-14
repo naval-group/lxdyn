@@ -1,12 +1,15 @@
 #include "xdyn/core/unit_tests/test_data.hpp"
 
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
 
 std::string test_data::path(const std::string& name)
 {
-    return std::string(XDYN_TEST_DATA_DIR) + "/" + name;
+    const char* const moved = std::getenv("XDYN_TEST_DATA_DIR");
+    const std::string dir = moved != nullptr and *moved != '\0' ? moved : XDYN_TEST_DATA_DIR;
+    return dir + "/" + name;
 }
 
 std::string test_data::read(const std::string& name)
