@@ -1,5 +1,7 @@
 syntax = "proto3";
 
+package xdyn.v1;
+
 service Cosimulation
 {
     rpc step_quaternion(CosimulationRequestQuaternion) returns (CosimulationResponse);

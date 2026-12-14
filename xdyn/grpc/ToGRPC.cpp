@@ -3,6 +3,8 @@
 #include "xdyn/grpc/ToGRPCCommon.hpp"
 #include "xdyn/hydro_db/HydroDBParser.hpp"
 
+using namespace proto;
+
 ToGRPC::ToGRPC(const GRPCForceModel::Input& input_) : input(input_) {}
 
 RequiredWaveInformationRequest ToGRPC::from_required_wave_information(

@@ -3,6 +3,8 @@
 #include "xdyn/core/BodyStates.hpp"
 #include "xdyn/input/YamlSimServerInputs.hpp"
 
+using namespace proto;
+
 CosimulationServiceImpl::CosimulationServiceImpl(
     const XdynForCS& simserver_,
     ErrorReporter& error_outputter_)

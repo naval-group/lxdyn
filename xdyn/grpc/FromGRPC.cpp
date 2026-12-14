@@ -1,5 +1,7 @@
 #include "xdyn/grpc/FromGRPC.hpp"
 
+using namespace proto;
+
 WaveRequest FromGRPC::to_wave_request(const RequiredWaveInformationResponse& response) const
 {
     WaveRequest ret;

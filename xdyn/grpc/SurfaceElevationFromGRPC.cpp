@@ -12,7 +12,10 @@
 #include "wave_grpc.grpc.pb.h"
 #include "wave_types.grpc.pb.h"
 #include "xdyn/exceptions/GRPCError.hpp"
+#include "xdyn/grpc/proto.hpp"
 #include "xdyn/input/YamlGRPC.hpp"
+
+using namespace proto;
 
 class SurfaceElevationFromGRPC::Impl {
 public:

@@ -4,6 +4,7 @@
 
 #include "model_exchange.grpc.pb.h"
 #include "model_exchange.pb.h"
+#include "xdyn/grpc/proto.hpp"
 #include "xdyn/input/YamlSimServerInputs.hpp"
 #include "xdyn/servers/XdynForME.hpp"
 #include "xdyn/servers/gRPCChecks.hpp"
@@ -11,38 +12,41 @@
 
 YamlSimServerInputs from_grpc(
     grpc::ServerContext* context,
-    const ModelExchangeRequestEuler* request);
+    const proto::ModelExchangeRequestEuler* request);
 YamlSimServerInputs from_grpc(
     grpc::ServerContext* context,
-    const ModelExchangeRequestQuaternion* request);
+    const proto::ModelExchangeRequestQuaternion* request);
 grpc::Status to_grpc(
     grpc::ServerContext* context,
     const YamlState& state_derivatives,
-    ModelExchangeResponse* response);
+    proto::ModelExchangeResponse* response);
 template <typename Request>
 void check_states_size(const Request* request);
 template <>
-void check_states_size<ModelExchangeRequestEuler>(const ModelExchangeRequestEuler* request);
+void check_states_size<proto::ModelExchangeRequestEuler>(
+    const proto::ModelExchangeRequestEuler* request);
 template <>
-void check_states_size<ModelExchangeRequestQuaternion>(
-    const ModelExchangeRequestQuaternion* request);
+void check_states_size<proto::ModelExchangeRequestQuaternion>(
+    const proto::ModelExchangeRequestQuaternion* request);
 
-class ModelExchangeServiceImpl final : public ModelExchange::Service {
+class ModelExchangeServiceImpl final : public proto::ModelExchange::Service {
 public:
     explicit ModelExchangeServiceImpl(const XdynForME& xdyn, ErrorReporter& error_outputter);
     grpc::Status dx_dt_quaternion(
         grpc::ServerContext* context,
-        const ModelExchangeRequestQuaternion* request,
-        ModelExchangeResponse* response) override;
+        const proto::ModelExchangeRequestQuaternion* request,
+        proto::ModelExchangeResponse* response) override;
     grpc::Status dx_dt_euler_321(
         grpc::ServerContext* context,
-        const ModelExchangeRequestEuler* request,
-        ModelExchangeResponse* response) override;
+        const proto::ModelExchangeRequestEuler* request,
+        proto::ModelExchangeResponse* response) override;
 
 private:
     template <typename Request>
-    grpc::Status
-    dx_dt(grpc::ServerContext* context, const Request* request, ModelExchangeResponse* response)
+    grpc::Status dx_dt(
+        grpc::ServerContext* context,
+        const Request* request,
+        proto::ModelExchangeResponse* response)
     {
         YamlState output;
         grpc::Status run_status;

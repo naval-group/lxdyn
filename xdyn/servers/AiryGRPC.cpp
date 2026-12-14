@@ -13,7 +13,10 @@
 #include "xdyn/core/EnvironmentAndFrames.hpp"
 #include "xdyn/exceptions/Diagnostic.hpp"
 #include "xdyn/grpc/ToGRPCCommon.hpp"
+#include "xdyn/grpc/proto.hpp"
 #include "xdyn/servers/wait_for_stop.hpp"
+
+using namespace proto;
 
 using grpc::Server;
 using grpc::ServerBuilder;

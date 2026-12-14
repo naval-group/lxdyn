@@ -1,5 +1,7 @@
 syntax = "proto3";
 
+package xdyn.v1;
+
 /* This service defines a controller interface that can be used by xdyn, a 6-degrees of freedom
 time-domain ship simulator (cf. https://gitlab.com/sirehna_naval_group/xdyn)
 

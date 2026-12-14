@@ -1,5 +1,7 @@
 syntax = "proto3";
 
+package xdyn.v1;
+
 import "wave_types.proto";
 
 service Waves

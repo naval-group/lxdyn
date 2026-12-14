@@ -14,8 +14,11 @@
 #include "xdyn/grpc/GRPCTypes.hpp"
 #include "xdyn/grpc/ToGRPC.hpp"
 #include "xdyn/grpc/grpc_error_outputter.hpp"
+#include "xdyn/grpc/proto.hpp"
 #include "xdyn/hydro_db/HydroDBParser.hpp"
 #include "xdyn/yaml_parser/yaml_compat.h"
+
+using namespace proto;
 
 template <>
 std::string get_type_of_service<GRPCForceModel>()
