@@ -1,11 +1,15 @@
 [project]
 name = "lxdyn-grpc"
+# grpc:wheel stamps the release's.
 version = "0"
 description = "Force, wave and controller models that xdyn calls over gRPC, and their clients"
 license = "EPL-2.0"
-license-files = ["LICENSE.md"]
+readme = "README.md"
+license-files = ["LICENSE.md", "NOTICE.md"]
 requires-python = ">=3.11"
-dependencies = ["grpcio", "numpy", "protobuf", "pyyaml"]
+# The generated stubs refuse an older grpcio or protobuf than the grpcio-tools that wrote them;
+# numpy and pyyaml start at their first releases with CPython 3.11 wheels.
+dependencies = ["grpcio>=1.86", "numpy>=1.23.2", "protobuf>=7.35.1", "pyyaml>=6.0.1"]
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]

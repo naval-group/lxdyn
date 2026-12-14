@@ -89,6 +89,38 @@ description = "Run lxdyn-grpc's unit tests and its scenarios against xdyn"
 depends = ["zig:build", "grpc:stubs"]
 run = "uv run --directory xdyn_grpc pytest -q"
 
+[tasks."grpc:wheel"]
+description = "Build the lxdyn-grpc wheel -> build/dist/, and test it in clean venvs at its lowest and latest dependencies"
+depends = ["grpc:stubs"]
+run = '''
+set -e
+# The release's version, as the flake reads it: build.zig.zon's, a trailing .0 dropped.
+VERSION=$(sed -n 's/^ *\.version = "\(.*\)",$/\1/p' build.zig.zon | sed 's/\.0$//')
+SRC=$PWD/build/scratch/grpc-wheel
+rm -rf "$SRC" && mkdir -p "$SRC" build/dist
+cp -L xdyn_grpc/pyproject.toml xdyn_grpc/README.md xdyn_grpc/LICENSE.md xdyn_grpc/NOTICE.md "$SRC/"
+cp -r xdyn_grpc/xdyn_grpc "$SRC/"
+find "$SRC" -name __pycache__ -prune -exec rm -rf {} +
+uv version --project "$SRC" --frozen "$VERSION"
+rm -f build/dist/lxdyn_grpc-*.whl
+uv build --project "$SRC" --wheel --out-dir build/dist --quiet
+WHL=$(ls build/dist/lxdyn_grpc-*.whl)
+TESTS=$PWD/xdyn_grpc/tests
+mkdir -p build/scratch/grpc-tests
+# The oldest Python at the declared floors, then the newest at the latest releases; the scenarios need xdyn.
+for RUN in "3.11 lowest" "3.15 highest"; do
+    set -- $RUN
+    echo "--- Python $1, $2: $(basename "$WHL")"
+    VENV=$PWD/build/venv/grpc-wheel-$1
+    rm -rf "$VENV" && uv venv --quiet --python "$1" "$VENV"
+    uv pip install --python "$VENV/bin/python" --quiet pytest
+    uv pip install --python "$VENV/bin/python" --quiet --resolution "$2" "$WHL"
+    (cd build/scratch/grpc-tests && "$VENV/bin/python" -m pytest -q -p no:cacheprovider "$TESTS" --ignore "$TESTS/scenarios")
+    GOT=$("$VENV/bin/python" -c 'import xdyn_grpc; print(xdyn_grpc.__version__)')
+    [ "$GOT" = "$VERSION" ] || { echo "the wheel says $GOT, the release $VERSION"; exit 1; }
+done
+'''
+
 [tasks."deploy:image"]
 description = "Build the lxdyn deploy image with Nix and load it into podman or docker"
 run = '''
