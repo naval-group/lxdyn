@@ -35,8 +35,7 @@ pub fn addSources(ctx: *const root.Ctx, lib: *std.Build.Module) void {
     const b = ctx.b;
     const cpp = ctx.cpp_flags;
 
-    // xdyn/<module>/*.cpp: depth 2 leaves xdyn/*/unit_tests/ to the test runner.
-    lib.addCSourceFiles(.{ .root = b.path("xdyn"), .files = moduleSources(b), .flags = cpp });
+    lib.addCSourceFiles(.{ .root = b.path("xdyn"), .files = cppSources(b, .library), .flags = cpp });
     proto.addSources(ctx, lib, &.{ "wave_types", "wave_grpc", "force", "controller", "cosimulation", "model_exchange" });
 }
 
@@ -82,7 +81,7 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Bui
     // Absolute, so a test finds its fixtures wherever the suite is started from; XDYN_TEST_DATA_DIR
     // in the environment overrides it where the suite runs on another machine.
     const test_data = b.fmt("-DXDYN_TEST_DATA_DIR=\"{s}\"", .{root.fromRoot(b, "test_data")});
-    m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = unitTestSources(b), .flags = root.concat(b, ctx.cpp_flags, &.{test_data}) });
+    m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = cppSources(b, .tests), .flags = root.concat(b, ctx.cpp_flags, &.{test_data}) });
     m.linkLibrary(libxdyn);
     ctx.linkDeps(m);
 
@@ -135,29 +134,8 @@ fn cApi(ctx: *const root.Ctx) *std.Build.Module {
     }).createModule();
 }
 
-fn moduleDirs(b: *std.Build) []const []const u8 {
-    var dir = b.root.openDir(b.graph.io, "xdyn", .{ .iterate = true }) catch @panic("cannot open xdyn/");
-    defer dir.close(b.graph.io);
-
-    var found: std.ArrayList([]const u8) = .empty;
-    var it = dir.iterate();
-    while (it.next(b.graph.io) catch @panic("cannot read xdyn/")) |entry| {
-        if (entry.kind != .directory) continue;
-        found.append(b.allocator, b.dupe(entry.name)) catch @panic("OOM");
-    }
-    return root.sorted(b, &found);
-}
-
-fn moduleSources(b: *std.Build) []const []const u8 {
-    var found: std.ArrayList([]const u8) = .empty;
-    for (moduleDirs(b)) |dir| {
-        for (root.sourcesIn(b, b.pathJoin(&.{ "xdyn", dir }), ".cpp")) |name|
-            found.append(b.allocator, b.pathJoin(&.{ dir, name })) catch @panic("OOM");
-    }
-    return root.sorted(b, &found);
-}
-
-fn unitTestSources(b: *std.Build) []const []const u8 {
+// xdyn/<module>/*.cpp for libxdyn, xdyn/<module>/unit_tests/*.cpp for run_all_tests.
+fn cppSources(b: *std.Build, comptime part: enum { library, tests }) []const []const u8 {
     var dir = b.root.openDir(b.graph.io, "xdyn", .{ .iterate = true }) catch @panic("cannot open xdyn/");
     defer dir.close(b.graph.io);
 
@@ -165,11 +143,12 @@ fn unitTestSources(b: *std.Build) []const []const u8 {
     var walker = dir.walk(b.allocator) catch @panic("OOM");
     defer walker.deinit();
     while (walker.next(b.graph.io) catch @panic("cannot walk xdyn/")) |entry| {
-        if (entry.kind != .file) continue;
-        if (entry.depth() != 3) continue;
-        if (!std.mem.endsWith(u8, entry.basename, ".cpp")) continue;
-        if (std.mem.indexOf(u8, entry.path, "unit_tests") == null) continue;
-        found.append(b.allocator, b.dupe(entry.path)) catch @panic("OOM");
+        if (entry.kind != .file or !std.mem.endsWith(u8, entry.basename, ".cpp")) continue;
+        const wanted = switch (part) {
+            .library => entry.depth() == 2,
+            .tests => entry.depth() == 3 and std.mem.endsWith(u8, std.fs.path.dirname(entry.path).?, "unit_tests"),
+        };
+        if (wanted) found.append(b.allocator, b.dupe(entry.path)) catch @panic("OOM");
     }
     return root.sorted(b, &found);
 }
