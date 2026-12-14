@@ -1,13 +1,5 @@
 #!/bin/sh
-# Debug an xdyn executable from the -Ddebug build.
-#
-#   sh tools/gdb.sh run_all_tests --gtest_filter='Foo*'
-#   mise run gdb -- run_all_tests --gtest_filter='Foo*'
-#
-# The explicit -x is the point of this wrapper: gdb declines to auto-load a repository
-# .gdbinit unless the directory is on its auto-load safe-path, so the catchthrow helper
-# would silently not be there.
-#
+# Debug an xdyn executable from the -Ddebug build: sh tools/gdb.sh run_all_tests --gtest_filter='Foo*'
 # XDYN_TRIPLE selects the build tree (default: the native one).
 set -e
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -33,4 +25,4 @@ if [ ! -x "$BIN_DIR/$exe" ]; then
   exit 1
 fi
 
-exec gdb -q -x .gdbinit --args "$BIN_DIR/$exe" "$@"
+exec gdb -q -x tools/gdbinit --args "$BIN_DIR/$exe" "$@"
