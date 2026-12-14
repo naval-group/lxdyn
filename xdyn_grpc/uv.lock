@@ -170,10 +170,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "grpcio" },
-    { name = "numpy" },
-    { name = "protobuf" },
-    { name = "pyyaml" },
+    { name = "grpcio", specifier = ">=1.86" },
+    { name = "numpy", specifier = ">=1.23.2" },
+    { name = "protobuf", specifier = ">=7.35.1" },
+    { name = "pyyaml", specifier = ">=6.0.1" },
 ]
 
 [package.metadata.requires-dev]
