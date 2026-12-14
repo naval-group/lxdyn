@@ -35,11 +35,11 @@ let
   builtClosures = triples: closuresFor { host = hostTools; closure = t: closures."libcxx-deps-${t}"; inherit triples; };
 
   # Closures wrap these recipes rather than reimplement them. stdenvNoCC keeps every compiler but
-  # zig out; src is the recipes alone, so neither an xdyn edit nor a new asset hash invalidates them.
+  # zig out; src is the recipes alone, so no xdyn edit, new asset hash or README edit invalidates them.
   depsRecipes = pkgs.lib.fileset.toSource {
     root = ./.;
     fileset = pkgs.lib.fileset.difference ./. (pkgs.lib.fileset.unions [
-      ./assets.sha256 ./pack.sh ./closures.nix
+      ./assets.sha256 ./pack.sh ./closures.nix ./README.md
     ]);
   };
   closureTools = [ pkgs.cmake pkgs.ninja pkgs.nasm pkgs.git pkgs.llvm ];
