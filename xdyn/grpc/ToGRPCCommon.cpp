@@ -2,6 +2,8 @@
 
 #include "ssc/exception_handling/Exception.hpp"
 
+using namespace proto;
+
 void flat_spectrum_response_from_vector_of_flat_discrete_directional_wave_spectra(
     const std::vector<FlatDiscreteDirectionalWaveSpectrum>& spectra,
     SpectrumResponse* spectrum_response)

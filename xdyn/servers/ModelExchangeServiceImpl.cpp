@@ -5,6 +5,8 @@
 #include "xdyn/servers/SimServerInputs.hpp"
 #include "xdyn/simulator_api/ErrorReporter.hpp"
 
+using namespace proto;
+
 ModelExchangeServiceImpl::ModelExchangeServiceImpl(
     const XdynForME& xdyn_,
     ErrorReporter& error_outputter_)

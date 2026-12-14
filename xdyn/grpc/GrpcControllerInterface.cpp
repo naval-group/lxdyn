@@ -11,7 +11,10 @@
 #include "xdyn/exceptions/InternalErrorException.hpp"
 #include "xdyn/exceptions/InvalidInputException.hpp"
 #include "xdyn/grpc/grpc_error_outputter.hpp"
+#include "xdyn/grpc/proto.hpp"
 #include "xdyn/yaml_parser/yaml_compat.h"
+
+using namespace proto;
 
 template <>
 std::string get_type_of_service<GrpcControllerInterface>()
