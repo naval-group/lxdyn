@@ -41,9 +41,9 @@ jobs:
         with:
           name: naval-group
 
-      # The check's output is the archive it ran, so only a working binary is attached.
-      - name: Build and run
-        run: nix build ".#cross-checks.binary-${{ matrix.triple }}" --print-build-logs
+      # The archive CI's target-test ran on its runner when this commit passed.
+      - name: Build
+        run: nix build ".#lxdyn-binary-${{ matrix.triple }}" --print-build-logs
 
       - name: Attach to the release
         env:
