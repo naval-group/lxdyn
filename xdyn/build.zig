@@ -79,7 +79,8 @@ pub fn addTests(ctx: *const root.Ctx, libxdyn: *std.Build.Step.Compile) *std.Bui
     const b = ctx.b;
     const m = ctx.module(.{});
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = &.{"run_all_tests.cpp"}, .flags = ctx.cpp_flags });
-    // Absolute, so a test finds its fixtures wherever the suite is started from.
+    // Absolute, so a test finds its fixtures wherever the suite is started from; XDYN_TEST_DATA_DIR
+    // in the environment overrides it where the suite runs on another machine.
     const test_data = b.fmt("-DXDYN_TEST_DATA_DIR=\"{s}\"", .{root.fromRoot(b, "test_data")});
     m.addCSourceFiles(.{ .root = b.path("xdyn"), .files = unitTestSources(b), .flags = root.concat(b, ctx.cpp_flags, &.{test_data}) });
     m.linkLibrary(libxdyn);
