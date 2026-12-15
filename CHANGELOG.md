@@ -1,3 +1,16 @@
+# 26.12.1 (2026-12-15)
+
+- The gRPC SDK is on PyPI: `pip install lxdyn-grpc`, then `import xdyn_grpc`
+- The gRPC API is versioned as `xdyn.v1`: the wire names become `/xdyn.v1.Force/force` and so on
+- The gRPC tutorials reach their peers at `localhost`
+- `NOTICE.md` ships beside `LICENSE.md` in the binary archives, the wheels, the FMU zip and the image
+- #82 Publish the gRPC SDK to PyPI as lxdyn-grpc
+- #81 Move the attribution into NOTICE.md and remove Doxygen
+- #79 Move the force-model bases to force_models/ and name every model config struct Input
+- #78 Move the FMI 2 headers to external/ and record where every vendored tree comes from
+- #77 Give each Python folder its own uv project
+
+
 # 26.12 (2026-12-09)
 
 - One `xdyn` binary runs every command: `xdyn-for-cs`, `xdyn-for-me` and `xdyn-grpc-airy` become `xdyn serve-cs`, `xdyn serve-me` and `xdyn serve-waves`, and `gz` becomes `xdyn gz`, so it no longer shadows Gazebo's
