@@ -24,6 +24,7 @@ jobs:
       checks: ${{ steps.list.outputs.checks }}
       targets: ${{ steps.list.outputs.targets }}
       release: ${{ steps.list.outputs.release }}
+      uv: ${{ steps.list.outputs.uv }}
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
@@ -33,6 +34,7 @@ jobs:
             echo "checks=$(nix eval --json .#ci.checks)"
             echo "targets=$(nix eval --json .#ci.targets)"
             echo "release=$(nix eval --raw .#ci.release)"
+            echo "uv=$(nix eval --raw .#ci.uv)"
           } >> "$GITHUB_OUTPUT"
 
   # One job per check: a runner's ~14 GB fits one unpacked closure plus a zig cache, and the failure names the check.
@@ -171,17 +173,55 @@ jobs:
           name: lxdyn-wheels
           path: build/dist/*.whl
 
-  # The FMU library through FMPy, then its Windows build under wine against the Linux one.
-  fmu:
+  # The FMU zip a release attaches, and the check that packs a model with its Linux library.
+  fmu-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v17
+        with:
+          name: naval-group
+      - run: nix build .#xdyn-fmu-zip .#checks.x86_64-linux.fmu-x86_64-linux-gnu -o build/fmu --print-build-logs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lxdyn-fmu
+          path: build/fmu/*.zip
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: FMU tests
-        run: nix develop --command mise run fmu:test
-      - name: Windows FMU under wine
-        run: nix develop .#cross --command mise run fmu:wine
+  # Each library of that zip through FMPy, on the OS whose importers load it.
+  fmu-test:
+    name: fmu-test (${{ matrix.platform }})
+    needs: [list, fmu-build]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux64, runner: ubuntu-latest }
+          - { platform: win64, runner: windows-latest }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: lxdyn-fmu
+          path: build/fmu
+      # The org allows only its own and GitHub's actions, so uv comes from PyPI.
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: xdyn_wrapper_fmi/.python-version
+      - run: python -m pip install "uv==${{ needs.list.outputs.uv }}"
+      - name: FMPy suite
+        run: |
+          python -m zipfile -e build/fmu/*.zip build/fmu
+          lib=$(echo build/fmu/lxdyn-fmu-*/${{ matrix.platform }}/xdyn_fmu.*)
+          export XDYN_FMU_LIBRARY="$GITHUB_WORKSPACE/$lib"
+          mkdir -p build/scratch/fmu-tests && cd build/scratch/fmu-tests
+          uv run --project "$GITHUB_WORKSPACE/xdyn_wrapper_fmi" pytest "$GITHUB_WORKSPACE/xdyn_wrapper_fmi/unit_tests"
 
   # master only, and the one job that pushes to the cache.
   xdyn-package:
