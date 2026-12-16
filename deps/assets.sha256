@@ -12,9 +12,9 @@
 # change. Never re-upload under an existing tag: anyone who already fetched it keeps a
 # closure these hashes no longer describe.
 #
-# tag: closures-v2
-2297956388e3a6d511699b2f05229f7bc50a1bdae024444ab7096e90f4351c62  lxdyn-deps-host-tools-x86_64-linux.tar.zst
-ebf1f99cdd2525e02436534106046d97e0a4e239563d553b745e5dd844852e11  lxdyn-deps-x86_64-linux-gnu.tar.zst
-f377a1fde59267910647d54a47fdff52d75df7249e02388779f9e1df96c25bb8  lxdyn-deps-x86_64-linux-musl.tar.zst
-74a029f6f62db5bffeabf6cf5484a6094125443b10081de875a9cceeab208614  lxdyn-deps-aarch64-linux-musl.tar.zst
-7c43c4969cbc16d0d1dfd075487374e760fad9ba3a585909c55075e05cd71c66  lxdyn-deps-x86_64-windows-gnu.tar.zst
+# tag: closures-v3
+5188333b0af765af56927c52f0a7c2197c5bc2f197c3e96595fac1a567cbaf63  lxdyn-deps-host-tools-x86_64-linux.tar.zst
+0599303ef97693dc6d7e48ee02e36c3583c81f3d3df7f5f30629cbb25854ed66  lxdyn-deps-x86_64-linux-gnu.tar.zst
+81495d39402fffd4fd12bd22bc1b9faf7219c0f9e728374cab53f794be982747  lxdyn-deps-x86_64-linux-musl.tar.zst
+ce05d1120e77e6eaeb24780634e5797a55f5f18bfc2d263c33d2b64411c6adc5  lxdyn-deps-aarch64-linux-musl.tar.zst
+11f2d85f0f594a68e9a82fd53a240d535e8abc4e9847891c781783f53b383e8b  lxdyn-deps-x86_64-windows-gnu.tar.zst
