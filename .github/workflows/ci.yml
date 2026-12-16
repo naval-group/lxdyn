@@ -135,7 +135,7 @@ jobs:
           [ "$(wc -l < out.csv)" -gt 1 ]
 
   # Against a build tree mise installs: stateful, so not a check.
-  native:
+  integration:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -255,3 +255,16 @@ jobs:
       # hashes to a different source.
       - name: Build xdyn
         run: nix build "github:naval-group/lxdyn/${{ github.sha }}#xdyn" --print-build-logs
+
+  # The one check the ruleset requires. A job skipped after a failed build reports success, so each is
+  # required here to have succeeded.
+  gate:
+    if: always()
+    needs: [list, checks, target-build, target-test, integration, python-lint, lxdyn-wheels, lxdyn-grpc, fmu-build, fmu-test]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq -e 'all(.[]; .result == "success")' <<< "$NEEDS" > /dev/null
