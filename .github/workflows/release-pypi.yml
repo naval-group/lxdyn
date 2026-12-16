@@ -17,7 +17,45 @@ env:
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
 jobs:
-  wheel:
+  # Before anything is built: a mismatch is fixed by retagging, which a published release could not be.
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag matches build.zig.zon
+        if: github.ref_type == 'tag'
+        run: sh tools/check-release-version.sh "$GITHUB_REF_NAME"
+
+  # One wheel per CPython, each installed and tested in a clean venv.
+  lxdyn-wheels:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop --command mise run wrapper:wheels
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lxdyn-wheels
+          path: build/dist/*.whl
+          if-no-files-found: error
+
+  lxdyn-grpc:
+    needs: version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop --command mise run grpc:wheel
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lxdyn-grpc
+          path: build/dist/lxdyn_grpc-*.whl
+          if-no-files-found: error
+
+  # Once both packages pass, so a release reaches PyPI whole.
+  publish:
+    needs: [lxdyn-wheels, lxdyn-grpc]
     runs-on: ubuntu-latest
     # PyPI trusted publishing exchanges this token for an upload credential -- no secret is
     # stored in the repository. lxdyn and lxdyn-grpc both register this workflow filename and
@@ -28,22 +66,12 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      # Before anything is built: a mismatch is fixed by retagging, which a published
-      # release could not be.
-      - name: Tag matches build.zig.zon
-        if: github.ref_type == 'tag'
-        run: sh tools/check-release-version.sh "$GITHUB_REF_NAME"
-      - uses: cachix/install-nix-action@v31
-
-      # One wheel per CPython, each installed and tested in a clean venv before any is published.
-      - name: Build and check the wheels
-        run: nix develop --command mise run wrapper:wheels
-      # After wrapper:wheels, which empties build/dist; published by the same step.
-      - name: Build and check the lxdyn-grpc wheel
-        run: nix develop --command mise run grpc:wheel
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: actions/download-artifact@v8
+        with:
+          path: build/dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: build/dist
+          # A re-run after a partial upload publishes only the files PyPI lacks.
+          skip-existing: true
