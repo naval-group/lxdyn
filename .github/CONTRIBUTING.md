@@ -71,6 +71,31 @@ Feedback may include requests for clarification, documentation, or code improvem
 
 Once approved, your contribution will be merged into the main branch and included in the next release according to the project roadmap.
 
+## What lxdyn changes from xdyn
+
+- One toolchain: [Zig](https://ziglang.org/)'s `zig cc`, clang with libc++, compiles xdyn and every C++ dependency, and `build.zig` replaces CMake.
+- Four targets from one Linux machine: `x86_64-linux-gnu` (glibc 2.28 and newer), `x86_64-linux-musl`, `aarch64-linux-musl` and `x86_64-windows-gnu`.
+- The dependencies are built here: gRPC and HDF5 are rebuilt against libc++ from recipes in [`deps/`](../deps/) and published prebuilt as release assets; `build.zig` compiles yaml-cpp and GoogleTest, and reads Boost's headers, from trees the flake pins.
+- SSC and the gRPC interfaces are part of the project: they were separate repositories upstream, and live in [`ssc/`](../ssc/), [`proto/`](../proto/) and [`xdyn_grpc/`](../xdyn_grpc/).
+
+## The repository
+
+| Folder | What |
+|---|---|
+| [`xdyn/`](../xdyn/) | the simulator, one folder per module; [`xdyn/README.md`](../xdyn/README.md) says what each holds |
+| [`ssc/`](../ssc/) | units, interpolation, kinematics, solvers, websockets and exception handling |
+| [`proto/`](../proto/) | xdyn's gRPC API |
+| [`xdyn_grpc/`](../xdyn_grpc/) | the Python package for external models over gRPC |
+| [`xdyn_wrapper_python/`](../xdyn_wrapper_python/) | the Python bindings and the wheel |
+| [`xdyn_wrapper_fmi/`](../xdyn_wrapper_fmi/) | the FMU |
+| [`xdyn_matlab/`](../xdyn_matlab/) | the MATLAB toolbox: run xdyn, load its HDF5 results, plot and animate them |
+| [`external/`](../external/) | vendored third-party sources: stb, websocketpp and others |
+| [`test_data/`](../test_data/) | every input the tests read, and the tutorials |
+| [`integration_tests/`](../integration_tests/) | xdyn as a black box: the CLI, the JSON cosimulation and the deploy image |
+| [`validation/`](../validation/) | a test ship and model-test data to compare xdyn against: turning circles, roll and pitch decay |
+| [`deps/`](../deps/) | the recipes that build the gRPC and HDF5 closures, and the hashes of the published ones |
+| [`tools/`](../tools/) | the lint, format, tidy and gdb scripts |
+
 ## Development
 
 You need [Nix](https://nixos.org/download/) with flakes enabled (`experimental-features = nix-command flakes` in `~/.config/nix/nix.conf`). The devShell provides zig, mise, uv and the rest of the tools, and the prebuilt C++ dependencies; no host compiler is used. With [direnv](https://direnv.net/), `direnv allow` replaces `nix develop`. Every `mise run` stops outside the devShell, so no host tool stands in for a pinned one.
@@ -123,5 +148,14 @@ valgrind $(sh tools/build-dir.sh)-debug/bin/run_all_tests --gtest_filter='Gravit
 ```
 
 ### Container image
+
+The image `ghcr.io/naval-group/lxdyn` holds the same static binary as the release. With [podman](https://podman.io/), an alias runs it on the current folder:
+
+```bash
+alias xdyn='podman run --rm --userns=keep-id -v "$PWD:/data" ghcr.io/naval-group/lxdyn'
+xdyn run my_simulation.yml --dt 0.1 --tend 10
+```
+
+The mount is where the results get written, and `--userns=keep-id` makes you the owner of them. Use a release tag instead of `:latest` to pin a release. With docker, replace `--userns=keep-id` with `-u $(id -u):$(id -g)`.
 
 `mise run deploy:image` packages already-built and tested binaries without recompiling them. `mise run deploy:test` smoke-tests the result.
