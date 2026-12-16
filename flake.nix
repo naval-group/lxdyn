@@ -534,10 +534,13 @@
       checks.${system} = checks;
       # The jobs CI runs, one per name.
       legacyPackages.${system}.ci = {
-        checks = builtins.attrNames checks;
+        # The FMU's check runs in fmu-build, beside the library it packs.
+        checks = builtins.filter (n: !(pkgs.lib.hasPrefix "fmu-" n)) (builtins.attrNames checks);
         targets = pkgs.lib.mapAttrsToList (triple: t: { inherit triple; inherit (t) runner; }) releaseTargets;
         release-targets = builtins.attrNames releaseTargets;
         inherit release;
+        # For the runners without Nix: the uv this shell pins.
+        uv = pkgs.uv.version;
       };
 
       # ⛔ No nixpkgs C++ library: pkgs.boost/grpc/hdf5/yaml-cpp/gtest are libstdc++ builds, the ABI
