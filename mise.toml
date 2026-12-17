@@ -3,6 +3,8 @@
 LXDYN_DEVSHELL = { required = "enter the lxdyn devShell first: `nix develop`, or `direnv allow` once" }
 # A lane fails on a lock out of date with its pyproject.toml rather than rewrite it.
 UV_LOCKED = "1"
+# The native build tree, build/<triple> in zig's names, where the tasks install and read.
+BUILD_DIR = "{{ exec(command='sh ' ~ config_root ~ '/tools/build-dir.sh') }}"
 
 [tasks."deps:pack"]
 description = "Pack a built closure, or the host tools, into a release asset: mise run deps:pack x86_64-linux-gnu | host-tools"
@@ -33,7 +35,7 @@ run = "sh tools/gdb.sh"
 [tasks."zig:build"]
 description = "Build xdyn and the test runner -> build/<target>/bin, and compile_commands.json"
 run = """
-zig build install tidy --prefix "$(sh tools/build-dir.sh)"
+zig build install tidy --prefix "$BUILD_DIR"
 """
 
 [tasks.tidy]
@@ -46,7 +48,7 @@ sh tools/tidy/run.sh
 [tasks."zig:debug"]
 description = "Build xdyn -O0 -g, the closure left optimized -> build/<target>-debug/bin"
 run = """
-zig build -Ddebug --prefix "$(sh tools/build-dir.sh)-debug"
+zig build -Ddebug --prefix "$BUILD_DIR-debug"
 """
 
 [tasks.demos]
@@ -58,7 +60,7 @@ description = "Run xdyn from the build tree: mise run xdyn -- tutorial_01_fallin
 # dir = cwd, so relative input and output paths resolve where the user stands.
 depends = ["zig:build"]
 dir = "{{cwd}}"
-run = 'exec "$(sh "$MISE_PROJECT_ROOT/tools/build-dir.sh")/bin/xdyn"'
+run = 'exec "$BUILD_DIR/bin/xdyn"'
 
 [tasks.integration]
 description = "Run xdyn as a black box: the CLI scenarios and the JSON cosimulation"
@@ -165,8 +167,8 @@ run = "sh integration_tests/deploy/run.sh"
 description = "Build the pybind11 extension module -> build/<triple>/python/"
 run = '''
 PY=$(uv run --project xdyn_wrapper_python python -c 'import sys; print(sys.executable)')
-XDYN_PYTHON="$PY" zig build python --prefix "$(sh tools/build-dir.sh)"
-SO_DIR=$(sh tools/build-dir.sh)/python
+XDYN_PYTHON="$PY" zig build python --prefix "$BUILD_DIR"
+SO_DIR=$BUILD_DIR/python
 SO=$SO_DIR/xdyn$("$PY" -c 'import sysconfig; print(sysconfig.get_config_var("EXT_SUFFIX"))')
 [ -f "$SO" ] || { echo "expected $SO, got:"; ls "$SO_DIR"; exit 1; }
 PYTHONPATH="$SO_DIR" "$PY" -c "import xdyn; print('import ok, xdyn', xdyn.__version__, xdyn.__commit__)"
@@ -175,14 +177,14 @@ echo "OK -> $SO"
 
 [tasks."fmu:build"]
 description = "Build the FMU library -> build/<triple>/fmu/"
-run = 'zig build fmu --prefix "$(sh tools/build-dir.sh)"'
+run = 'zig build fmu --prefix "$BUILD_DIR"'
 
 [tasks."fmu:test"]
 description = "Pack a test model as an FMU and run it through FMPy"
 depends = ["fmu:build"]
 run = '''
 ROOT=$PWD
-LIB=$(sh tools/build-dir.sh)/fmu/xdyn_fmu.so
+LIB=$BUILD_DIR/fmu/xdyn_fmu.so
 mkdir -p build/scratch/fmu-tests
 cd build/scratch/fmu-tests
 XDYN_FMU_LIBRARY="$LIB" uv run --project "$ROOT/xdyn_wrapper_fmi" pytest "$ROOT/xdyn_wrapper_fmi/unit_tests"
@@ -191,7 +193,7 @@ XDYN_FMU_LIBRARY="$LIB" uv run --project "$ROOT/xdyn_wrapper_fmi" pytest "$ROOT/
 [tasks."fmu:wine"]
 description = "Run the Windows FMU library under wine against the Linux one (needs `nix develop .#cross`)"
 run = '''
-zig build fmu --prefix "$(sh tools/build-dir.sh)"
+zig build fmu --prefix "$BUILD_DIR"
 zig build fmu -Dtarget=x86_64-windows-gnu --prefix "$(sh tools/build-dir.sh x86_64-windows-gnu)"
 sh xdyn_wrapper_fmi/unit_tests/wine.sh
 '''
@@ -201,7 +203,7 @@ description = "Run the Python binding tests against the built module"
 depends = ["wrapper:build"]
 run = '''
 ROOT=$PWD
-SO_DIR=$(sh tools/build-dir.sh)/python
+SO_DIR=$BUILD_DIR/python
 mkdir -p build/scratch/python-tests
 cd build/scratch/python-tests
 PYTHONPATH="$SO_DIR" uv run --project "$ROOT/xdyn_wrapper_python" pytest "$ROOT/xdyn_wrapper_python/unit_tests"
@@ -231,7 +233,7 @@ done
 description = "Build the wrapper's Sphinx API documentation -> build/doc/python/html/"
 depends = ["wrapper:build"]
 run = '''
-SO_DIR=$(sh tools/build-dir.sh)/python
+SO_DIR=$BUILD_DIR/python
 OUT=$PWD/build/doc/python
 rm -rf "$OUT"
 mkdir -p "$OUT"
