@@ -6,16 +6,16 @@ set print object on
 # `catch throw <regexp>` ignores its regex here: gdb reads the type from SystemTap probes that only
 # GNU libstdc++ has, and zig's libc++abi has none. So match the mangled name __cxa_throw receives.
 define catchthrow
-  break __cxa_throw if $_regex(((char**)tinfo)[1], "$arg0")
+  break __cxa_throw if $_regex(((char**)tinfo)[1], ".*$arg0")
 end
 document catchthrow
-Break only on C++ throws whose mangled type name matches a regex.
+Break only on C++ throws whose mangled type name contains a match of a regex.
 Usage: catchthrow out_of_range
 end
 
 # For a libc++abi without debug info, where `tinfo` does not resolve: it is the second argument.
 define catchthrow-raw
-  break *__cxa_throw if $_regex(((char**)$rsi)[1], "$arg0")
+  break *__cxa_throw if $_regex(((char**)$rsi)[1], ".*$arg0")
 end
 document catchthrow-raw
 Register-based catchthrow for a stripped libc++abi (x86-64: tinfo in %rsi).
