@@ -4,8 +4,7 @@
 #include <typeinfo>
 #include <vector>
 
-#include "ssc/data_source/SignalContainerTypeLists.hpp"
-#include "ssc/data_source/TypeCoercion.hpp"
+#include "ssc/data_source/TypedSignalName.hpp"
 #include "ssc/exception_handling/Exception.hpp"
 
 namespace ssc {
@@ -15,14 +14,6 @@ public:
     using Exception::Exception;
 };
 
-/**
- *  This class was created to store signals of different types using boost::any
- *  It has the following responsibilities:
- *  - Store & retrieve signals by name
- *  - Convert a list of signal names (or all of its signals) to a vector of
- *    doubles (for Euler & RK integration)
- *  - Accept a visitor for serialization (eg. to an output file)
- */
 class SignalContainer {
 public:
     Signals get_all_signals() const;
@@ -46,7 +37,6 @@ public:
     {
         const TypedSignalName map_name(signal_name, typeid(T).name());
         signals_[map_name] = value;
-        get_iterator_list(value).push_back(signals_.find(map_name));
     }
 
     template <typename T>
@@ -84,19 +74,6 @@ public:
     }
 
     /**
-     *  Retrieves all doubles & vector of doubles in a single vector
-     *  Values are returned by signal name. Vectors are stored
-     *  contiguously.
-     *  Returns: Vector containing all doubles in the SignalContainer.
-     */
-    std::list<double> to_doubles() const;
-
-    /**
-     *  Sets all doubles & vector of doubles from list
-     */
-    void from_doubles(std::list<double> l);
-
-    /**
      *  Removes all signals from container
      */
     void clear();
@@ -105,8 +82,6 @@ public:
     void remove(const std::string& name)
     {
         const TypedSignalName tname(name, typeid(T).name());
-        scalar_convertible_types.erase(tname);
-        vector_convertible_types.erase(tname);
         signals_.erase(tname);
     }
 
@@ -118,92 +93,7 @@ public:
     std::vector<std::string> get_all_signal_names() const;
 
 private:
-    /**
-     *  Calls select_list_from_type for all scalars.
-     *  Returns: List of iterators taken from scalar_convertible_types
-     */
-    template <typename T>
-    std::list<ConstSignalIterator>& get_iterator_list(const T&)
-    {
-        return select_list_from_type<T>(scalar_convertible_types);
-    }
-
-    /**
-     *  Calls select_list_from_type for all vectors.
-     *  Returns: List of iterators taken from vector_convertible_types
-     */
-    template <typename T>
-    std::list<ConstSignalIterator>& get_iterator_list(const std::vector<T>& val)
-    {
-        (void)val;
-        return select_list_from_type<T>(vector_convertible_types);
-    }
-
-    template <typename T>
-    void coerce_scalar(std::list<double>& ret) const
-    {
-        for (ConvertibleTypesIterator it = begin<T>(scalar_convertible_types);
-             it != end<T>(scalar_convertible_types);
-             ++it) {
-            coerce(ret, boost::any_cast<T>((*it)->second));
-        }
-    }
-
-    template <typename T>
-    void coerce_vector(std::list<double>& ret) const
-    {
-        for (ConvertibleTypesIterator it = begin<T>(vector_convertible_types);
-             it != end<T>(vector_convertible_types);
-             ++it) {
-            coerce(ret, boost::any_cast<std::vector<T>>((*it)->second));
-        }
-    }
-
-    template <typename T>
-    void coerce_type(std::list<double>& ret) const
-    {
-        coerce_scalar<T>(ret);
-        coerce_vector<T>(ret);
-    }
-
-    template <typename T>
-    void decoerce_scalar(std::list<double>& ret)
-    {
-        for (ConvertibleTypesIterator it = begin<T>(scalar_convertible_types);
-             it != end<T>(scalar_convertible_types);
-             ++it) {
-            T t = boost::any_cast<T>((*it)->second);
-
-            decoerce(ret, t);
-            signals_[(*it)->first] = t;
-        }
-    }
-
-    template <typename T>
-    void decoerce_vector(std::list<double>& ret)
-    {
-        for (ConvertibleTypesIterator it = begin<T>(vector_convertible_types);
-             it != end<T>(vector_convertible_types);
-             ++it) {
-            std::vector<T> t = boost::any_cast<std::vector<T>>((*it)->second);
-            decoerce(ret, t);
-            signals_[(*it)->first] = t;
-        }
-    }
-
-    template <typename T>
-    void decoerce_type(std::list<double>& ret)
-    {
-        decoerce_scalar<T>(ret);
-        decoerce_vector<T>(ret);
-    }
-
     Signals signals_;
-    ConvertibleTypes scalar_convertible_types;
-    ConvertibleTypes vector_convertible_types;
 };
-
-template <>
-void SignalContainer::coerce_type<PhysicalQuantity>(std::list<double>& ret) const;
 }  // namespace data_source
 }  // namespace ssc
