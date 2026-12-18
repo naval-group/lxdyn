@@ -335,6 +335,17 @@ TEST_F(discretizeTest, dynamic_pressure_factor)
         dynamic_pressure_factor(0.2, -0.3, 0.4, -0.5, s));
 }
 
+TEST_F(discretizeTest, finite_depth_factors_reach_the_deep_water_factor_at_great_depth)
+{
+    YamlStretching y;
+    const Stretching s(y);
+    const double k = 4;
+    const double z = 2;
+    const double h = 1e9;
+    ASSERT_DOUBLE_EQ(exp(-k * z), dynamic_pressure_factor(k, z, h, 0, s));
+    ASSERT_DOUBLE_EQ(exp(-k * z), dynamic_pressure_factor_sh(k, z, h, 0, s));
+}
+
 TEST_F(discretizeTest, equal_area_abscissae_should_return_empty_list_if_xs_and_ys_are_empty)
 {
     const std::vector<double> xs;

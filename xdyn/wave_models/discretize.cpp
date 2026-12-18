@@ -332,7 +332,9 @@ double dynamic_pressure_factor(
         return 0;
     if (z > h)
         return 0;
-    return cosh(k * (h - stretching.rescaled_z(z, eta))) / cosh(k * h);
+    const double z_r = stretching.rescaled_z(z, eta);
+    // cosh(k(h - z_r)) / cosh(kh), written to stay finite however large kh is
+    return exp(-k * z_r) * (1 + exp(-2 * k * (h - z_r))) / (1 + exp(-2 * k * h));
 }
 
 std::vector<double> area_curve(const std::vector<double>& xs, const std::vector<double>& ys)
@@ -443,5 +445,7 @@ double dynamic_pressure_factor_sh(
         return 0;
     if (z > h)
         return 0;
-    return sinh(k * (h - stretching.rescaled_z(z, eta))) / cosh(k * h);
+    const double z_r = stretching.rescaled_z(z, eta);
+    // sinh(k(h - z_r)) / cosh(kh), written to stay finite however large kh is
+    return exp(-k * z_r) * (1 - exp(-2 * k * (h - z_r))) / (1 + exp(-2 * k * h));
 }
