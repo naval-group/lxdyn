@@ -93,6 +93,25 @@ public:
     PathType transforms;
 };
 
+namespace {
+class CheckIn {
+public:
+    CheckIn(DataSource& ds, const std::string& caller) : ds(ds)
+    {
+        ds.check_in(caller);
+    }
+    ~CheckIn()
+    {
+        ds.check_out();
+    }
+    CheckIn(const CheckIn&) = delete;
+    CheckIn& operator=(const CheckIn&) = delete;
+
+private:
+    DataSource& ds;
+};
+}  // namespace
+
 class Kinematics::Impl {
 public:
     void add_inverse_module(const std::string& from_frame, const std::string& to_frame)
@@ -113,7 +132,7 @@ public:
                 KinematicsException,
                 std::string("Cannot add a transform from '") + t.get_from_frame() + "' to itself");
         }
-        ds.check_in(__PRETTY_FUNCTION__);
+        const CheckIn checked_in(ds, __PRETTY_FUNCTION__);
         const std::string direct_transform =
             make_transform_name(t.get_from_frame(), t.get_to_frame());
         const bool need_to_add_modules = not(ds.has<kinematics::Transform>(direct_transform));
@@ -121,28 +140,23 @@ public:
         if (need_to_add_modules) {
             add_inverse_module(t.get_from_frame(), t.get_to_frame());
         }
-        ds.check_out();
     }
 
     kinematics::Transform get(const std::string& from_frame, const std::string& to_frame)
     {
         if (from_frame == to_frame)
             return kinematics::identity(from_frame);
-        ds.check_in(__PRETTY_FUNCTION__);
+        const CheckIn checked_in(ds, __PRETTY_FUNCTION__);
         const std::string transform_name = make_transform_name(from_frame, to_frame);
-        if (ds.provides<kinematics::Transform>(transform_name)) {
-            ds.check_out();
+        if (ds.provides<kinematics::Transform>(transform_name))
             return ds.get<kinematics::Transform>(transform_name);
-        }
         CompositeTransformComputer computer(&ds, "composite(" + transform_name + ")");
         computer.transforms = tree.get_path(from_frame, to_frame);
         ds.add(computer);
         tree.add(from_frame, to_frame);  // Register compose transform in kinematic tree so it
                                          // can be used when computing shortest paths
         add_inverse_module(from_frame, to_frame);
-        const auto T = ds.get<kinematics::Transform>(transform_name);
-        ds.check_out();
-        return T;
+        return ds.get<kinematics::Transform>(transform_name);
     }
 
     bool has(const std::string& from_frame, const std::string& to_frame)
