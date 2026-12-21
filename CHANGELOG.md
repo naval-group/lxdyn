@@ -1,3 +1,19 @@
+# 26.12.2 (2026-12-21)
+
+- A wave spectrum's `depth` selects the finite-depth model, and 0 selects infinite depth: every declared depth ran as infinite before, so a run that declares one gives new results (#32)
+- A wave component too long for the declared depth raises a warning instead of stopping the run (#32)
+- The finite-depth dynamic pressure and orbital velocities stay finite at great depth (#88)
+- A body drifts at the current's speed, where it drifted at twice that speed (#47)
+- The Ekman current turns with the wind, and its surface speed divides by rho (#48)
+- The co-simulation server's memory stays bounded over a long run (#46)
+- `THIRD-PARTY-LICENSES.md` ships beside `LICENSE.md` and `NOTICE.md` in the binary archives, the wheels, the FMU zip and the image (#86)
+- #88 Land contributed fixes for wave depth, DataSource growth and currents
+- #87 Give each folder a README and tidy the tooling
+- #86 Ship the third-party licenses in every artifact
+- #85 Compile at C++23 against closures-v3
+- #84 Run the aarch64 and Windows suites on their own runners
+
+
 # 26.12.1 (2026-12-15)
 
 - The gRPC SDK is on PyPI: `pip install lxdyn-grpc`, then `import xdyn_grpc`
