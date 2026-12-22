@@ -9,7 +9,7 @@ license-files = ["LICENSE.md", "NOTICE.md"]
 requires-python = ">=3.11"
 # The generated stubs refuse an older grpcio or protobuf than the grpcio-tools that wrote them;
 # numpy and pyyaml start at their first releases with CPython 3.11 wheels.
-dependencies = ["grpcio>=1.86", "numpy>=1.23.2", "protobuf>=7.35.1", "pyyaml>=6.0.1"]
+dependencies = ["grpcio>=1.86.1", "numpy>=1.23.2", "protobuf>=7.35.1", "pyyaml>=6.0.1"]
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
