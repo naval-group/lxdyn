@@ -1,4 +1,4 @@
-# The wheel's metadata, which make_wheel.py reads, and the uv project its tests and docs run in.
+# The wheel's metadata, which make_wheel.py reads, and the uv project its tests run in.
 # zig builds the module and make_wheel.py packs it: `nix build .#lxdyn-wheels`.
 [project]
 name = "lxdyn"
@@ -37,7 +37,6 @@ python-preference = "only-managed"
 
 [dependency-groups]
 dev = ["pytest", "ruff", "ty"]
-doc = ["sphinx", "sphinx-autopackagesummary", "myst-parser"]
 
 [tool.ruff]
 line-length = 100
