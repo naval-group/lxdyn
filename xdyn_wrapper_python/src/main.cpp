@@ -11,15 +11,7 @@ namespace py = pybind11;
 
 PYBIND11_MODULE(xdyn, m)
 {
-    m.doc() = R"(
-        xdyn
-        ----
-
-        .. currentmodule:: xdyn
-
-        .. autosummary::
-           :toctree: _generate
-    )";
+    m.doc() = "Python bindings for xdyn, a naval hydrodynamics simulator";
     py_add_module_xdyn_exe(m);
     py_add_module_ssc(m);
     py_add_module_xdyn_core(m);

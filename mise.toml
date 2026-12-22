@@ -228,20 +228,6 @@ for WHL in build/dist/*.whl; do
 done
 '''
 
-# Sphinx writes the autosummary pages next to its sources, so it builds from a copy.
-[tasks."wrapper:doc"]
-description = "Build the wrapper's Sphinx API documentation -> build/doc/python/html/"
-depends = ["wrapper:build"]
-run = '''
-SO_DIR=$BUILD_DIR/python
-OUT=$PWD/build/doc/python
-rm -rf "$OUT"
-mkdir -p "$OUT"
-cp -R xdyn_wrapper_python/doc "$OUT/src"
-PYTHONPATH="$SO_DIR" uv run --project xdyn_wrapper_python --group doc sphinx-build -b html "$OUT/src" "$OUT/html"
-echo "OK -> $OUT/html/index.html"
-'''
-
 [tasks."python:lint"]
 description = "Check every Python project with ruff and ty"
 run = '''
